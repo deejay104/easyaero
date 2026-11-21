@@ -129,8 +129,8 @@ class event_class extends objet_core
 			else if ($key=="rex_id")
 			{
 				$ret="<select id='".$key."' class='form-control' name=\"".$formname."[$key]\">";
+				$ret.="<option value='0' ".(($this->data["rex_id"]==0) ? "selected" : "").">Aucun</option>";
 				$lstress=ListRex($this->sql);
-
 				foreach($lstress as $i=>$d)
 				{
 					$rex=new rex_class($d["id"],$this->sql);
