@@ -23,6 +23,10 @@
 	require_once ($appfolder."/class/rex.inc.php");
 	require_once ($appfolder."/class/user.inc.php");
 	require_once ($appfolder."/class/ressources.inc.php");
+	require_once ($appfolder."/class/evenement.inc.php");
+
+// ---- Vérifie le droit d'accès
+	if (!GetDroit("AccesRex")) { FatalError("Accès non autorisé (AccesRex)"); }
 
 // ---- Vérifie les variables
 	$id=checkVar("id","numeric");
@@ -160,6 +164,15 @@
 	}
 	if ((GetDroit("ModifRexSynthese")) || ($rex->val("status")!="new"))
 	{
+		$lst=$rex->GetLinkedEvents();
+		foreach($lst as $id=>$d)
+		{
+			$event=new event_class($id,$sql);
+			echo $id." ".$event->val("title");
+			$tmpl_x->assign("aff_event",$event->Aff("ref")." - ".$event->Aff("title"));
+			$tmpl_x->parse("corps.conclusion.lst_event");
+		}
+
 		$tmpl_x->parse("corps.aff_risque");
 		$tmpl_x->parse("corps.conclusion");
 	}
@@ -189,6 +202,10 @@
 	if ((GetDroit("NotifierRex")) && ($rex->data["status"]=="close"))
 	{
 		addPageMenu("","securite","Notifier",geturl("securite","rexdetail","fonc=notifier&id=".$id),"",false);
+	}
+	if (GetDroit("CreeEvent"))
+	{
+		addPageMenu("","securite","Associer un événement",geturl("securite","eventdetail","&id=0&idrex=".$id),"",false);
 	}
 
 // ---- Infos de dernières maj

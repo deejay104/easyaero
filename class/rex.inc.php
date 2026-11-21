@@ -311,6 +311,22 @@ class rex_class extends objet_core
 	
 		return $ret;
 	}
+
+	function GetLinkedEvents()
+	{ 
+		global $MyOpt;
+
+		$sql=$this->sql;
+		$lst=array();
+		$query="SELECT id FROM ".$MyOpt["tbl"]."_evenement WHERE actif='oui' AND rex_id=".$this->id;
+		$sql->Query($query);
+		for($i=0; $i<$sql->rows; $i++)
+		{ 
+			$sql->GetRow($i);
+			$lst[$sql->data["id"]]=$sql->data["id"];
+		}
+		return $lst;
+	}
 }
 
 

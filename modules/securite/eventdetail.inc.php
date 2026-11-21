@@ -21,10 +21,17 @@
 
 <?php
 	require_once ($appfolder."/class/evenement.inc.php");
+	require_once ($appfolder."/class/rex.inc.php");
 	require_once ($appfolder."/class/user.inc.php");
+
+	require_once ("class/document.inc.php");
+
+// ---- Vérifie le droit d'accès
+	if (!GetDroit("AccesEvents")) { FatalError("Accès non autorisé (AccesEvents)"); }
 
 // ---- Vérifie les variables
 	$id=checkVar("id","numeric");
+	$idrex=checkVar("idrex","numeric");
 	$form_data=checkVar("form_data","array");
 
 	$msg_erreur="";
@@ -96,11 +103,17 @@
 	$event=new event_class($id,$sql);
 	$tmpl_x->assign("id",$id);
 
+	if ($idrex>0)
+	{
+		$event->valid("rex_id",$idrex);
+	}
+
 	foreach($event->data as $k=>$v)
 	{
 		$tmpl_x->assign("form_".$k,$event->Aff($k,$typeaff));
 	}
-	
+	$tmpl_x->assign("form_ref",$event->ref());
+
 
 	// Dernière mise à jour
 	$maj=new user_class($event->uid_maj,$sql);

@@ -41,6 +41,8 @@
 
 // ---- Liste des ressources
 	$tabTitre=array();
+	$tabTitre["id"]["aff"]="Reference";
+	$tabTitre["id"]["width"]=100;
 	$tabTitre["dte"]["aff"]="Date";
 	$tabTitre["dte"]["width"]=100;
 	$tabTitre["title"]["aff"]="Titre";
@@ -59,6 +61,8 @@
 	foreach($lst as $i=>$d)
 	{
 		$event=new event_class($d["id"],$sql);
+		$tabValeur[$i]["id"]["val"]=$event->ref();
+		$tabValeur[$i]["id"]["aff"]=$event->aff("ref");
 		$tabValeur[$i]["dte"]["val"]=strtotime($event->val("dte_event"));
 		$tabValeur[$i]["dte"]["aff"]=$event->aff("dte_event");
 		$tabValeur[$i]["title"]["val"]=$event->val("title");

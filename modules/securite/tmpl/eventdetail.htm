@@ -68,6 +68,10 @@
 			<div class="card-body">	
 
 				<div class="form-group row">
+					<div class="col-lg-4"><label class="col-form-label">Référence</label></div>
+					<div class="col-lg-8">{form_ref}</div>
+				</div>
+				<div class="form-group row">
 					<div class="col-lg-4"><label class="col-form-label">Titre</label></div>
 					<div class="col-lg-8">{form_title}</div>
 				</div>
@@ -90,6 +94,15 @@
 				<div class="form-group row">
 					<div class="col-lg-4"><label class="col-form-label">Date cloture</label></div>
 					<div class="col-lg-8">{form_dte_close}</div>
+				</div>
+				<div class="form-group row">
+					<div class="col-lg-4"><label class="col-form-label">REX associé</label></div>
+					<div class="col-lg-8">{form_rex_id}
+					</div>
+				</div>
+				<div class="form-group row">
+					<div class="col-lg-4"><label class="col-form-label">Document associé</label></div>
+					<div class="col-lg-8">{form_paper_id}</div>
 				</div>
 			</div>
 			<div class="card-body">	
@@ -228,6 +241,78 @@
 
 	});
 
+	function searchkey(e) {
+		text="";
+
+		if (window.event)
+		{
+			key = window.event.keyCode;
+		} //IE
+		else
+		{
+			key = e.which;
+		} //firefox
+
+		if (key==13)
+		{
+			// Valid
+		}
+
+		searchTxt=$("#crit").val();
+
+		if (timer) {
+			window.clearTimeout(timer);
+		}
+		timer = window.setTimeout( function() {
+			timer = null;
+			searchList();
+		}, 300 );
+	}
+
+	var tabPaper;
+	function searchList()
+	{
+		var crit=$("#paper").val();
+
+		if (crit!="")
+		{
+			var sort="dte_creat";
+			var limit=20;
+			$.get('/api/v1/docs/lstpaper?sort='+sort+'&crit='+crit+'&limit='+limit).done(function(data)
+			{
+				tabPaper=[];
+				var txtFiles="";
+				var i=0
+				for (var key in data.data)
+				{
+					txtFiles=txtFiles+"<div class='doc-list-item'><a href='' onclick='selectPaper("+data.data[key].id+");return false;'>";
+					if (data.data[key].controlled=='oui') {	txtFiles=txtFiles+data.data[key].reference+' (v'+data.data[key].version+') '+data.data[key].status+' - ';	}
+					txtFiles=txtFiles+data.data[key].title;
+					txtFiles=txtFiles+"</a></div>";
+					i=i+1;
+					tabPaper[data.data[key].id]=data.data[key].title;
+				}
+				$("#paperlst").html(txtFiles);
+				if (i>0)
+				{
+					$("#paperlst").css("display","block");
+				}
+			});
+		}
+		else
+		{
+			$("#paperlst").css("display","none");
+			$("#paperlst").html("");
+		}
+	}
+
+	function selectPaper(id)
+	{
+		$("#paper_id").val(id);
+		$("#paper").val(tabPaper[id]);
+		$("#paperlst").css("display","none");
+		$("#paperlst").html("");
+	}
 </script>
 
 <!-- END: corps -->

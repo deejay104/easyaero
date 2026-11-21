@@ -28,6 +28,8 @@ $tabValeurConstat["inprg"]="En cours";
 $tabValeurConstat["close"]="Cloturé";
 $tabValeurConstat["cancel"]="Annulé";
 
+require_once ("class/folder.inc.php");
+require_once ($appfolder."/class/rex.inc.php");
 
 // Class Utilisateur
 class event_class extends objet_core
@@ -50,6 +52,8 @@ class event_class extends objet_core
 		"dte_due" => Array("type" => "date", "readonly"=>1 ),
 		"dte_close" => Array("type" => "date", "readonly"=>1 ),
 		"action" => Array("type" => "text" ),
+		"rex_id" => Array("type" => "number"),
+		"paper_id" => Array("type" => "number"),
 	);
 
 	protected $tabList=array(
@@ -121,6 +125,25 @@ class event_class extends objet_core
 			if ($key=="owner")
 			{
 				$ret=AffListeMembres($sql,$this->val("owner"),"form_data[owner]","","","std","non",array("OwnerEvent"));
+			}
+			else if ($key=="rex_id")
+			{
+				$ret="<select id='".$key."' class='form-control' name=\"".$formname."[$key]\">";
+				$lstress=ListRex($this->sql);
+
+				foreach($lstress as $i=>$d)
+				{
+					$rex=new rex_class($d["id"],$this->sql);
+					$ret.="<option value='".$d["id"]."' ".(($this->data["rex_id"]==$d["id"]) ? "selected" : "").">".$rex->val("titre")."</option>";
+				}
+				$ret.="</select>";
+			}
+			else if ($key=="paper_id")
+			{
+				$paper=new paper_core($this->data["paper_id"],$sql);
+				$ret ="<input id='paper_id' type='hidden' name='form_data[paper_id]' value='".$this->data["paper_id"]."'>";
+				$ret.="<input id='paper' class='form-control form-input' value='".$paper->val("title")."' placeholder='Fiche document à associer' onkeyup='searchkey(event);'  autocomplete='off'>";
+				$ret.="<div id='paperlst'></div>";
 			}
 		}
 		else if ($render=="list")
@@ -201,11 +224,31 @@ class event_class extends objet_core
 				$res=new user_class($txt,$this->sql);
 				$ret="<div>".$res->aff("fullname")."</div>";
 			}
+			else if ($key=="rex_id")
+			{
+				$rex=new rex_class($this->data["rex_id"],$sql);
+				$ret=$rex->Aff("titre");
 
+			}
+			else if ($key=="paper_id")
+			{
+				$paper=new paper_core($this->data["paper_id"],$sql);
+				$ret ="<a href='/docs/folder?id=".$paper->val("id_folder")."&paper=".$paper->id."'>";
+				$ret.=(($paper->val("controlled")=='oui') ? $paper->ref()." (v".$paper->val("version").") ".$paper->val("status")." - " : "").$paper->val("title")."</a>";
+			}
+			else if ($key=="ref")
+			{
+				$ret ="<a href='/securite/eventdetail?id=".$this->id."'>".$this->ref()."</a>";
+			}
 		}
 
 
 		return $ret;
+	}
+
+	function ref()
+	{
+		return "E".CompleteTxt($this->id,3,"0");
 	}
 }
 
