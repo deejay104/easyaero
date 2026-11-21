@@ -165,10 +165,9 @@
 	if ((GetDroit("ModifRexSynthese")) || ($rex->val("status")!="new"))
 	{
 		$lst=$rex->GetLinkedEvents();
-		foreach($lst as $id=>$d)
+		foreach($lst as $i=>$d)
 		{
-			$event=new event_class($id,$sql);
-			echo $id." ".$event->val("title");
+			$event=new event_class($i,$sql);
 			$tmpl_x->assign("aff_event",$event->Aff("ref")." - ".$event->Aff("title"));
 			$tmpl_x->parse("corps.conclusion.lst_event");
 		}
