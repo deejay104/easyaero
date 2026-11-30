@@ -143,7 +143,7 @@ class event_class extends objet_core
 				$paper=new paper_core($this->data["paper_id"],$sql);
 				$ret ="<input id='paper_id' type='hidden' name='form_data[paper_id]' value='".$this->data["paper_id"]."'>";
 				$ret.="<input id='paper' class='form-control form-input' value='".$paper->val("title")."' placeholder='Fiche document à associer' onkeyup='searchkey(event);'  autocomplete='off'>";
-				$ret.="<div id='paperlst'></div>";
+				$ret.="<div id='paperlst' class='paper-menu'></div>";
 			}
 		}
 		else if ($render=="list")
@@ -233,8 +233,25 @@ class event_class extends objet_core
 			else if ($key=="paper_id")
 			{
 				$paper=new paper_core($this->data["paper_id"],$sql);
-				$ret ="<a href='/docs/folder?id=".$paper->val("id_folder")."&paper=".$paper->id."'>";
-				$ret.=(($paper->val("controlled")=='oui') ? $paper->ref()." (v".$paper->val("version").") ".$paper->val("status")." - " : "").$paper->val("title")."</a>";
+				$ret =($paper->val("controlled")=='oui') ? '<span class="paper-ref" title="Document contrôlé"><i class="mdi mdi-shield-check-outline"></i>'.$paper->ref()."</span> (v".$paper->val("version").") " : "";
+				$ret.="<a href='/docs/folder?id=".$paper->val("id_folder")."&paper=".$paper->id."'>".$paper->val("title")."</a>";
+				$ret.=(($paper->val("controlled")=='oui') && ($paper->val("status")=='draft')) ? ' <span class="paper-draft">Brouillon</span>' : "";
+
+				/*
+txtFiles=txtFiles+"<div class='doc-list-item paper-option link' onclick='selectPaper("+data.data[key].id+");return false;'>";
+if (data.data[key].controlled=='oui')
+{	
+	txtFiles+='<span class="paper-ref" title="Document contrôlé"><i class="mdi mdi-shield-check-outline"></i>'+data.data[key].reference+'</span>';
+	txtFiles+=' (v'+data.data[key].version+') '+data.data[key].status+' ';	
+}
+txtFiles=txtFiles+data.data[key].title;
+
+if ((data.data[key].controlled=='oui') && (data.data[key].status=='draft'))
+{	
+	txtFiles+='<span class="paper-draft">Brouillon</span>';
+}
+*/
+	
 			}
 			else if ($key=="ref")
 			{

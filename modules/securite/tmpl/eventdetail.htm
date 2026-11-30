@@ -10,7 +10,28 @@
 <!-- BEGIN: corps -->
 
 <!-- <p class="lastupdate">Dernière mise à jour : {info_maj}</p> -->
-
+<style>
+.paper-menu {
+	display:none;
+	position: absolute;
+	left: 0px;
+	right: 0px;
+	top: 35px;
+	z-index: 2000;
+	margin: 0;
+	padding: 4px;
+	list-style: none;
+	background: #fff;
+	border: 1px solid #d5dbe1;
+	border-radius: 8px;
+	box-shadow: 0 8px 24px rgba(15,23,42,.12);
+	max-height: 260px;
+	overflow-y: auto;
+}
+.paper-option {
+	padding: 2px 0px;
+}
+</style>
 
 <div id='addComment' class="modal fade" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" style="display: none;" aria-hidden="true">
 	<div class="modal-dialog modal-lg" role="document">
@@ -276,19 +297,28 @@
 
 		if (crit!="")
 		{
-			var sort="dte_creat";
 			var limit=20;
-			$.get('/api/v1/docs/lstpaper?sort='+sort+'&crit='+crit+'&limit='+limit).done(function(data)
+			$.get('/api/v1/docs/lstpaper?sort=dte_creat&crit='+crit+'&limit='+limit).done(function(data)
 			{
 				tabPaper=[];
 				var txtFiles="";
 				var i=0
 				for (var key in data.data)
 				{
-					txtFiles=txtFiles+"<div class='doc-list-item'><a href='' onclick='selectPaper("+data.data[key].id+");return false;'>";
-					if (data.data[key].controlled=='oui') {	txtFiles=txtFiles+data.data[key].reference+' (v'+data.data[key].version+') '+data.data[key].status+' - ';	}
+					txtFiles=txtFiles+"<div class='doc-list-item paper-option link' onclick='selectPaper("+data.data[key].id+");return false;'>";
+					if (data.data[key].controlled=='oui')
+					{	
+						txtFiles+='<span class="paper-ref" title="Document contrôlé"><i class="mdi mdi-shield-check-outline"></i>'+data.data[key].reference+'</span>';
+						txtFiles+=' (v'+data.data[key].version+') '+data.data[key].status+' ';	
+					}
 					txtFiles=txtFiles+data.data[key].title;
-					txtFiles=txtFiles+"</a></div>";
+
+					if ((data.data[key].controlled=='oui') && (data.data[key].status=='draft'))
+					{	
+						txtFiles+='<span class="paper-draft">Brouillon</span>';
+					}
+
+					txtFiles=txtFiles+"</div>";
 					i=i+1;
 					tabPaper[data.data[key].id]=data.data[key].title;
 				}

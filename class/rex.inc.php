@@ -275,7 +275,7 @@ class rex_class extends objet_core
 					$ret.="<tr><th>".$ln."</th>";
 					foreach($tabCol as $c=>$cn)
 					{
-						$ret.="<td style='background-color:".$tabBg[$l.$c].";'>".(($this->data[$key]==$l.$c) ? "x" : "")."</td>";
+						$ret.="<td style='background-color:".$tabBg[$l.$c].";'>".(($this->data[$key]==$l.$c) ? "<i class='mdi mdi-checkbox-blank-circle'></i>" : "")."</td>";
 					}
 					$ret.="</tr>";
 				}
