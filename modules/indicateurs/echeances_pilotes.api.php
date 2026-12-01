@@ -60,7 +60,7 @@
 	$lstusr=ListActiveUsers($sql,"std","");
 	
 	foreach($lstusr as $i=>$id)
-	  {
+    {
 		foreach($tabecheance as $ii=>$t)
 		{
 			$dte = new echeance_core(0,$sql,$id);
@@ -68,17 +68,16 @@
 
             if ( ($dte->dte_echeance!="0000-00-00") && ($dte->dte_echeance!="") )
             {
-                if (strtotime($dte->dte_echeance)<time()+24*3600*400)
+                if (strtotime($dte->dte_echeance)>time()-24*3600*400)
                 {
-
-                }
-                else if (strtotime($dte->dte_echeance)<time())
-                {
-                    $data[$t]["expire"]++;
-                }
-                else if (strtotime($dte->dte_echeance)<time()+24*3600*30)
-                {
-                    $data[$t]["planifie"]++;
+                    if (strtotime($dte->dte_echeance)<time())
+                    {
+                        $data[$t]["expire"]++;
+                    }
+                    else if (strtotime($dte->dte_echeance)<time()+24*3600*30)
+                    {
+                        $data[$t]["planifie"]++;
+                    }
                 }
             }
 		}
