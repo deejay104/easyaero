@@ -66,9 +66,13 @@
 			$dte = new echeance_core(0,$sql,$id);
 			$dte->loadtype($ii);
 
-            if ( ($dte->dte_echeance!="0000-00-00") && ($dte->dte_echeance!="") && (date_diff_day($dte->dte_echeance, now())<400) )
+            if ( ($dte->dte_echeance!="0000-00-00") && ($dte->dte_echeance!="") )
             {
-                if (strtotime($dte->dte_echeance)<time())
+                if (strtotime($dte->dte_echeance)<time()+24*3600*400)
+                {
+
+                }
+                else if (strtotime($dte->dte_echeance)<time())
                 {
                     $data[$t]["expire"]++;
                 }
