@@ -22,8 +22,6 @@
 
 // ---- Données de formation
 
-	require_once ($appfolder."/class/synthese.inc.php");
-
     $data=array(
         "1"=>array("id"=>1,"ordre"=>1,"nb"=>0,"tranche"=>"< 25 ans"),
         "2"=>array("id"=>2,"ordre"=>2,"nb"=>0,"tranche"=>"25-39"),
@@ -48,7 +46,7 @@
 			$age=0;
         }
 
-        if ($age<25)
+        if (($age>0) && ($age<25))
         {
             $data[1]["nb"]=$data[1]["nb"]+1;
         }
