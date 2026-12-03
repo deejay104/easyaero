@@ -22,12 +22,12 @@
 	$tmpl_custom = LoadTemplate("custom");
 	$tmpl_custom->assign("path_module",$corefolder."/".$module."/".$mod);
 
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 	$form_lache=CheckVar("form_lache","array");
 	
 // ---- Charge l'utilisateur
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 	$usrcus = new user_class($id,$sql,true);
 	$usrcus->LoadRoles();
 	$usrcus->LoadLache();

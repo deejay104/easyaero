@@ -81,10 +81,10 @@ class ress_class extends objet_core
 	}
 
 	# Show informations
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
 		$render=$typeaff;
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 
 		$sql=$this->sql;
 		$txt="";

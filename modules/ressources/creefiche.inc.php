@@ -20,8 +20,8 @@
 ?>
 
 <?php
-	require_once ($appfolder."/class/maintenance.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/maintenance.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Droit d'accès
 	if (!GetDroit("AccesFichesMaintenance")) { FatalError("Accès non authorisé (AccesFichesMaintenance)"); }
@@ -75,7 +75,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once($appfolder."/modules/".$mod."/menu.inc.php");
+	require_once(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 

@@ -1,8 +1,8 @@
 <?php
     if (!GetDroit("AccesFormations")) { FatalError("Accès non autorisé (AccesFormations)"); }
 
-	require_once ($appfolder."/class/synthese.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ----
 	$crit=checkVar("crit","varchar",20,"actif");

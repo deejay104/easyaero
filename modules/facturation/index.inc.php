@@ -27,8 +27,8 @@
 <?
 	if (!GetDroit("AccesFactures")) { FatalError("Accès non autorisé (AccesFactures)"); }
 
-  	require_once ($appfolder."/class/facture.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+  	require_once (APP_ROOT."/class/facture.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Charge le template
 	// $tmpl_x = new XTemplate (MyRep("index.htm"));

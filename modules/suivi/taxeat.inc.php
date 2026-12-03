@@ -21,18 +21,18 @@
 <?php
 	if (!GetDroit("AccesSuiviTaxeAT")) { FatalError("Accès non autorisé (AccesSuiviTaxeAT)"); }
 
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
-	require_once ($appfolder."/class/navigation.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/navigation.inc.php");
 
 	$tmpl_x->assign("FormulaireBackgroundNormal",$MyOpt["styleColor"]["FormulaireBackgroundNormal"]);
 
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once($appfolder."/modules/".$mod."/menu.inc.php");
+	require_once(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 	addPageMenu("","suivi","Ajouter","#","",false,"","OpenDialog()");

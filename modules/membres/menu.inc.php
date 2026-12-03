@@ -7,7 +7,7 @@
 	addPageMenu("","aviation","Livret de progression",geturl("aviation","syntheses","uid=".$id),"");
 
 // ---- Disponibilité instructeur
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 	$usrcus = new user_class($id,$sql,true);
 	$usrcus->LoadRoles();
 

@@ -22,9 +22,9 @@
 <?php
 	if (!GetDroit("AccesBaptemes")) { FatalError("Accès non autorisé (AccesBaptemes)"); }
 
-	require_once ($appfolder."/class/bapteme.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/bapteme.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ----
 	if (GetDroit("CreeBapteme"))

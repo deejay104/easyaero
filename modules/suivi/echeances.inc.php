@@ -24,10 +24,10 @@
 	if (!GetDroit("AccesSuiviEcheances")) { FatalError("Accès non autorisé (AccesSuiviEcheances)"); }
 
 // ---- Charge les dépendances
-	require_once ("class/echeance.inc.php");
-	require_once ($appfolder."/class/echeance.inc.php");
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (CORE_ROOT."/class/echeance.inc.php");
+	require_once (APP_ROOT."/class/echeance.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Vérifie les variables
 
@@ -38,7 +38,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once($appfolder."/modules/".$mod."/menu.inc.php");
+	require_once(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche les types d'échéance

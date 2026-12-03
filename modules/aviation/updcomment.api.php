@@ -13,9 +13,9 @@
     $data=checkVar("data", "array");
     $comment=$data["comment"];
 
-    require_once ($appfolder."/class/bapteme.inc.php");
-    require_once ($appfolder."/class/user.inc.php");
-    require_once ("class/document.inc.php");
+    require_once (APP_ROOT."/class/bapteme.inc.php");
+    require_once (APP_ROOT."/class/user.inc.php");
+    require_once (CORE_ROOT."/class/document.inc.php");
 
     $btm = new bapteme_class($id,$sql);
     if ($btm->id==0) {

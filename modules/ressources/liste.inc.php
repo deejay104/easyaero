@@ -20,9 +20,9 @@
 ?>
 
 <?php
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/maintenance.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/maintenance.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Vérifie les variables
 	$ress=checkVar("trie","numeric");
@@ -31,7 +31,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require($appfolder."/modules/".$mod."/menu.inc.php");
+	require(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche le sous-menu

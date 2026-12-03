@@ -30,7 +30,7 @@
 <?
 	if (!GetDroit("AccesPresence")) { FatalError("Acc�s non autoris� (AccesPresence)"); }
 
-	require_once ("class/abonnement.inc.php");
+	require_once (CORE_ROOT."/class/abonnement.inc.php");
 // ---- Charge le template
 	$tmpl_x = new XTemplate (MyRep("ponctuel.htm"));
 	$tmpl_x->assign("path_module","$module/$mod");

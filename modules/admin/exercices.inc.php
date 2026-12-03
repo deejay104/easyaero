@@ -22,7 +22,7 @@
 <?php
 	if (!GetDroit("AccesConfigExercices")) { FatalError("Accès non autorisé (AccesConfigExercices)"); }
 
-	require_once ($appfolder."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
 
 // ---- Vérifie les variables
 	$form_data=checkVar("form_data","array");
@@ -32,7 +32,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once("modules/".$mod."/menu.inc.php");
+	require_once(CORE_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 
@@ -64,6 +64,7 @@
 	if ($formation->val("status")=="draft")
 	{
 		$tmpl_x->parse("corps.btn_ajouter");
+		$tmpl_x->parse("corps.btn_supprimer");
 	}
 
 // ---- Affiche la page demandée

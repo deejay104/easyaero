@@ -22,8 +22,8 @@
 <?php
 	if (!GetDroit("AccesMembres")) { FatalError($tabLang["lang_accessdenied"]." (AccesMembres)"); }
 
-	require_once ("class/document.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Valide les variables
 	$aff=checkVar("aff","varchar");

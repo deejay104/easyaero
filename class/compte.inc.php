@@ -1,5 +1,5 @@
 <?php
-require_once ("class/user.inc.php");
+require_once (CORE_ROOT."/class/user.inc.php");
 
 class compte_class{
 

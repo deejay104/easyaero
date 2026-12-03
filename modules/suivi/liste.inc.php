@@ -22,8 +22,8 @@
 <?php
 	if (!GetDroit("AccesSuiviListeComptes")) { FatalError("Accès non autorisé (AccesSuiviListeComptes)"); }
 
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Vérifie les variables
 	$order=checkVar("order","varchar");
@@ -32,7 +32,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once($appfolder."/modules/".$mod."/menu.inc.php");
+	require_once(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche les infos

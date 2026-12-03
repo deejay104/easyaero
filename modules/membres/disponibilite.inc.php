@@ -26,7 +26,7 @@
 	  { FatalError("Accès non autorisé (AccesDisponibilites)"); }
 
 // ---- Affiche le menu
-  	require_once ($appfolder."/class/user.inc.php");
+  	require_once (APP_ROOT."/class/user.inc.php");
 
 	$usr = new user_class($id,$sql,((GetMyId($id)) ? true : false));
 

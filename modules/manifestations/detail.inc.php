@@ -17,9 +17,9 @@
 ?>
 
 <?php
-	require_once ($appfolder."/class/manifestation.inc.php");
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/manifestation.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 
 // ---- Vérifie les variables

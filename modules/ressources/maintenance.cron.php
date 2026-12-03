@@ -2,8 +2,8 @@
 	if ($gl_mode!="batch")
 	  { FatalError("Acces refusé","Ne peut etre executé qu'en arriere plan"); }
 
-  	require_once ($appfolder."/class/user.inc.php");
-  	require_once ($appfolder."/class/ressources.inc.php");
+  	require_once (APP_ROOT."/class/user.inc.php");
+  	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Variables
 	$mailfrom=array();

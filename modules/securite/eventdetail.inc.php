@@ -20,11 +20,11 @@
 ?>
 
 <?php
-	require_once ($appfolder."/class/evenement.inc.php");
-	require_once ($appfolder."/class/rex.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/evenement.inc.php");
+	require_once (APP_ROOT."/class/rex.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
-	require_once ("class/document.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ---- Vérifie le droit d'accès
 	if (!GetDroit("AccesEvents")) { FatalError("Accès non autorisé (AccesEvents)"); }
@@ -86,7 +86,7 @@
 	*/
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once($appfolder."/modules/".$mod."/menu.inc.php");
+	require_once(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 	
 

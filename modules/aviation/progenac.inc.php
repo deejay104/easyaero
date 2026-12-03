@@ -22,10 +22,10 @@
 <?php
 	// if (!GetDroit("AccesSynthese")) { FatalError("Accès non autorisé (AccesSynthese)"); }
 
-	require_once ($appfolder."/class/synthese.inc.php");
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Initialise les variables
 	$uid=checkVar("uid","numeric");
@@ -43,7 +43,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once($appfolder."/modules/".$mod."/menu.inc.php");
+	require_once(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 	
 // ---- Affiche le sous menu

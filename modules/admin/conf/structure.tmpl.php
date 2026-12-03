@@ -239,35 +239,35 @@ $tabCustom=Array
 
 );
 
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 	$obj=new user_class(0,$sql);
 	$obj->genSqlTab($tabTmpl);
 
-	require_once ($appfolder."/class/bapteme.inc.php");
+	require_once (APP_ROOT."/class/bapteme.inc.php");
 	$obj=new bapteme_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	$obj=new bapteme_comment_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ($appfolder."/class/navigation.inc.php");
+	require_once (APP_ROOT."/class/navigation.inc.php");
 	$obj=new navpoint_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	$obj=new terrain_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	
-	require_once ($appfolder."/class/manifestation.inc.php");
+	require_once (APP_ROOT."/class/manifestation.inc.php");
 	$obj=new manip_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ($appfolder."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
 	$obj=new resa_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 	$obj=new ress_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ($appfolder."/class/maintenance.inc.php");
+	require_once (APP_ROOT."/class/maintenance.inc.php");
 	$obj=new maint_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	$obj=new fichemaint_class(0,$sql);
@@ -275,24 +275,24 @@ $tabCustom=Array
 	$obj=new atelier_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ("class/echeance.inc.php");
-	require_once ($appfolder."/class/echeance.inc.php");
+	require_once (CORE_ROOT."/class/echeance.inc.php");
+	require_once (APP_ROOT."/class/echeance.inc.php");
 	$obj=new echeance_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	$obj=new echeancetype_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ($appfolder."/class/rex.inc.php");
+	require_once (APP_ROOT."/class/rex.inc.php");
 	$obj=new rex_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ($appfolder."/class/evenement.inc.php");
+	require_once (APP_ROOT."/class/evenement.inc.php");
 	$obj=new event_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	$obj=new event_comment_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 
-	require_once ($appfolder."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
 
 	$obj=new formation_class(0,$sql);
 	$obj->genSqlTab($tabCustom);

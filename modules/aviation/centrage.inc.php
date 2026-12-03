@@ -20,7 +20,7 @@
 ?>
 
 <?php
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Initialisation des variables
 	$id=checkVar("id","numeric",0,isset($idvol) ? $idvol : 0);

@@ -9,9 +9,9 @@
 	// error_log(print_r($_REQUEST,true));
 	$ret=array();
 
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 	$c=checkVar("columns","array");
 	$o=checkVar("order","array");

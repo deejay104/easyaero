@@ -217,10 +217,10 @@ class user_class extends user_core
 	}
 
 	
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
 		$render=$typeaff;
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 
 		$sql=$this->sql;
 		$txt="";

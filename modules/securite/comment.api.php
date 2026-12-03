@@ -13,9 +13,9 @@
     $data=checkVar("data", "array");
     $comment=$data["comment"];
 
-    require_once ($appfolder."/class/evenement.inc.php");
-    require_once ($appfolder."/class/user.inc.php");
-    require_once ("class/document.inc.php");
+    require_once (APP_ROOT."/class/evenement.inc.php");
+    require_once (APP_ROOT."/class/user.inc.php");
+    require_once (CORE_ROOT."/class/document.inc.php");
 
     $evt = new event_class($id,$sql);
     if ($evt->id==0) {

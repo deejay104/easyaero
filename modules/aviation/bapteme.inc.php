@@ -24,9 +24,9 @@
 	if (!GetDroit("AccesBapteme"))
 	  { FatalError("Accès non autorisé (AccesBapteme)"); }
 
-	require_once ($appfolder."/class/bapteme.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/bapteme.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Initialisation des variables
 
@@ -118,7 +118,7 @@
 // ---- Réserve l'avion
 	if (($fonc=="reserver") && ($btm->data["id_resa"]==0))
 	{
-		require_once ($appfolder."/class/reservation.inc.php");
+		require_once (APP_ROOT."/class/reservation.inc.php");
 		$resa=new resa_class(0,$sql);
 
 		$resa->description=$btm->val("type")." ".$btm->val("nom")."\nTéléphone: ".$btm->val("telephone")."\nNuméro: ".$btm->val("num");
@@ -172,7 +172,7 @@
 // ---- Annuler réservation
 	if (($fonc=="annulevol") && ($id>0))
 	{
-		require_once ($appfolder."/class/reservation.inc.php");
+		require_once (APP_ROOT."/class/reservation.inc.php");
 		$resa=new resa_class($btm->data["id_resa"],$sql);
 		$resa->Delete();
 

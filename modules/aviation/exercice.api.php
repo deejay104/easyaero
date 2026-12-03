@@ -7,7 +7,7 @@
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
 // ----
-	require_once ($appfolder."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
 
 	$id=checkVar("id","numeric");
 	$idformation=checkVar("idformation","numeric");

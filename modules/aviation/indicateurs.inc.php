@@ -20,7 +20,7 @@
 ?>
 
 <?php
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 	
 // ---- Vérification des données

@@ -22,7 +22,7 @@
 <?php
 	if (!GetDroit("AccesEvents")) { FatalError("Accès non autorisé (AccesEvents)"); }
 	
-	require_once ($appfolder."/class/evenement.inc.php");
+	require_once (APP_ROOT."/class/evenement.inc.php");
 
 // ---- Vérification des données
 	$order=checkVar("order","varchar");
@@ -30,7 +30,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require($appfolder."/modules/".$mod."/menu.inc.php");
+	require(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche le sous-menu

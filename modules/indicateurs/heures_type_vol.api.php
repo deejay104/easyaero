@@ -8,9 +8,9 @@
     { header("HTTP/1.0 401 Unauthorized"); exit; }
 
 // ----
-	require_once ($appfolder."/class/ressources.inc.php");
-	require_once ("class/echeance.inc.php");
-	require_once ($appfolder."/class/echeance.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
+	require_once (CORE_ROOT."/class/echeance.inc.php");
+	require_once (APP_ROOT."/class/echeance.inc.php");
 
 // ---- Affiche les données avions
 

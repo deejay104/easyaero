@@ -30,8 +30,8 @@
 	if ((!GetDroit("AccesFactures")) && (!GetMyId($fac->uid)))
 	  { FatalError("Accès non autorisé (AccesFactures)"); }
 
-  	require_once ($appfolder."/class/facture.inc.php");
-  	require_once ($appfolder."/class/user.inc.php");
+  	require_once (APP_ROOT."/class/facture.inc.php");
+  	require_once (APP_ROOT."/class/user.inc.php");
 
 	$facid=checkVar("facid","varchar",10);
 

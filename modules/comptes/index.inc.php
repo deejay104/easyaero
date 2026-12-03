@@ -22,8 +22,8 @@
 <?php
 	if (!GetDroit("AccesCompte")) { FatalError("Accès non autorisé (AccesCompte)"); }
 
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Récupère les variables
 	$id=checkVar("id","numeric");
@@ -38,7 +38,7 @@
 	
 // ---- Affiche le menu
 	$aff_menu="";
-	require($appfolder."/modules/".$mod."/menu.inc.php");
+	require(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Liste des comptes

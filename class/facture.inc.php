@@ -231,8 +231,8 @@ class facture_class
 	function FacturePDF($mode="I") {
 		global $MyOpt,$tabJour,$tabMois;
 		
-		require_once('external/tcpdf/config/lang/eng.php');
-		require_once('external/tcpdf/tcpdf.php');
+		require_once(CORE_ROOT."/external/tcpdf/config/lang/eng.php");
+		require_once(CORE_ROOT."/external/tcpdf/tcpdf.php");
 
 		$sql=$this->sql;
 
@@ -313,8 +313,8 @@ class facture_class
 	
 	
 	// ---- Affecte les variables d'affichage
-		require_once('external/tcpdf/config/lang/eng.php');
-		require_once('external/tcpdf/tcpdf.php');
+		require_once("CORE_ROOT."/external/tcpdf/config/lang/eng.php");
+		require_once(CORE_ROOT."/external/tcpdf/tcpdf.php");
 	
 		// create new PDF document
 		$pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, false, 'ISO-8859-1', false);

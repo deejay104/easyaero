@@ -24,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 }
 
 // ──────────────────────────────────────────────────────────────────────────
-require_once ($appfolder."/class/bapteme.inc.php");
-require_once ($appfolder."/class/user.inc.php");
+require_once (APP_ROOT."/class/bapteme.inc.php");
+require_once (APP_ROOT."/class/user.inc.php");
 
 $uuid=checkVar("uuid", "uuid");
 

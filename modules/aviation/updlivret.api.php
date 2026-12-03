@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
-	require_once ($appfolder."/class/synthese.inc.php");
-	require_once ("class/document.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
+	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ---- Variable
 	$id=checkVar("id","numeric");

@@ -1,6 +1,6 @@
 <?php
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))

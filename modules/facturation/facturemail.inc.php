@@ -25,8 +25,8 @@
 ?>
 
 <?
-	require_once ("class/abonnement.inc.php");
-  	require_once ("class/facture.inc.php");
+	require_once (CORE_ROOT."/class/abonnement.inc.php");
+  	require_once (CORE_ROOT."/class/facture.inc.php");
 
 	set_time_limit(0);
 
@@ -39,12 +39,12 @@
 	if (!file_exists("config/config.inc.php"))
 	  { myPrint("Fichier de configuration introuvable","Il manque le fichier de configuration 'config/config.inc.php'."); exit; }
 
-// ---- Récupère l'adresse email de l'émetteur
+// ---- Rï¿½cupï¿½re l'adresse email de l'ï¿½metteur
 	$clubusr = new user_class($MyOpt["uid_club"],$sql);
 	$from=$clubusr->data["mail"];
 
 
-// ---- Définit les variables
+// ---- Dï¿½finit les variables
 	myPrint("Script pour la notification de nouvelle facture.");
 
 // ---- Lit les factures

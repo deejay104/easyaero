@@ -4,7 +4,7 @@
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
 // ---- Charge les dépendances
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Vérifie les paramètres
 

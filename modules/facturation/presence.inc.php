@@ -1,9 +1,9 @@
 <?
 // ---------------------------------------------------------------------------------------------
-//   Saisie des présences
+//   Saisie des prï¿½sences
 // ---------------------------------------------------------------------------------------------
 //   Variables  : 
-//	$dte - Jour à traiter
+//	$dte - Jour ï¿½ traiter
 // ---------------------------------------------------------------------------------------------
 /*
     SoceIt v2.2 ($Revision: 456 $)
@@ -26,9 +26,9 @@
 ?>
 
 <?
-	if (!GetDroit("AccesPresence")) { FatalError("Accès non autorisé (AccesPresence)"); }
+	if (!GetDroit("AccesPresence")) { FatalError("Accï¿½s non autorisï¿½ (AccesPresence)"); }
 
-	require_once ("class/abonnement.inc.php");
+	require_once (CORE_ROOT."/class/abonnement.inc.php");
 // ---- Charge le template
 	$tmpl_x = new XTemplate (MyRep("presence.htm"));
 	$tmpl_x->assign("path_module","$module/$mod");
@@ -76,7 +76,7 @@
 					$st=$tabPlage[$p]["deb"];
 					$et=$tabPlage[$p]["fin"];
 
-// Convertir $st et $et en heure de la journée
+// Convertir $st et $et en heure de la journï¿½e
 
 					$query ="INSERT ".$MyOpt["tbl"]."_presence (uid,dte,dtedeb,dtefin,type,zone,regime,tpspaye,tpsreel,age,handicap) ";
 					$query.="VALUES ('$puid','".date("Ym",strtotime($dte))."','$dte ".$st.":00','$dte ".$et.":00','".$type."','".$usr->zone."','".$usr->data["regime"]."','".($et-$st)."','".(substr($ttype,1,1)*($et-$st))."','".$usr->CalcAge($dte)."','".$usr->data["handicap"]."')";
@@ -114,14 +114,14 @@
 
 // ---- Liste des familles
 	$tabTitre=array();
-	$tabTitre["prenom"]["aff"]="Prénom";
+	$tabTitre["prenom"]["aff"]="Prï¿½nom";
 	$tabTitre["prenom"]["width"]=150;
 	$tabTitre["nom"]["aff"]="Nom";
 	$tabTitre["nom"]["width"]=150;
 
 	$tabRTitre=array();
 
-	// Charger la table des présences
+	// Charger la table des prï¿½sences
 	$query="SELECT * FROM ".$MyOpt["tbl"]."_presence WHERE dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59'";
 	$sql->Query($query);
 	$tabPresence=array();
@@ -147,15 +147,15 @@
 		$tabValeur[$i]["nom"]["aff"]="<A href='membres.php?rub=detail&id=$id'>".$usr->aff("nom")."</a>";
 
 		// Recherche des abonnements actifs (via fonction de la classe)
-		// Résultat = liste des mouvements dans un tableau 
+		// Rï¿½sultat = liste des mouvements dans un tableau 
 		//   $tabAbo[$i]["abo"]="123456A";
 		//   $tabAbo[$i]["mouvid"]="xxx";
 		//   $tabAbo[$i]["jx"]="X";
 		
 		$tabAbo=TodayAbonnement($sql,$dte,$id);
 
-		// Pour chaque ligne d'abonnement cocher la journée, midi ou soir en fonction de la valeur par défaut
-		// type J : Journée, A : matin, M : mercredi, P : après-midi, S : soir
+		// Pour chaque ligne d'abonnement cocher la journï¿½e, midi ou soir en fonction de la valeur par dï¿½faut
+		// type J : Journï¿½e, A : matin, M : mercredi, P : aprï¿½s-midi, S : soir
 
 		$t=array();
 		$tt=array();
@@ -179,7 +179,7 @@
 
 		  }		
 
-		// Gère la présence sur une journée
+		// Gï¿½re la prï¿½sence sur une journï¿½e
 		if (is_array($MyOpt["tabPresencePlage"][$todayType.$d["j".$todayNum]]))
 		  {
 		  	foreach ($MyOpt["tabPresencePlage"][$todayType.$d["j".$todayNum]] as $k=>$v)
@@ -199,7 +199,7 @@
 		  }
 
 
-		// Si une valeur existe dans la table des présences la charger au dessus de ce que donne la ligne d'abonnement
+		// Si une valeur existe dans la table des prï¿½sences la charger au dessus de ce que donne la ligne d'abonnement
 		if (count($tabPresence[$id])>0)
 		  {
 			foreach ($tabPresence[$id] as $type=>$tps)
@@ -255,7 +255,7 @@
 	  }
 
 
-	// Défini l'ordre
+	// Dï¿½fini l'ordre
 	if ($order=="") { $order="nom"; }
 	if ($trie=="") { $trie="d"; }
 

@@ -4,7 +4,7 @@
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
 // ---- Vérifie les paramètres
-	require_once ($appfolder."/class/manifestation.inc.php");
+	require_once (APP_ROOT."/class/manifestation.inc.php");
 
 
 	// Short-circuit if the client did not give us a date range.

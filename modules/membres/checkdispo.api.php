@@ -20,7 +20,7 @@
 //	$fin=strtotime("2013-08-07 18:00");
 
 // ---- Charge les informations sur le chargement
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 	$result=array("status"=>200);
 

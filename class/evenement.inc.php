@@ -28,8 +28,8 @@ $tabValeurConstat["inprg"]="En cours";
 $tabValeurConstat["close"]="Cloturé";
 $tabValeurConstat["cancel"]="Annulé";
 
-require_once ("class/folder.inc.php");
-require_once ($appfolder."/class/rex.inc.php");
+require_once (CORE_ROOT."/class/folder.inc.php");
+require_once (APP_ROOT."/class/rex.inc.php");
 
 // Class Utilisateur
 class event_class extends objet_core
@@ -89,9 +89,9 @@ class event_class extends objet_core
 		return parent::save();
 	}
 
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 		$sql=$this->sql;
 
 		if ($key=="risk")

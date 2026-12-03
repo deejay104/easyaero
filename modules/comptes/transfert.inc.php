@@ -22,8 +22,8 @@
 <?php
 	if (!GetDroit("AccesTransfert")) { FatalError("Accès non autorisé (AccesTransfert)"); }
 
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Initialise les variables
 
@@ -33,7 +33,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require($appfolder."/modules/".$mod."/menu.inc.php");
+	require(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Enregistre

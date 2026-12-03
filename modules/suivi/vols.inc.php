@@ -21,17 +21,17 @@
 <?php
 	if (!GetDroit("AccesSuiviVols")) { FatalError("Accès non autorisé (AccesSuiviVols)"); }
 
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/compte.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Vérifie les variables
 	$idavion=checkVar("idavion","numeric");
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require_once($appfolder."/modules/".$mod."/menu.inc.php");
+	require_once(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Charge les tarifs

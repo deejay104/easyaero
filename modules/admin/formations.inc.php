@@ -32,6 +32,6 @@
 	$tmpl_x->assign("path_core",$corefolder);
 	$tmpl_x->assign("path_module",$module."/".$mod);
 
-	include($appfolder."/modules/admin/".$page.".inc.php");
+	include(APP_ROOT."/modules/admin/".$page.".inc.php");
 	
 ?>

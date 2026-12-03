@@ -20,11 +20,11 @@
 ?>
 
 <?
-	require_once ($appfolder."/class/synthese.inc.php");
-	require_once ($appfolder."/class/navigation.inc.php");
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/navigation.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 // ---- Initialise les variables
 	$id=checkVar("id","numeric");
@@ -214,7 +214,7 @@
 
 // ---- Affiche le menu
 	$aff_menu="";
-	require($appfolder."/modules/".$mod."/menu.inc.php");
+	require(APP_ROOT."/modules/".$mod."/menu.inc.php");
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 

@@ -21,7 +21,7 @@
 
 	if (!GetDroit("AccesConfigFormations")) { FatalError("Accès non autorisé (AccesConfigFormations)"); }
 
-	require_once ($appfolder."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
 
 // ---- Vérifie les variables
 	$form_data=checkVar("form_data","array");

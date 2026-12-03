@@ -4,33 +4,35 @@
 
 // ---- Dossier framework
 	$corefolder="core";
-	$appfolder="..";
+
+	define("APP_ROOT",__DIR__."/..");
+	define("CORE_ROOT",APP_ROOT."/core");
 	chdir("../".$corefolder);
 
 // ---- Charge la config  
-  	require ($appfolder."/config/config.inc.php");
-	require ($appfolder."/config/variables.inc.php");
+  	require (APP_ROOT."/config/config.inc.php");
+	require (APP_ROOT."/config/variables.inc.php");
 
-// ---- Défini les variables globales
+// ---- DÃ©fini les variables globales
 	$prof="";
 	$gl_mode="batch";
 	
-	require ("lib/fonctions.inc.php");
+	require (CORE_ROOT."/lib/fonctions.inc.php");
 
 
-// ---- Charge le numéro de version
-	require ("version.php");
+// ---- Charge le numÃ©ro de version
+	require (CORE_ROOT."/version.php");
 
-// ---- Se connecte à la base MySQL
-	require ("class/objet.inc.php");
-	require ("class/mysql.inc.php");
-	require ("class/user.inc.php");
-	require ($appfolder."/class/user.inc.php");
+// ---- Se connecte Ã  la base MySQL
+	require (CORE_ROOT."/class/objet.inc.php");
+	require (CORE_ROOT."/class/mysql.inc.php");
+	require (CORE_ROOT."/class/user.inc.php");
+	require (APP_ROOT."/class/user.inc.php");
 
 	$sql = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db);
 	$sql_cron = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db);
 
-// ---- Défini l'utilisateur d'execution du batch
+// ---- DÃ©fini l'utilisateur d'execution du batch
 	if ((!is_numeric($MyOpt["uid_system"])) || ($MyOpt["uid_system"]==0))
 	  { echo("Compte systeme introuvable"); exit; }
 
@@ -42,16 +44,16 @@
 		$myuser = new user_core($gl_uid,$sql,true);
 	}
 
-// ---- Timezone d'exécution
+// ---- Timezone d'exÃ©cution
 	if ($MyOpt["timezone"]!="")
 	  { date_default_timezone_set($MyOpt["timezone"]); }
 	
 // ---- Fonction des informations de l'utilisateur
 	$module="modules";
 	$mod="admin";
-	require($appfolder."/modules/admin/signcompte.api.php");
+	require(APP_ROOT."/modules/admin/signcompte.api.php");
 
-// ---- Ferme la connexion à la base de données	
+// ---- Ferme la connexion Ã  la base de donnï¿½es	
  	$sql->closedb();
 
 ?>

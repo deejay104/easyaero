@@ -25,7 +25,7 @@
 ?>
 
 <?
-	require_once ("class/abonnement.inc.php");
+	require_once (CORE_ROOT."/class/abonnement.inc.php");
 
 // ---- Variables
 	$dte=date("Y-m-d");
@@ -36,7 +36,7 @@
 	if (!file_exists("config/config.inc.php"))
 	  { myPrint("Fichier de configuration introuvable","Il manque le fichier de configuration 'config/config.inc.php'."); exit;}
 
-// ---- Lit les paramètres
+// ---- Lit les paramï¿½tres
 
 	if (file_exists("temp/abo.txt"))
 	  { $t=filemtime("temp/abo.txt"); }
@@ -45,8 +45,8 @@
 
 	if ((time()-$t)<20*3600)
 	  {
-		myPrint("Ce script ne peut s'exécuter qu'une fois par jour.");
-		echo "Ce script ne peut s'exécuter qu'une fois par jour.";
+		myPrint("Ce script ne peut s'exï¿½cuter qu'une fois par jour.");
+		echo "Ce script ne peut s'exï¿½cuter qu'une fois par jour.";
 	  }
 	else
 	  {

@@ -22,8 +22,8 @@
 <?php
 	if (!GetDroit("AccesReservations")) { FatalError("Accès non autorisé (AccesReservations)"); }
 
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
 
  
 // ---- Définition des constantes

@@ -22,7 +22,7 @@
 
 // ---- Données de formation
 
-	require_once ($appfolder."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
 
     $data=array(
         "MNA"=>array("id"=>1,"ordre"=>1,"nb"=>0,"libelle"=>"Maniabilité"),

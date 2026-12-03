@@ -109,7 +109,7 @@ class livret_class extends objet_core
 		"theory"=>array("no"=>"red","yes"=>"blue","ok"=>"green"),
 	);
 
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
 		if ($this->id>0)
 		{
@@ -120,7 +120,7 @@ class livret_class extends objet_core
 			}
 		}
 
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 
 		if (($key=="idformation") && ($typeaff=="form"))
 		{
@@ -335,9 +335,9 @@ class synthese_class extends objet_core
 		parent::__construct($id,$sql);
 	}	
 	
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 
 		if ($render=="form")
 		{
@@ -424,23 +424,23 @@ class synthese_class extends objet_core
 			{
 				$txt=$this->val($key);
 				$res=new livret_class($txt,$this->sql);
-				$ret="<div>".$res->displayDescription()."</div>";
+				$ret=($link) ? "<div>".$res->displayDescription()."</div>" : $res->displayDescription();
 			}
 			else if ($key=="uid_pilote")
 			{
 				$txt=$this->val($key);
 				$res=new user_class($txt,$this->sql);
-				$ret="<div>".$res->val("fullname")."</div>";
+				$ret=($link) ? "<div>".$res->val("fullname")."</div>" : $res->val("fullname");
 			}
 			else if ($key=="uid_instructeur")
 			{
 				$txt=$this->val($key);
 				$res=new user_class($txt,$this->sql);
-				$ret="<div>".$res->val("fullname")."</div>";
+				$ret=($link) ? "<div>".$res->val("fullname")."</div>" : $res->val("fullname");
 			}
 		}
 
-		if  ($render!="form")
+		if (($render!="form") && ($link))
 		{
 			if ($key=="module")
 			{

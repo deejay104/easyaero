@@ -58,9 +58,9 @@ class maint_class extends objet_core
 		// parent::__construct($id,$sql);
 	// }
 	
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 		$sql=$this->sql;
 		if ($render=="form")
 		{

@@ -106,9 +106,9 @@ class rex_class extends objet_core
 		return parent::save();
 	}
 	
-	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="")
+	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
-		$ret=parent::aff($key,$typeaff,$formname,$render,$formid);
+		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 		$sql=$this->sql;
 
 		if (($this->data["risk"]==0) && ($this->data["risque"]>0))

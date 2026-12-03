@@ -14,11 +14,11 @@
 
 
 // ── Load Stripe library ───────────────────────────────────────────────────
-require_once "external/stripe-php/init.php";
+require_once CORE_ROOT."/external/stripe-php/init.php";
 
 // -- Charge les classes
-require_once ($appfolder."/class/bapteme.inc.php");
-require_once ($appfolder."/class/user.inc.php");
+require_once (APP_ROOT."/class/bapteme.inc.php");
+require_once (APP_ROOT."/class/user.inc.php");
 
 $myuser = new user_core($MyOpt["uid_bapteme"],$sql,true);
 

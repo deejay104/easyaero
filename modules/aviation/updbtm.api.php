@@ -64,8 +64,8 @@ $commentaire = trim($body['commentaire'] ?? '');
 
 
 // ── Mise à jour baptème ────────────────────────────────────────────────────
-	require_once ($appfolder."/class/bapteme.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/bapteme.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 	$btm = new bapteme_class(0,$sql);
 	$btm->Create();
@@ -84,7 +84,7 @@ $commentaire = trim($body['commentaire'] ?? '');
 
 // ── Création du PaymentIntent Stripe ─────────────────────────────────────
 // Downloaded from https://github.com/stripe/stripe-php/releases
-	require_once "external/stripe-php/init.php";
+	require_once CORE_ROOT."/external/stripe-php/init.php";
 
 	\Stripe\Stripe::setApiKey($stripeKey);
 

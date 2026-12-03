@@ -29,7 +29,7 @@
 <?
 	if (!GetDroit("AccesAbonnements")) { FatalError("Acc�s non authoris� (AccesAbonnements)"); }
 
-	require_once ("class/abonnement.inc.php");
+	require_once (CORE_ROOT."/class/abonnement.inc.php");
 
 // ---- Charge le template
 	$tmpl_x = new XTemplate (MyRep("abonnement.htm"));

@@ -6,7 +6,7 @@
 	if (!GetDroit("AccesConfigExercices"))
 	{ header("HTTP/1.0 401 Unauthorized"); exit; }
 
-	require_once ($appfolder."/class/synthese.inc.php");
+	require_once (APP_ROOT."/class/synthese.inc.php");
 
 // ---- Variable
 	$id=checkVar("id","numeric",0,-1);

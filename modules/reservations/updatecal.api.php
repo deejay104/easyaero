@@ -14,9 +14,9 @@
 		apiError(500,"Please provide an event id.");
 	}
 
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
 
 	$resa=new resa_class($id,$sql);
 	$resa->dte_deb=date("Y-m-d H:i:s",$jstart);

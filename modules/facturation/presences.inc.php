@@ -28,15 +28,15 @@
 ?>
 
 <?
-	if (!GetDroit("AccesPresences")) { FatalError("Accès non autorisé (AccesPresences)"); }
+	if (!GetDroit("AccesPresences")) { FatalError("Accï¿½s non autorisï¿½ (AccesPresences)"); }
 
-	require_once ("class/abonnement.inc.php");
+	require_once (CORE_ROOT."/class/abonnement.inc.php");
 // ---- Charge le template
 	$tmpl_x = new XTemplate (MyRep("presences.htm"));
 	$tmpl_x->assign("path_module","$module/$mod");
 
 
-// ---- Année
+// ---- Annï¿½e
 	if ((!isset($dtey)) || (!is_numeric($dtey)))
 	  { $dtey=date("Y"); }
 
@@ -141,8 +141,8 @@
 
 		$tabAbo=CountAbonnement($sql,$dte);
 
-		// Pour chaque ligne d'abonnement cocher la journée, midi ou soir en fonction de la valeur par défaut
-		// type J : Journée, A : Matin, M : Midi, P : Après-midi, S : Soir
+		// Pour chaque ligne d'abonnement cocher la journï¿½e, midi ou soir en fonction de la valeur par dï¿½faut
+		// type J : Journï¿½e, A : Matin, M : Midi, P : Aprï¿½s-midi, S : Soir
 		// jour N : Semaine, M : Mercredi, V : Vacances
 
 		$max=$tabPresenceMax[$tabPresenceJour[$tabAbo["type"]]];

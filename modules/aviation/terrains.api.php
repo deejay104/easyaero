@@ -20,9 +20,9 @@
 ?>
 
 <?
-	require_once ($appfolder."/class/reservation.inc.php");
-	require_once ($appfolder."/class/user.inc.php");
-	require_once ($appfolder."/class/navigation.inc.php");
+	require_once (APP_ROOT."/class/reservation.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/navigation.inc.php");
 
 // ---- Vérifie les variables
 	$uid=checkVar("uid","numeric");

@@ -5,11 +5,11 @@
 ?>
 <?php
 	if ($gl_mode!="batch")
-	  { FatalError("Acces refusé","Ne peut etre executé qu'en arriere plan"); }
+	  { FatalError("Acces refusï¿½","Ne peut etre executï¿½ qu'en arriere plan"); }
 
-  	require_once ($appfolder."/class/user.inc.php");
+  	require_once (APP_ROOT."/class/user.inc.php");
 
-// ---- Mail du trésorier
+// ---- Mail du trÃ©sorier
 
 	$mailtre=array();
 	$mailtre["name"]=$MyOpt["site_title"];

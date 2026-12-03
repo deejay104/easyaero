@@ -16,7 +16,7 @@
 	}
 
 // ---- Charge les données utilisateurs
-  	require_once ($appfolder."/class/user.inc.php");
+  	require_once (APP_ROOT."/class/user.inc.php");
 
 	$usr=new user_class($mid,$sql,false,true);
 

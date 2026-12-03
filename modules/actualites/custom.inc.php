@@ -22,10 +22,10 @@
 	$tmpl_custom->assign("path_module",$corefolder."/".$module."/".$mod);
 	$tmpl_custom->assign("corefolder",$corefolder);
 
-	require_once ($appfolder."/class/user.inc.php");
-	require_once ($appfolder."/class/echeance.inc.php");
-	require_once ($appfolder."/class/ressources.inc.php");
-	require_once ($appfolder."/class/manifestation.inc.php");
+	require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/echeance.inc.php");
+	require_once (APP_ROOT."/class/ressources.inc.php");
+	require_once (APP_ROOT."/class/manifestation.inc.php");
 
 // ---- Charge l'utilisateur
 	$myuser = new user_class($gl_uid,$sql,true);
