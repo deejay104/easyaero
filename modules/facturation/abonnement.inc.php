@@ -42,7 +42,7 @@
 	  }
 
 // ---- R�cup�re la liste des mouvements
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_mouvement ORDER BY ordre,description";
+	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste ORDER BY ordre,description";
 	$sql->Query($query);
 	$tabPoste=array();
 	for($i=0; $i<$sql->rows; $i++)
@@ -157,7 +157,7 @@
 		$dte=date("Y-m-d");
 		$query ="SELECT usr.prenom, usr.nom, usr.idcpt, abo.id, abo.uid, abo.abonum, abo.jour_num, abo.jour_sem, ligne.mouvid,ligne.montant,mvt.description,mvt.compte FROM ".$MyOpt["tbl"]."_abonnement AS abo ";
 		$query.="LEFT JOIN ".$MyOpt["tbl"]."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
-		$query.="LEFT JOIN ".$MyOpt["tbl"]."_mouvement AS mvt ON ligne.mouvid=mvt.id ";
+		$query.="LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON ligne.mouvid=mvt.id ";
 		$query.="LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON abo.uid=usr.id ";
 		$query.="WHERE abo.actif='oui' AND usr.actif='oui' AND abo.dtedeb<='$dte' AND abo.dtefin>='$dte' AND abo.id='$id'";
 		$sql->Query($query);

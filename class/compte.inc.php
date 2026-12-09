@@ -22,6 +22,7 @@ class compte_class{
 	public $dte="";
 	public $myuid=0;
 	public $nbmvt=0;
+	public $fitid="";
 
 	public $uid_creat=0;
 	public $dte_creat ="";
@@ -70,7 +71,7 @@ class compte_class{
 	{
 		$this->id=$id;
 		$sql=$this->sql;
-		$query = "SELECT * FROM ".$this->tbl."_comptetemp WHERE id='$id'";
+		$query = "SELECT * FROM ".$this->tbl."_mouvement WHERE id='$id'";
 		$res = $sql->QueryRow($query);
 
 		$this->tiers=$res["tiers"];
@@ -84,134 +85,179 @@ class compte_class{
 		$this->rembfact=$res["rembfact"];
 		$this->dte=date("Ym",strtotime($this->date_valeur));
 		$this->status=$res["status"];
+		$this->fitid=$res["fitid"];
 
 		$this->mvt=json_decode($this->ventilation,true);
 	}
-	
-	function generate($uid,$poste,$txt,$dte,$montant,$ventilation,$facture="NOFAC",$rembfact="")
+
+	function montantBanque($poste,$montant)
+	{
+		$sql=$this->sql;
+		$query="SELECT * FROM ".$this->tbl."_poste WHERE id='".$poste."'";
+		$res=$sql->QueryRow($query);
+
+		if (!isset($res))
+		{
+			return $montant;
+		}
+
+		if ($res["crediteur"]=="B")
+		{ 
+			return -$montant;
+		}
+		
+		return $montant;
+	}	
+
+	function generate($uid,$poste,$txt,$dte,$montant,$ventilation,$facture="NOFAC",$rembfact="",$fitid="")
 	{
 		global $MyOpt;
 
 		$sql=$this->sql;
-		$query="SELECT * FROM ".$this->tbl."_mouvement WHERE id='".$poste."'";
+		$query="SELECT * FROM ".$this->tbl."_poste WHERE id='".$poste."'";
 		$res=$sql->QueryRow($query);
 		$compte=(isset($res["compte"])) ? $res["compte"] : 0;
 
 		$this->tiers=$uid;
+		$this->fitid=$fitid;
 		
-		$deb=array();
 		if ($res["debiteur"]=="B")
-		  { $deb[0]=$MyOpt["uid_banque"]; }
+		{
+			$deb=$MyOpt["uid_banque"];
+		}
 		else if ($res["debiteur"]=="C")
-		  { $deb[0]=$MyOpt["uid_club"]; }
+		{
+			$deb=$MyOpt["uid_club"];
+		}
 		else if ($res["debiteur"]>0)
-		  { $deb[0]=$res["debiteur"]; }
-		else if ($uid=="*")
 		{
-			$query = "SELECT id FROM ".$MyOpt["tbl"]."_utilisateurs WHERE actif='oui' AND virtuel='non'";
-			$sql->Query($query);
-			for($i=0; $i<$sql->rows; $i++)
-			{ 
-				$sql->GetRow($i);
-				$deb[$i]=$sql->data["id"];
-			}
+			$deb=$res["debiteur"];
 		}
 		else
 		{
-			$deb[0]=$uid;
+			$deb=$uid;
 		}
-		$this->deb=$deb[0];
+		$this->deb=$deb;
 
-		$cre=array();
 		if ($res["crediteur"]=="B")
-		  { $cre[0]=$MyOpt["uid_banque"]; }
+		{ 
+			$cre=$MyOpt["uid_banque"];
+		}
 		else if ($res["crediteur"]=="C")
-		  { $cre[0]=$MyOpt["uid_club"]; }
+		{ 
+			$cre=$MyOpt["uid_club"];
+		}
 		else if ($res["crediteur"]>0)
-		  { $cre[0]=$res["crediteur"]; }
-		else if ($uid=="*")
-		{
-			$query = "SELECT id FROM ".$MyOpt["tbl"]."_utilisateurs WHERE actif='oui' AND virtuel='non'";
-			$sql->Query($query);
-			for($i=0; $i<$sql->rows; $i++)
-			{ 
-				$sql->GetRow($i);
-				$cre[$i]=$sql->data["id"];
-			}
+		{ 
+			$cre=$res["crediteur"];
 		}
 		else
 		{
-			$cre[0]=$uid;
+			$cre=$uid;
 		}
-		$this->cre=$cre[0];
+		$this->cre=$cre;
 
 		$i=1;
-		foreach ($deb as $d)
+		if (($cre>0) && ($deb>0) && ($dte!=""))
 		{
-		    foreach ($cre as $c)
-		    {
-				if (($c>0) && ($d>0) && ($dte!=""))
+			// Vérifie le montant
+			if (!is_numeric($montant))
+			{
+				$montant=0;
+			}
+			preg_match("/^(-?[0-9]*)\.?,?([0-9]*)?$/",$montant,$t);
+			$montant=$t[1].".".$t[2];
+
+			// Parcours les ventilations
+/*
+			$tot=array(
+				"debiteur"=>$montant,
+				"crediteur"=>$montant,
+			);
+*/
+			$tot=$montant;
+			$i=0;
+			if ((isset($ventilation)) && (is_array($ventilation)))
+			{
+				if ((isset($ventilation["data"])) && (is_array($ventilation["data"])))
 				{
-					// Vérifie le montant
-					if (!is_numeric($montant))
+					$tot=0;
+					foreach ($ventilation["data"] as $ii=>$v)
 					{
-						$montant=0;
-					}
-					preg_match("/^(-?[0-9]*)\.?,?([0-9]*)?$/",$montant,$t);
-					$montant=$t[1].".".$t[2];
+						// Vérifie le montant
+						preg_match("/^(-?[0-9]*)\.?,?([0-9]*)?$/",$v["montant"],$t);
+						$m=$t[1].".".$t[2];
+						$m=round(($ventilation["ventilation"]=="debiteur") ? -$m : $m,2);
 
-					// Parcours les ventilations
-					$tot["debiteur"]=$montant;
-					$tot["crediteur"]=$montant;
-					if ((isset($ventilation)) && (is_array($ventilation)))
-					{
-						if ((isset($ventilation["data"])) && (is_array($ventilation["data"])))
-						{
-
-							foreach ($ventilation["data"] as $i=>$v)
-							{
-								// Vérifie le montant
-								preg_match("/^(-?[0-9]*)\.?,?([0-9]*)?$/",$v["montant"],$t);
-								$m=$t[1].".".$t[2];
-								$m=round($m,2);
-								// Créé les lignes de mouvement
-								$this->mvt[$i]["uid"]=$v["tiers"];
-								$this->mvt[$i]["tiers"]=($ventilation["ventilation"]=="debiteur") ? $d : $c;
-								$this->mvt[$i]["montant"]=($ventilation["ventilation"]=="debiteur") ? -$m : $m;
-								$this->mvt[$i]["poste"]=$v["poste"];
-								$this->mvt[$i]["facture"]=$facture;
-								$this->mvt[$i]["rembfact"]=$rembfact;
-								$i=$i+1;
-								$tot[$ventilation["ventilation"]]=$tot[$ventilation["ventilation"]]-$m;
-							}
-						}
-					}
-					
-					// Complète s'il y a un reste
-					if (round($tot["debiteur"],2)<>0)
-					{
-						$this->mvt[$i]["uid"]=$d;
-						$this->mvt[$i]["tiers"]=$c;
-						$this->mvt[$i]["montant"]=-round($tot["debiteur"],2);
-						$this->mvt[$i]["poste"]=$poste;
+						// Créé les lignes de mouvement
+						$this->mvt[$i]["uid"]=$v["tiers"];
+						$this->mvt[$i]["tiers"]=($ventilation["ventilation"]=="debiteur") ? $deb : $cre;
+						$this->mvt[$i]["montant"]=$m;
+						$this->mvt[$i]["poste"]=$v["poste"];
 						$this->mvt[$i]["facture"]=$facture;
 						$this->mvt[$i]["rembfact"]=$rembfact;
 						$i=$i+1;
+						$tot=round($tot+$m,2);
 					}
-
-					if (round($tot["crediteur"],2)<>0)
+				}
+				else if ((isset($ventilation["lines"])) && (is_array($ventilation["lines"])))
+				{
+					$tot=0;
+					foreach ($ventilation["lines"] as $ii=>$v)
 					{
-						$this->mvt[$i]["uid"]=$c;
-						$this->mvt[$i]["tiers"]=$d;
-						$this->mvt[$i]["montant"]=round($tot["crediteur"],2);
-						$this->mvt[$i]["poste"]=$poste;
-						$this->mvt[$i]["facture"]=$facture;
-						$this->mvt[$i]["rembfact"]=$rembfact;
+						$m=round($v["montant"],2);
+						// Créé les lignes de mouvement
+						$this->mvt[$i]["uid"]=$v["uid"];
+						$this->mvt[$i]["tiers"]=$v["tiers"];
+						$this->mvt[$i]["montant"]=$m;
+						$this->mvt[$i]["poste"]=$v["poste"];
+						$this->mvt[$i]["facture"]=$facture ?? "NOFAC";
+						$this->mvt[$i]["rembfact"]=$rembfact ?? "";
 						$i=$i+1;
+
+						$tot=round($tot+$m,2);
 					}
 				}
 			}
+
+			// Complète s'il y a un reste
+			if ($tot<>0)
+			{
+				$this->mvt[$i]["uid"]=$deb;
+				$this->mvt[$i]["tiers"]=$cre;
+				$this->mvt[$i]["montant"]=round(-$tot,2);
+				$this->mvt[$i]["poste"]=$poste;
+				$this->mvt[$i]["facture"]=$facture;
+				$this->mvt[$i]["rembfact"]=$rembfact;
+
+				// S'il n'y a qu'une transaction (pas de ventilation) on complète
+				if ($i==0)
+				{
+					$i=$i+1;
+					$this->mvt[$i]["uid"]=$cre;
+					$this->mvt[$i]["tiers"]=$deb;
+					$this->mvt[$i]["montant"]=round($tot,2);
+					$this->mvt[$i]["poste"]=$poste;
+					$this->mvt[$i]["facture"]=$facture;
+					$this->mvt[$i]["rembfact"]=$rembfact;
+					
+				}
+			}
+/*
+			if (round($tot["crediteur"],2)<>0)
+			{
+				$this->mvt[$i]["uid"]=$cre;
+				$this->mvt[$i]["tiers"]=$deb;
+				$this->mvt[$i]["montant"]=round($tot["crediteur"],2);
+				$this->mvt[$i]["poste"]=$poste;
+				$this->mvt[$i]["facture"]=$facture;
+				$this->mvt[$i]["rembfact"]=$rembfact;
+				$i=$i+1;
+			}
+*/
+
 		}
+
 		
 		$this->poste=$poste;
 		$this->commentaire=$txt;
@@ -227,12 +273,12 @@ class compte_class{
 		$sql=$this->sql;
 		if ($this->id==0)
 		{
-			$query="INSERT INTO ".$this->tbl."_comptetemp SET deb='".$this->deb."', cre='".$this->cre."', tiers='".$this->tiers."', ventilation='".$this->ventilation."',montant='".$this->montant."', poste='".$this->poste."', commentaire='".addslashes($this->commentaire)."', date_valeur='".$this->date_valeur."', compte='".$this->compte."', facture='".$this->facture."', rembfact='".$this->rembfact."', status='".$this->status."', uid_creat='".$this->myuid."',date_creat='".now()."'";
+			$query="INSERT INTO ".$this->tbl."_mouvement SET fitid='".$this->fitid."',deb='".$this->deb."', cre='".$this->cre."', tiers='".$this->tiers."', ventilation='".$this->ventilation."',montant='".$this->montant."', poste='".$this->poste."', commentaire='".addslashes($this->commentaire)."', date_valeur='".$this->date_valeur."', compte='".$this->compte."', facture='".$this->facture."', rembfact='".$this->rembfact."', status='".$this->status."', uid_creat='".$this->myuid."',date_creat='".now()."'";
 			$this->id=$sql->Insert($query);
 		}
 		else
 		{
-			$query="UPDATE ".$this->tbl."_comptetemp SET deb='".$this->deb."', cre='".$this->cre."', tiers='".$this->tiers."', ventilation='".$this->ventilation."',montant='".$this->montant."', poste='".$this->poste."', commentaire='".addslashes($this->commentaire)."', date_valeur='".$this->date_valeur."', compte='".$this->compte."', facture='".$this->facture."', rembfact='".$this->rembfact."', status='".$this->status."', uid_creat='".$this->myuid."',date_creat='".now()."' WHERE id='".$this->id."'";
+			$query="UPDATE ".$this->tbl."_mouvement SET fitid='".$this->fitid."',deb='".$this->deb."', cre='".$this->cre."', tiers='".$this->tiers."', ventilation='".$this->ventilation."',montant='".$this->montant."', poste='".$this->poste."', commentaire='".addslashes($this->commentaire)."', date_valeur='".$this->date_valeur."', compte='".$this->compte."', facture='".$this->facture."', rembfact='".$this->rembfact."', status='".$this->status."', uid_creat='".$this->myuid."',date_creat='".now()."' WHERE id='".$this->id."'";
 			$sql->Update($query);
 		}
 	}
@@ -262,7 +308,7 @@ class compte_class{
 			$montant=number_format($m["montant"],2,'.','');
 			$dte_creat=now();
 
-			$query="SELECT description FROM ".$this->tbl."_mouvement WHERE id='".$m["poste"]."'";
+			$query="SELECT description FROM ".$this->tbl."_poste WHERE id='".$m["poste"]."'";
 			$res=$sql->QueryRow($query);
 
 			$payload = implode('|', [
@@ -278,6 +324,7 @@ class compte_class{
 
 			$query ="INSERT ".$this->tbl."_compte SET ";
 			$query.="mid='".$this->id."', ";
+			$query.="fitid='".$this->fitid."', ";
 			$query.="uid='".$m["uid"]."', ";
 			$query.="tiers='".$m["tiers"]."', ";
 			$query.="montant='".$montant."', ";
@@ -299,7 +346,7 @@ class compte_class{
 		}
 
 		$this->status="debite";
-	  	$query="UPDATE ".$this->tbl."_comptetemp SET status='debite', uid_creat='".$this->myuid."',date_creat='".now()."' WHERE id='".$this->id."'";
+	  	$query="UPDATE ".$this->tbl."_mouvement SET status='debite', uid_creat='".$this->myuid."',date_creat='".now()."' WHERE id='".$this->id."'";
 		$sql->Update($query);
 		
 		if ($totmnt<>0)
@@ -312,7 +359,7 @@ class compte_class{
 	function Annule()
 	{
 		$sql=$this->sql;
-	  	$query="UPDATE ".$this->tbl."_comptetemp SET status='annule', uid_creat='".$this->myuid."',date_creat='".now()."' WHERE id='".$this->id."'";
+	  	$query="UPDATE ".$this->tbl."_mouvement SET status='annule', uid_creat='".$this->myuid."',date_creat='".now()."' WHERE id='".$this->id."'";
 		$sql->Update($query);
 	}
 	
@@ -329,7 +376,7 @@ class compte_class{
 		
 		foreach ($this->mvt as $i=>$d)
 		{
-			$query="SELECT description FROM ".$this->tbl."_mouvement WHERE id='".$d["poste"]."'";
+			$query="SELECT description FROM ".$this->tbl."_poste WHERE id='".$d["poste"]."'";
 			$res=$sql->QueryRow($query);
 
 			$deb = new user_class($d["uid"],$sql,false);
@@ -370,6 +417,36 @@ class compte_class{
 		$txt.="</table>";
 
 		return $txt;
+	}
+
+	function showLines()
+	{
+		$sql=$this->sql;
+
+		$lines=array();
+		
+		foreach ($this->mvt as $i=>$d)
+		{
+			$query="SELECT description FROM ".$this->tbl."_poste WHERE id='".$d["poste"]."'";
+			$res=$sql->QueryRow($query);
+
+			$deb = new user_class($d["uid"],$sql,false);
+			$cre = new user_class($d["tiers"],$sql,false);
+
+			$lines[]=array(
+				"date_valeur"=>$this->date_valeur,
+				"commentaire"=>$this->commentaire,
+				"debiteur"=>$deb->val("fullname"),
+				"crediteur"=>$cre->val("fullname"),
+				"deb"=>$d["uid"],
+				"cre"=>$d["tiers"],
+				"montant"=>$d["montant"],
+				"poste"=>$res["description"],
+				"poste_id"=>$d["poste"],
+			);
+		}
+
+		return $lines;
 	}
 }
 
@@ -476,7 +553,7 @@ function AfficheSignatureCompte($lid)
 function listCompteAttente($uid=0)
 {
 	global $MyOpt,$sql;
-	$query = "SELECT id FROM ".$MyOpt["tbl"]."_comptetemp WHERE status='brouillon' ".(($uid>0) ? "AND tiers='".$uid."'" : "")." ORDER BY date_valeur,id";
+	$query = "SELECT id FROM ".$MyOpt["tbl"]."_mouvement WHERE status='brouillon' ".(($uid>0) ? "AND tiers='".$uid."'" : "")." ORDER BY date_valeur,id";
 	$sql->Query($query);
 	
 	$tab=array();

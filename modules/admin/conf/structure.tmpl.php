@@ -34,19 +34,18 @@ $tabCustom=Array
 		"dte" => Array("Type" => "varchar(6)", "Index" => "1", ),
 		"compte" => Array("Type" => "varchar(10)", "Index" => "1", ),
 		"pointe" => Array("Type" => "char(1)", ),
+		"fitid" => Array("Type" => "varchar(20)", ),
 		"facture" => Array("Type" => "varchar(10)", "Index" => "1", ),
 		"rembfact" => Array("Type" => "varchar(10)", "Index" => "1", ),
 		"hash" => Array("Type" => "varchar(64)", ),
 		"prevhash" => Array("Type" => "varchar(64)", ),
-		"signature" => Array("Type" => "varchar(172)", ),
-		"precedent" => Array("Type" => "int(10) unsigned", ),
-		"clepublic" => Array("Type" => "varchar(280)", ),
 		"uid_creat" => Array("Type" => "int(10) unsigned", "Default" => "0", ),
 		"date_creat" => Array("Type" => "datetime", "Default" => "0000-00-00 00:00:00", ),
 	),
-	"comptetemp" => Array
+	"mouvement" => Array
 	(
 		"id" => Array("Type" => "int(10) unsigned", "Index" => "PRIMARY", ),
+		"fitid" => Array("Type" => "varchar(20)", ),
 		"deb" => Array("Type" => "int(10) unsigned", "Default" => "0", ),
 		"cre" => Array("Type" => "int(10) unsigned", "Default" => "0", ),
 		"tiers" => Array("Type" => "int(10) unsigned", "Default" => "0", ),
@@ -117,7 +116,7 @@ $tabCustom=Array
 		"uid_modif" => Array("Type" => "int(10) unsigned", ),
 		"dte_modif" => Array("Type" => "datetime", "Default" => "0000-00-00 00:00:00"),
 	),
-	"mouvement" => Array
+	"poste" => Array
 	(
 		"id" => Array("Type" => "int(10) unsigned", "Index" => "PRIMARY", ),
 		"ordre" => Array("Type" => "varchar(4)", ),
@@ -127,15 +126,6 @@ $tabCustom=Array
 		"crediteur" => Array("Type" => "char(3)", "Default" => "0", ),
 		"montant" => Array("Type" => "decimal(10,2)", "Default" => "0.00", ),
 		"actif" => Array("Type" => "enum('oui','non')", "Default" => "oui", "Index"=>1  ),
-		"j0" => Array("Type" => "char(1)", ),
-		"j1" => Array("Type" => "char(1)", "Default" => "N", ),
-		"j2" => Array("Type" => "char(1)", "Default" => "N", ),
-		"j3" => Array("Type" => "char(1)", ),
-		"j4" => Array("Type" => "char(1)", "Default" => "N", ),
-		"j5" => Array("Type" => "char(1)", "Default" => "N", ),
-		"j6" => Array("Type" => "char(1)", ),
-		"j7" => Array("Type" => "char(1)", ),
-		"vac" => Array("Type" => "char(1)", ),
 	),
 	"navigation" => Array
 	(

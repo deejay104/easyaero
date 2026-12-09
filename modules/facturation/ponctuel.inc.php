@@ -52,7 +52,7 @@
 	  }
 
 // ---- R�cup�re la liste des mouvements
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_mouvement ORDER BY ordre,description";
+	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste ORDER BY ordre,description";
 	$sql->Query($query);
 	$tabPoste=array();
 	for($i=0; $i<$sql->rows; $i++)
@@ -117,7 +117,7 @@
 				  { 
 					if ($ligne>0)
 					{
-						$query = "SELECT * FROM ".$MyOpt["tbl"]."_mouvement WHERE id=$ligne";
+						$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE id=$ligne";
 						$res=$sql->QueryRow($query);
 	
 						$type=$todayType.$res["j".$todayNum];

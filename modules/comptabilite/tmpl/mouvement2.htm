@@ -16,7 +16,7 @@ function Recharge()
   	var form_tiers = document.getElementById("form_tiers").value;
   	var form_date = document.getElementById("form_date").value;
   	var form_commentaire = document.getElementById("form_commentaire").value;
-	document.location='{path_root}/suivi/mouvement?form_poste='+form_poste+'&form_tiers='+form_tiers+'&form_date='+form_date+'&form_commentaire='+form_commentaire;
+	document.location='{path_root}/comptabilite/mouvement?form_poste='+form_poste+'&form_tiers='+form_tiers+'&form_date='+form_date+'&form_commentaire='+form_commentaire;
 }
 
 function AffVentilation()
@@ -38,7 +38,7 @@ function AffVentilation()
 }
 </script>
 
-<FORM name="mouvement" method="post" action="{path_root}/suivi/mouvement" enctype="multipart/form-data">
+<FORM name="mouvement" method="post" action="{path_root}/comptabilite/mouvement" enctype="multipart/form-data">
 	
 	<INPUT type="hidden" name="token" value="{post_token}">
 
@@ -106,8 +106,8 @@ function AffVentilation()
 								<TD>
 									{form_montant}
 									<div id='mod_{form_id}'  style='display:none;'>
-									<a href="{path_root}/suivi/mouvement?fonc=edit&id={form_id}" ><i class='mdi mdi-border-color' /></i></a>
-									<a href="{path_root}/suivi/mouvement?fonc=deltemp&id={form_id}" ><i class='mdi mdi-delete' /></i></a>
+									<a href="{path_root}/comptabilite/mouvement?fonc=edit&id={form_id}" ><i class='mdi mdi-border-color' /></i></a>
+									<a href="{path_root}/comptabilite/mouvement?fonc=deltemp&id={form_id}" ><i class='mdi mdi-delete' /></i></a>
 									</div>
 								</TD>
 							  </TR>

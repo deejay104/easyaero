@@ -20,7 +20,7 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesSuiviMouvements")) { FatalError("Accès non autorisé (AccesSuiviMouvements)"); }
+	if (!GetDroit("AccesComptaMouvements")) { FatalError("Accès non autorisé (AccesComptaMouvements)"); }
 	
 	require_once (APP_ROOT."/class/compte.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
@@ -307,13 +307,13 @@
 		$tmpl_x->assign("default_montant", AffMontant("0.00"));
 		$tmpl_x->assign("form_commentaire", $form_commentaire);
 
-		$tmpl_x->AUTORESET=0;
+		//$tmpl_x->AUTORESET=0;
 		for ($iii=1; $iii<=$MyOpt["ventilationNbLigne"]; $iii++)
 		{
 			$tmpl_x->assign("ventilid",$iii);
 			$tmpl_x->parse("corps.aff_mouvement.lst_aff_mouvement.lst_ventilation");
 		}
-		$tmpl_x->AUTORESET=1;
+		//$tmpl_x->AUTORESET=1;
 	
 		$tmpl_x->parse("corps.aff_mouvement.lst_aff_mouvement");
 
@@ -332,5 +332,3 @@
 	$infos=$tmpl_x->text("infos");
 	$tmpl_x->parse("corps");
 	$corps=$tmpl_x->text("corps");
-
-?>

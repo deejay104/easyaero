@@ -36,7 +36,7 @@
 
 // ---- Charge les tarifs
   	$tabTarif=array();
-	$query="SELECT tarifs.*,mvt.debiteur FROM ".$MyOpt["tbl"]."_tarifs AS tarifs LEFT JOIN ".$MyOpt["tbl"]."_mouvement AS mvt ON tarifs.poste=mvt.id";		
+	$query="SELECT tarifs.*,mvt.debiteur FROM ".$MyOpt["tbl"]."_tarifs AS tarifs LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON tarifs.poste=mvt.id";		
 	$sql->Query($query);		
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
@@ -558,6 +558,7 @@ function DebiteVol($idvol,$temps,$idavion,$uid_pilote,$uid_instructeur,$tarif,$p
 		$ventil["data"][0]["montant"]=$p;
 	}
 
+	// Réduction de temps à appliquer
 	if ($pc<>0)
 	{
 		$ventil=array();

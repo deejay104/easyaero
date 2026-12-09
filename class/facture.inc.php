@@ -313,7 +313,7 @@ class facture_class
 	
 	
 	// ---- Affecte les variables d'affichage
-		require_once("CORE_ROOT."/external/tcpdf/config/lang/eng.php");
+		require_once(CORE_ROOT."/external/tcpdf/config/lang/eng.php");
 		require_once(CORE_ROOT."/external/tcpdf/tcpdf.php");
 	
 		// create new PDF document

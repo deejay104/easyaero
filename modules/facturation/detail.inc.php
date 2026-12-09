@@ -148,7 +148,7 @@
 			// Rembourse le compte membre
 			if ($fonc=="Compte")
 			{
-				// $query="SELECT description FROM ".$MyOpt["tbl"]."_mouvement WHERE id='".$MyOpt["id_PosteFacture"]."'";
+				// $query="SELECT description FROM ".$MyOpt["tbl"]."_poste WHERE id='".$MyOpt["id_PosteFacture"]."'";
 				// $res2=$sql->QueryRow($query);
 		 	  	// $query="INSERT INTO ".$MyOpt["tbl"]."_compte SET uid='".$usr."', tiers='".$usr."', montant='-".$montant."', mouvement='".$res2["description"]."', commentaire='Prélèvement compte pour facture $facid', date_valeur='".now()."', facture='NOFAC', rembfact='', uid_creat='$uid', date_creat='".now()."'";
 				// $sql->Insert($query);
@@ -160,8 +160,16 @@
 // Ca marche mais ca ajoute de fausses lignes 
 				$usrfac = new user_class($fac->uid,$sql,false);
 				$mvt = new compte_class(0,$sql);
+			/*
+				$ventilations=array();
+				$ventilations["ventilation"]="debiteur";
+				$ventilations["lines"][0]["uid"]=$ventil["uid"];
+				$ventilations["lines"][0]["tiers"]=$ventil["tiers"];
+				$ventilations["lines"][0]["poste"]=$ventil["poste"];
+				$ventilations["lines"][0]["montant"]=$ventil["montant"];
+			*/	
 
-				$mvt->Generate($usrfac->idcpt,$MyOpt["id_PosteFacture"],"Règlement facture ".$facid." (".$fonc.")",date("Y-m-d"),$montant,array(),'NOFAC',$facid);
+				$mvt->Generate($usrfac->idcpt,$MyOpt["id_PosteFacture"],"Règlement facture ".$facid." (".$fonc.")",date("Y-m-d"),$montant,$ventilations,'NOFAC',$facid);
 				$mvt->mvt=array();
 				$mvt->mvt[0]["uid"]=$usrfac->idcpt;
 				$mvt->mvt[0]["tiers"]=$usrfac->idcpt;

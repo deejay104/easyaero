@@ -111,7 +111,7 @@ class ress_class extends objet_core
 			}
 			else if ($key=="poste")
 			{
-				$query = "SELECT id,description FROM ".$this->tbl."_mouvement WHERE actif='oui' ORDER BY ordre,description";
+				$query = "SELECT id,description FROM ".$this->tbl."_poste WHERE actif='oui' ORDER BY ordre,description";
 				$sql->Query($query);
 		  	  	$ret ="<SELECT name=\"".$formname."[$key]\" class='form-control'>";
 				for($i=0; $i<$sql->rows; $i++)
@@ -130,7 +130,7 @@ class ress_class extends objet_core
 			}
 			else if ($key=="poste")
 			{
-				$query = "SELECT id,description FROM ".$this->tbl."_mouvement WHERE id='".$txt."'";
+				$query = "SELECT id,description FROM ".$this->tbl."_poste WHERE id='".$txt."'";
 				$res=$sql->QueryRow($query);
 				$ret=$res["description"];
 			}

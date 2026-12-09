@@ -25,7 +25,7 @@
 		"droit"=>"AccesManifestations",
 		"url"=>geturl("manifestations","index",""),
 	);
-	if ($MyOpt["module"]["compta"]=="on")
+	if ($MyOpt["module"]["comptes"]=="on")
 	{
 		$tabMenu["comptes"]=array(
 			"icone"=>$MyOpt["host"]."/"."static/modules/comptes/img/icn32_titre.png",
@@ -40,27 +40,32 @@
 			)
 		);
 	}
-	if ($MyOpt["module"]["facture"]=="on")
+	if ($MyOpt["module"]["comptabilite"]=="on")
 	{
-		$tabMenu["facturation"]=array(
+		$tabMenu["comptabilite"]=array(
 			"icone"=>"mdi-receipt",
-			"nom"=>$tabLang["lang_facturation"],
-			"droit"=>"AccesFactures",
-			"url"=>geturl("facturation","",""),
+			"nom"=>$tabLang["lang_comptabilite"],
+			"droit"=>"AccesComptabilite",
+			"url"=>geturl("comptabilite","",""),
+			"submenu"=>array(
+				array("nom"=>"Mouvement","url"=>geturl("comptabilite","mouvement",""),"droit"=>"AccesComptaMouvements"),
+				array("nom"=>"Extrait Comptes","url"=>geturl("comptabilite","extrait",""),"droit"=>"AccesComptaExtrait"),
+				array("nom"=>"Facturation","url"=>geturl("comptabilite","factures",""),"droit"=>"AccesComptaFactures"),
+			),
 		);
 	}
+
+
 	$tabMenu["suivi"]=array(
 		"icone"=>"mdi-book",
 		"nom"=>$tabLang["lang_club"],
 		"droit"=>"AccesSuivi",
 		"url"=>geturl("suivi","index",""),
 		"submenu"=>array(
-			array("nom"=>"Mouvement","url"=>geturl("suivi","mouvement",""),"droit"=>"AccesSuiviMouvements"),
 			array("nom"=>"Echéances","url"=>geturl("suivi","echeances",""),"droit"=>"AccesSuiviEcheances"),
 			array("nom"=>"Echéances membres","url"=>geturl("suivi","suiviecheances",""),"droit"=>"AccesSuiviEcheancesMembres"),
 			array("nom"=>"Vols","url"=>geturl("suivi","vols",""),"droit"=>"AccesSuiviVols"),
 			array("nom"=>"Taxe AT","url"=>geturl("suivi","taxeat",""),"droit"=>"AccesSuiviTaxeAT"),
-			array("nom"=>"Extrait Comptes","url"=>geturl("suivi","extrait",""),"droit"=>"AccesSuiviBanque"),
 			array("nom"=>"Comptes membres","url"=>geturl("suivi","liste",""),"droit"=>"AccesSuiviListeComptes"),
 			array("nom"=>"Tableau de bord","url"=>geturl("suivi","tableaubord",""),"droit"=>"AccesSuiviTableauBord"),
 			array("nom"=>"Bilan Comptable","url"=>geturl("suivi","bilan",""),"droit"=>"AccesSuiviBilan"),

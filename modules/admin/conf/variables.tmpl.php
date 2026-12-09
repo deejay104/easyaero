@@ -95,12 +95,10 @@ $MyOptHelp["ventilationNbLigne"]="Nombre de lignes à afficher lors d'une ventil
 // on : Affiché et actif
 $MyOptTmpl["module"]["aviation"]="on";
 $MyOptHelp["module"]["aviation"]="on : Affiche et active le module aviation";
-$MyOptTmpl["module"]["compta"]="on";
-$MyOptHelp["module"]["compta"]="on : Affiche et active le module comptabilité";
-$MyOptTmpl["module"]["creche"]="";
-$MyOptHelp["module"]["creche"]="on : Affiche et active le module crèche";
-$MyOptTmpl["module"]["facture"]="";
-$MyOptHelp["module"]["facture"]="on : Affiche et active le module facture";
+$MyOptTmpl["module"]["comptes"]="on";
+$MyOptHelp["module"]["comptes"]="on : Affiche et active le module comptabilité";
+$MyOptTmpl["module"]["comptabilite"]="";
+$MyOptHelp["module"]["comptabilite"]="on : Affiche et active le module facture";
 $MyOptTmpl["module"]["abonnement"]="";
 $MyOptHelp["module"]["abonnement"]="on : Affiche et active le module abonnement";
 

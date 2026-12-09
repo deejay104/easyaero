@@ -191,7 +191,7 @@ class abonnement_class{
 	function LoadLignes()
 	{
 		$sql=$this->sql;
-		$query="SELECT ".$this->tbl."_abo_ligne.id AS id, ".$this->tbl."_abo_ligne.mouvid AS mouvid,".$this->tbl."_mouvement.description AS description,".$this->tbl."_abo_ligne.montant AS montant FROM ".$this->tbl."_abo_ligne LEFT JOIN ".$this->tbl."_mouvement ON ".$this->tbl."_abo_ligne.mouvid=".$this->tbl."_mouvement.id WHERE abonum='$this->abonum' ORDER BY ".$this->tbl."_mouvement.ordre,".$this->tbl."_mouvement.description";
+		$query="SELECT ".$this->tbl."_abo_ligne.id AS id, ".$this->tbl."_abo_ligne.mouvid AS mouvid,".$this->tbl."_poste.description AS description,".$this->tbl."_abo_ligne.montant AS montant FROM ".$this->tbl."_abo_ligne LEFT JOIN ".$this->tbl."_poste ON ".$this->tbl."_abo_ligne.mouvid=".$this->tbl."_poste.id WHERE abonum='$this->abonum' ORDER BY ".$this->tbl."_poste.ordre,".$this->tbl."_poste.description";
 		$sql->Query($query);
 
 		$res=array();
@@ -246,7 +246,7 @@ function TodayAbonnement($sql,$dte,$uid=0)
   {
 	$query ="SELECT abo.id, abo.uid, abo.abonum,ligne.mouvid,ligne.montant, mvt.j0, mvt.j1, mvt.j2, mvt.j3, mvt.j4, mvt.j5, mvt.j6, mvt.j7 FROM ".$MyOpt["tbl"]."_abonnement AS abo ";
 	$query.="LEFT JOIN ".$MyOpt["tbl"]."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_mouvement AS mvt ON ligne.mouvid=mvt.id ";
+	$query.="LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON ligne.mouvid=mvt.id ";
 	$query.="WHERE abo.actif='oui' ".(($uid>0) ? "AND abo.uid='$uid'" : "" )." AND abo.dtedeb<='$dte' AND abo.dtefin>='$dte'";
 
 	$lstabo=array();
@@ -276,7 +276,7 @@ function CountAbonnement($sql,$dte)
 
 	$query ="SELECT abo.id, abo.uid, abo.abonum,ligne.mouvid,ligne.montant, mvt.j0, mvt.j1, mvt.j2, mvt.j3, mvt.j4, mvt.j5, mvt.j6, mvt.j7 FROM ".$this->tbl."_abonnement AS abo ";
 	$query.="LEFT JOIN ".$MyOpt["tbl"]."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_mouvement AS mvt ON ligne.mouvid=mvt.id ";
+	$query.="LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON ligne.mouvid=mvt.id ";
 	$query.="LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON abo.uid=usr.id ";
 	$query.="WHERE abo.actif='oui' AND usr.actif='oui' AND abo.dtedeb<='$dte' AND abo.dtefin>='$dte'";
 	$sql->Query($query);

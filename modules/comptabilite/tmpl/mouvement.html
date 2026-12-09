@@ -1,0 +1,1208 @@
+<!-- BEGIN: icone -->
+<img src="{%path_module%}/img/icn48_titre.png" alt="" border=0 />
+<!-- END: icone -->
+<!-- BEGIN: infos -->
+{aff_menu}
+<!-- END: infos -->
+
+
+<!-- BEGIN: corps -->
+<script src='{%path_root%}/{%path_core%}/external/vuejs/vue.global.v3544.js'></script>
+
+<style>
+  [v-cloak] { display: none; }
+
+  /* Tableaux compacts, comme la page Extrait */
+  .mv-page table.dataTable tbody th,
+  .mv-page table.dataTable tbody td { padding: 2px 4px; }
+  .mv-page .mv-c-case { width: 30px; text-align: center; }
+  .mv-page .mv-c-date { width: 95px; }
+  .mv-page .mv-c-tiers { width: 200px; }
+  .mv-page .mv-c-montant { width: 110px; text-align: right; }
+  .mv-page .mv-c-compte { width: 32%; }
+  .mv-page .mv-c-action { width: 34px; }
+  .mv-page .mv-montant { text-align: right; white-space: nowrap; }
+  .mv-page .mv-centre { text-align: center; }
+  .mv-page .mv-ligne-attente { cursor: pointer; }
+  .mv-page .mv-cochee td { background: var(--p67-primary-light); }
+  .mv-page .mv-date-illisible { color: var(--p67-danger); font-style: italic; }
+  .mv-page .mv-aide { font-size: 0.72rem; color: var(--p67-text-muted); }
+  .mv-page .mv-lien { font-size: 0.8rem; cursor: pointer; }
+  .mv-page .mv-etat { margin-left: 0.75rem; font-size: 0.8rem; color: var(--p67-text-muted); }
+
+  /* Saisie : une ligne qui se lit « date, poste, débiteur ⇄ créditeur, montant » */
+  .mv-page .mv-saisie {
+    display: grid; gap: 0.5rem; align-items: end;
+    grid-template-columns: 9.5rem minmax(14rem, 2fr) minmax(11rem, 1.3fr) auto minmax(11rem, 1.3fr) 9rem;
+    grid-template-areas: "date poste deb sens cred montant";
+  }
+  .mv-page .mv-f-date { grid-area: date; }
+  .mv-page .mv-f-poste { grid-area: poste; }
+  .mv-page .mv-f-deb { grid-area: deb; }
+  .mv-page .mv-f-sens { grid-area: sens; }
+  .mv-page .mv-f-cred { grid-area: cred; }
+  .mv-page .mv-f-montant { grid-area: montant; }
+  @media (max-width: 991px) {
+    .mv-page .mv-saisie {
+      grid-template-columns: 1fr auto 1fr;
+      grid-template-areas: "date . montant" "poste poste poste" "deb sens cred";
+    }
+  }
+  .mv-page .mv-champ { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mv-page .mv-etiquette {
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--p67-text-muted); margin: 0;
+  }
+  .mv-page .mv-inverser { padding: 0.25rem 0.5rem; line-height: 1.2; }
+  .mv-page .mv-inverser.mv-inverse { background: var(--p67-warning-soft); border-color: var(--p67-warning); color: var(--p67-warning); }
+  .mv-page .mv-euro { display: flex; align-items: center; gap: 4px; }
+  .mv-page .mv-nombre { text-align: right; }
+  .mv-page .mv-sens-inverse { font-size: 0.8rem; color: var(--p67-warning); margin-top: 4px; }
+  .mv-page .mv-commentaire { margin-top: 0.5rem; }
+
+  /* Répartition */
+  .mv-page .mv-ouvrir-repartition { margin-top: 0.5rem; }
+  .mv-page .mv-repartition {
+    margin-top: 0.75rem; padding: 0.5rem 0.75rem;
+    background: #f7f9fc; border: 1px solid var(--p67-border); border-left: 3px solid var(--p67-primary);
+  }
+  .mv-page .mv-repartition-entete { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.4rem; }
+  .mv-page .mv-retirer { margin-left: auto; }
+  .mv-page .mv-repartition table { margin-bottom: 0.3rem; background: transparent; }
+  .mv-page .mv-principale td { font-style: italic; }
+  .mv-page .mv-principale .badge { font-style: normal; margin-left: 4px; }
+  .mv-page .mv-en-face { margin-top: 0.3rem; }
+  .mv-page .mv-supprimer { border: none; background: transparent; color: var(--p67-danger); cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 4px; }
+
+  /* Listes de suggestions (composant AutoComplete, classes jQuery UI de default.css) */
+  .mv-page .ra-ac { position: relative; }
+  .mv-page .ra-ac .ui-autocomplete { list-style: none; margin: 0; }
+  .mv-page .ra-ac .ui-menu-item-wrapper { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mv-page .ra-invalide { border-color: var(--p67-danger) !important; background: var(--p67-danger-soft) !important; }
+
+  /* Messages et dialogue */
+  .mv-page .mv-fermer { float: right; border: none; background: transparent; font-size: 1.2rem; line-height: 1; cursor: pointer; color: inherit; }
+  .mv-page .mv-details { margin: 0.4rem 0 0 2rem; padding: 0; }
+  .mv-page .mv-voile {
+    position: fixed; inset: 0; z-index: 1060; background: rgba(0, 0, 0, 0.35);
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh;
+  }
+  .mv-page .mv-dialogue { width: min(540px, 92vw); }
+  .mv-page .mv-dialogue.mv-dialogue-large { width: min(860px, 94vw); }
+  .mv-page .mv-dialogue-ligne { margin-bottom: 0.5rem; }
+  .mv-page .mv-dialogue-ligne .mdi { margin-right: 0.4rem; }
+  .mv-page .bor-large-top { border-top: 2px solid var(--p67-primary); }
+  .mv-page .modal-footer { gap: 0.4rem; }
+</style>
+
+<div id="app" class="mv-page" v-cloak>
+    <div v-if="loading" class="card" style="padding:40px;text-align:center;color:var(--muted);">
+      <i class="mdi mdi-spin mdi-loading" style="font-size:1.5rem;color:var(--accent)"></i>
+      <div style="margin-top:8px">{{ loadingMessage }}</div>
+    </div>
+
+    <div v-else>
+
+      <!-- Messages (seulement si showToast n'est pas chargé) -->
+      <div v-for="(m, i) in messages" :key="i" class="alert" :class="'alert-' + m.type" role="alert">
+        <button type="button" class="mv-fermer" @click="fermerMessage(i)" aria-label="Fermer">&times;</button>
+        <i class="mdi" :class="iconeMessage(m.type)"></i>{{ m.texte }}
+        <ul v-if="m.details.length" class="mv-details">
+          <li v-for="(d, j) in m.details" :key="j">{{ d }}</li>
+        </ul>
+      </div>
+
+      <!-- Présaisies en attente -->
+      <div class="card">
+        <div class="card-header">Mouvement(s) en attente de validation</div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover dataTable no-footer">
+              <tbody>
+                <tr class="t-header">
+                  <th class="mv-c-case">
+                    <input type="checkbox" :checked="toutCoche" :indeterminate.prop="partielCoche"
+                           :disabled="occupe || !attente.length" @change="cocherTout($event.target.checked)" aria-label="Tout sélectionner">
+                  </th>
+                  <th class="mv-c-date">Date</th>
+                  <th>Poste</th>
+                  <th class="mv-c-tiers">Tiers</th>
+                  <th>Commentaire</th>
+                  <th class="mv-c-montant">Montant</th>
+                </tr>
+                <tr v-for="p in attente" :key="p.cle" class="mv-ligne-attente" :class="{ 'mv-cochee': p.coche }"
+                    @click="basculerLigne(p, $event)">
+                  <td class="mv-centre">
+                    <input type="checkbox" v-model="p.coche" :disabled="occupe" :aria-label="'Sélectionner la présaisie ' + p.poste">
+                  </td>
+                  <td>
+                    <template v-if="p.date">{{ dateAffichee(p.date) }}</template>
+                    <span v-else class="mv-date-illisible" :title="'Date illisible dans « ' + champDate + ' »'">{{ p.dateBrute || 'sans date' }}</span>
+                  </td>
+                  <td>{{ p.poste }}</td>
+                  <td>{{ p.tiers }}</td>
+                  <td>{{ p.commentaire }}</td>
+                  <td class="mv-montant">{{ montantTexte(p.montant) }}</td>
+                </tr>
+                <tr v-if="!attente.length">
+                  <td colspan="6" class="mv-centre text-muted">Aucun mouvement en attente.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-primary" :disabled="occupe || !selection.length" @click="traiterSelection('valider')">
+            <i class="mdi mdi-check"></i> Valider la sélection<template v-if="selection.length"> ({{ selection.length }})</template>
+          </button>&nbsp;
+          <button type="button" class="btn btn-light" :disabled="occupe || !selection.length" @click="traiterSelection('annuler')">
+            Annuler la sélection
+          </button>
+        </div>
+      </div>
+
+      <!-- Nouveau mouvement -->
+      <div class="card">
+        <div class="card-header">Nouveau mouvement</div>
+        <div class="card-body" @keydown.enter="surEntree">
+
+          <div class="mv-saisie">
+            <div class="mv-champ mv-f-date">
+              <label class="mv-etiquette" for="mv-date">Date</label>
+              <input id="mv-date" type="date" class="form-control form-control-smXX" v-model="saisie.date"
+                     :class="{ 'ra-invalide': erreur('date') }" :disabled="occupe">
+            </div>
+
+            <div class="mv-champ mv-f-poste">
+              <span class="mv-etiquette">Poste</span>
+              <auto-complete v-model="saisie.poste" :options="nomsPostes" placeholder="Poste…" etiquette="Poste"
+                             :invalide="erreur('poste')" :desactive="occupe" @saisie="posteModifie"></auto-complete>
+            </div>
+
+            <div class="mv-champ mv-f-deb">
+              <span class="mv-etiquette">Débiteur</span>
+              <auto-complete v-if="affiche.debiteur.libre" v-model="saisie.tier" :options="nomsMembres" placeholder="Membre…"
+                             etiquette="Débiteur" :invalide="erreur('tier')" :desactive="occupe"></auto-complete>
+              <input v-else type="text" class="form-control form-control-smXX" :value="affiche.debiteur.texte"
+                     placeholder="selon le poste" disabled aria-label="Débiteur">
+            </div>
+
+            <div class="mv-champ mv-f-sens">
+              <button type="button" class="btn btn-light mv-inverser" :class="{ 'mv-inverse': saisie.inverse }"
+                      :disabled="occupe || !posteSaisi" @click="inverser"
+                      title="Inverser débiteur et créditeur (remboursement, correction)" aria-label="Inverser débiteur et créditeur">
+                <i class="mdi mdi-swap-horizontal"></i>
+              </button>
+            </div>
+
+            <div class="mv-champ mv-f-cred">
+              <span class="mv-etiquette">Créditeur</span>
+              <auto-complete v-if="affiche.crediteur.libre" v-model="saisie.tier" :options="nomsMembres" placeholder="Membre…"
+                             etiquette="Créditeur" :invalide="erreur('tier')" :desactive="occupe"></auto-complete>
+              <input v-else type="text" class="form-control form-control-smXX" :value="affiche.crediteur.texte"
+                     placeholder="selon le poste" disabled aria-label="Créditeur">
+            </div>
+
+            <div class="mv-champ mv-f-montant">
+              <label class="mv-etiquette" for="mv-montant">Montant</label>
+              <span class="mv-euro">
+                <input id="mv-montant" class="form-control form-control-smXX mv-nombre" v-model="saisie.montant"
+                       inputmode="decimal" placeholder="0,00" autocomplete="off" :disabled="occupe"
+                       :class="{ 'ra-invalide': erreur('montant') }" @input="saisie.montantAuto = false" @blur="normaliserMontant"> €
+              </span>
+            </div>
+          </div>
+
+          <div v-if="saisie.inverse" class="mv-sens-inverse">
+            <i class="mdi mdi-swap-horizontal"></i> Sens inversé par rapport au poste : le montant sera envoyé en négatif.
+          </div>
+
+          <div class="mv-commentaire">
+            <input class="form-control form-control-smXX" v-model="saisie.commentaire" placeholder="Commentaire"
+                   aria-label="Commentaire" :disabled="occupe">
+          </div>
+
+          <!-- Répartition sur plusieurs postes -->
+          <div v-if="!saisie.repartition" class="mv-ouvrir-repartition">
+            <a class="mv-lien" @click="ouvrirRepartition"><i class="mdi mdi-call-split"></i> Répartir le montant sur plusieurs postes</a>
+          </div>
+
+          <div v-else class="mv-repartition">
+            <div class="mv-repartition-entete">
+              <span>Répartir côté</span>
+              <div class="btn-group" role="group" aria-label="Côté réparti">
+                <button type="button" class="btn btn-sm" :class="coteAffiche === 'debiteur' ? 'btn-primary' : 'btn-outline-primary'"
+                        :disabled="occupe" @click="choisirCote('debiteur')">Débiteur</button>
+                <button type="button" class="btn btn-sm" :class="coteAffiche === 'crediteur' ? 'btn-primary' : 'btn-outline-primary'"
+                        :disabled="occupe" @click="choisirCote('crediteur')">Créditeur</button>
+              </div>
+              <a class="mv-lien mv-retirer" @click="fermerRepartition">Retirer la répartition</a>
+            </div>
+
+            <table class="table dataTable no-footer">
+              <tbody>
+                <tr class="t-header">
+                  <th>Poste</th>
+                  <th class="mv-c-compte">{{ coteAffiche === 'debiteur' ? 'Débiteur' : 'Créditeur' }}</th>
+                  <th class="mv-c-montant">Montant</th>
+                  <th class="mv-c-action"></th>
+                </tr>
+                <tr class="mv-principale">
+                  <td>{{ posteSaisi ? posteSaisi.nom : 'poste du mouvement' }}<span class="badge badge-light">principal</span></td>
+                  <td>{{ comptePrincipal }}</td>
+                  <td class="mv-montant" :class="{ 'text-danger': reste !== null && reste <= 0 }">
+                    {{ reste === null ? '—' : montantTexte(reste) }}<div class="mv-aide">reste</div>
+                  </td>
+                  <td></td>
+                </tr>
+                <tr v-for="l in saisie.repartition.lignes" :key="l.cle" valign="top">
+                  <td>
+                    <auto-complete v-model="l.poste" :options="nomsPostes" placeholder="Poste…" etiquette="Poste de la ligne"
+                                   :invalide="erreurLigne(l, 'poste')" :desactive="occupe" @saisie="posteLigneModifie(l)"></auto-complete>
+                  </td>
+                  <td>
+                    <auto-complete v-if="compteLigne(l).libre" v-model="l.tier" :options="nomsMembres" placeholder="Membre…"
+                                   etiquette="Membre de la ligne" :invalide="erreurLigne(l, 'tier')" :desactive="occupe"></auto-complete>
+                    <input v-else type="text" class="form-control form-control-smXX" :value="compteLigne(l).texte"
+                           placeholder="selon le poste" disabled aria-label="Compte de la ligne">
+                  </td>
+                  <td>
+                    <input class="form-control form-control-smXX mv-nombre" v-model="l.montant" inputmode="decimal" placeholder="0,00"
+                           autocomplete="off" :disabled="occupe" :class="{ 'ra-invalide': erreurLigne(l, 'montant') }"
+                           @input="l.montantAuto = false" @blur="normaliserMontantLigne(l)" aria-label="Montant de la ligne">
+                  </td>
+                  <td class="mv-centre">
+                    <button type="button" class="mv-supprimer" :disabled="occupe" @click="retirerLigne(l)"
+                            title="Retirer cette ligne" aria-label="Retirer la ligne"><i class="mdi mdi-delete"></i></button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <a class="mv-lien" @click="ajouterLigne"><i class="mdi mdi-plus"></i> Ajouter une ligne</a>
+            <div v-if="enFace" class="mv-aide mv-en-face">
+              <i class="mdi mdi-scale-balance"></i> En face, côté {{ enFace.cote }} : {{ enFace.nom }}<template v-if="enFace.montant !== null">,
+              {{ montantTexte(enFace.montant) }}</template> sur une seule écriture.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrer">
+            <i class="mdi mdi-content-save"></i> Enregistrer
+          </button>&nbsp;
+          <button type="button" class="btn btn-light" :disabled="occupe" @click="annulerSaisie">Annuler</button>
+          <span v-if="occupe" class="mv-etat"><i class="mdi mdi-loading mdi-spin"></i> Traitement…</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Dialogue : confirmation, ou vérification des écritures d'une présaisie -->
+    <div v-if="dialogue" class="mv-voile" @click.self="fermerDialogue">
+      <div class="modal-content mv-dialogue" :class="{ 'mv-dialogue-large': dialogue.ecritures }"
+           role="dialog" aria-modal="true" :aria-label="dialogue.titre">
+        <div class="modal-header"><span class="modal-title">{{ dialogue.titre }}</span></div>
+        <div class="modal-body">
+          <p v-for="(d, i) in dialogue.lignes" :key="i" class="mv-dialogue-ligne" :class="'text-' + d.type">
+            <i class="mdi" :class="iconeMessage(d.type)"></i>{{ d.texte }}
+          </p>
+          <div v-if="dialogue.ecritures && dialogue.ecritures.length" class="table-responsive">
+            <table class="table dataTable no-footer">
+              <tbody>
+                <tr class="t-header">
+                  <th class="mv-c-date">Date</th>
+                  <th>Compte</th>
+                  <th>Poste</th>
+                  <th class="mv-c-montant">Débit</th>
+                  <th class="mv-c-montant">Crédit</th>
+                </tr>
+                <tr v-for="(e, i) in dialogue.ecritures" :key="i" valign="top">
+                  <td>
+                    <template v-if="e.date">{{ dateAffichee(e.date) }}</template>
+                    <span v-else class="mv-date-illisible">{{ e.dateBrute }}</span>
+                  </td>
+                  <td>{{ e.compte }}<div v-if="e.enFace" class="mv-aide">en face : {{ e.enFace }}</div></td>
+                  <td>{{ e.poste }}</td>
+                  <td class="mv-montant">{{ colDebit(e.montant) }}</td>
+                  <td class="mv-montant">{{ colCredit(e.montant) }}</td>
+                </tr>
+                <tr v-if="dialogue.totaux" class="bor-large-top t-header">
+                  <td colspan="3" class="text-right"><b><i>Total</i></b>&nbsp;</td>
+                  <td class="mv-montant"><b><i>{{ montantTexte(dialogue.totaux.debit) }}</i></b></td>
+                  <td class="mv-montant"><b><i>{{ montantTexte(dialogue.totaux.credit) }}</i></b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <template v-if="dialogue.boutons">
+            <button v-for="b in dialogue.boutons" :key="b.valeur" type="button" class="btn" :class="b.classe"
+                    @click="repondre(b.valeur)">{{ b.texte }}</button>
+          </template>
+          <template v-else>
+            <button type="button" class="btn" :class="dialogue.classeBouton" @click="repondre(true)">{{ dialogue.bouton }}</button>
+            <button type="button" class="btn btn-light" @click="repondre(false)">Retour</button>
+          </template>
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+  const banque_id = {%banque_id%};   // compte (idcpt) de la banque, posé par le PHP
+  const club_id = {%club_id%};       // compte (idcpt) du club, posé par le PHP
+
+  const { createApp, ref, computed, onMounted, onBeforeUnmount, nextTick } = Vue;
+
+  // ---- Liste de suggestions (postes, membres) ----
+  // Reprend les classes jQuery UI de default.css (ui-autocomplete, ui-menu-item…), sans jQuery.
+  // La liste est en position fixe : elle n'est pas coupée par le défilement du tableau.
+  const AutoComplete = {
+    props: {
+      modelValue: { type: String, default: '' },
+      options:    { type: Array, default: () => [] },
+      placeholder: { type: String, default: '' },
+      etiquette:  { type: String, default: '' },
+      invalide:   { type: Boolean, default: false },
+      desactive:  { type: Boolean, default: false }
+    },
+    emits: ['update:modelValue', 'saisie'],
+    setup(props, { emit }) {
+      const MAX_SUGGESTIONS = 100;
+      const uid = 'ra-ac-' + Math.random().toString(36).slice(2, 9);
+      const champ = ref(null);
+      const liste = ref(null);
+      const ouvert = ref(false);
+      const filtre = ref(false);       // vrai après une frappe : la liste suit le texte saisi
+      const actif = ref(-1);
+      const position = ref({});
+
+      const cle = (v) => String(v === null || v === undefined ? '' : v)
+        .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+      // Tous les mots saisis doivent apparaître, dans n'importe quel ordre ; les noms qui
+      // commencent par le texte saisi (ou dont un mot commence par lui) passent en premier.
+      const suggestions = computed(() => {
+        const q = filtre.value ? cle(props.modelValue) : '';
+        if (!q) return props.options;
+        const mots = q.split(' ');
+        const debut = [];
+        const ailleurs = [];
+        props.options.forEach((o) => {
+          const k = cle(o);
+          if (!mots.every((m) => k.includes(m))) return;
+          (k.startsWith(q) || k.split(/[\s/()-]+/).some((w) => w.startsWith(mots[0])) ? debut : ailleurs).push(o);
+        });
+        return debut.concat(ailleurs).slice(0, MAX_SUGGESTIONS);
+      });
+
+      function placer() {
+        if (!champ.value) return;
+        const r = champ.value.getBoundingClientRect();
+        position.value = { position: 'fixed', top: r.bottom + 'px', left: r.left + 'px', width: Math.max(r.width, 220) + 'px' };
+      }
+      function ecouter(oui) {
+        const f = oui ? 'addEventListener' : 'removeEventListener';
+        window[f]('scroll', placer, true);
+        window[f]('resize', placer);
+      }
+      function ouvrir() {
+        if (props.desactive) return;
+        placer();
+        if (!ouvert.value) ecouter(true);
+        ouvert.value = true;
+      }
+      function fermer() {
+        if (ouvert.value) ecouter(false);
+        ouvert.value = false;
+        filtre.value = false;
+        actif.value = -1;
+      }
+      function defiler() {
+        nextTick(() => {
+          const el = liste.value && liste.value.children[actif.value];
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+        });
+      }
+      function choisir(o) {
+        emit('update:modelValue', o);
+        emit('saisie');
+        fermer();
+      }
+      function surFocus() {
+        filtre.value = false;
+        ouvrir();
+        actif.value = props.options.findIndex((o) => cle(o) === cle(props.modelValue));
+        defiler();
+      }
+      function surSaisie(e) {
+        emit('update:modelValue', e.target.value);
+        emit('saisie');
+        filtre.value = true;
+        actif.value = 0;
+        ouvrir();
+      }
+      function surBlur() {
+        // « isorez matthieu » ou « matthieu isorez » tapé en entier : on garde l'écriture de la liste
+        const exact = props.options.find((o) => cle(o) === cle(props.modelValue));
+        if (exact !== undefined && exact !== props.modelValue) emit('update:modelValue', exact);
+        fermer();
+      }
+      function surTouche(e) {
+        const n = suggestions.value.length;
+        const choix = actif.value >= 0 && actif.value < n ? suggestions.value[actif.value] : null;
+        switch (e.key) {
+          case 'ArrowDown':
+            e.preventDefault();
+            if (!ouvert.value) ouvrir();
+            if (n) { actif.value = (actif.value + 1) % n; defiler(); }
+            break;
+          case 'ArrowUp':
+            e.preventDefault();
+            if (n) { actif.value = actif.value <= 0 ? n - 1 : actif.value - 1; defiler(); }
+            break;
+          case 'Enter':
+            if (ouvert.value && choix !== null) { e.preventDefault(); choisir(choix); }
+            break;
+          case 'Tab':
+            if (ouvert.value && filtre.value && choix !== null) choisir(choix);
+            break;
+          case 'Escape':
+            if (ouvert.value) { e.preventDefault(); e.stopPropagation(); fermer(); }
+            break;
+        }
+      }
+      onBeforeUnmount(() => { if (ouvert.value) ecouter(false); });
+
+      return { uid, champ, liste, ouvert, actif, position, suggestions, choisir, surFocus, surSaisie, surBlur, surTouche };
+    },
+    template: `
+      <div class="ra-ac">
+        <input ref="champ" type="text" class="form-control form-control-smXX" :class="{ 'ra-invalide': invalide }"
+               :value="modelValue" :placeholder="placeholder" :aria-label="etiquette" :disabled="desactive"
+               autocomplete="off" role="combobox" aria-autocomplete="list"
+               :aria-expanded="ouvert ? 'true' : 'false'" :aria-controls="uid"
+               :aria-activedescendant="ouvert && actif >= 0 ? uid + '-' + actif : null"
+               @input="surSaisie" @focus="surFocus" @blur="surBlur" @keydown="surTouche">
+        <ul v-if="ouvert && suggestions.length" ref="liste" :id="uid" class="ui-autocomplete ui-menu" role="listbox"
+            :style="position" @mousedown.prevent>
+          <li v-for="(o, i) in suggestions" :key="o" :id="uid + '-' + i" class="ui-menu-item" role="option"
+              :aria-selected="i === actif ? 'true' : 'false'" @mousedown.prevent="choisir(o)" @mousemove="actif = i">
+            <div class="ui-menu-item-wrapper" :class="{ 'ui-state-active': i === actif }">{{ o }}</div>
+          </li>
+        </ul>
+      </div>`
+  };
+
+  createApp({
+    components: { AutoComplete },
+    setup() {
+      // ---- Réglages ----
+      const CONFIG = {
+        api: {
+          attente:      '/api/v1/comptabilite/mouvement',                // GET : lignes non closes, dont les présaisies
+          presaisie:    '/api/v1/comptabilite/mouvement?fonc=presaisi',  // POST : crée une présaisie, renvoie les écritures prévues
+          mouvement:    '/api/v1/comptabilite/mouvement',                // POST : valide ou annule des présaisies (mouvement_id)
+          utilisateurs: '/api/v1/membres/liste?type=both',
+          postes:       '/api/v1/comptabilite/poste'
+        },
+        champsMembres: { id: 'idcpt', nom: 'fullname', virtuel: 'virtuel' },   // idcpt envoyé dans « tier »
+        champsPostes:  { id: 'id', nom: 'name', debiteur: 'debiteur', crediteur: 'crediteur', montant: 'montant' },
+        // Réponse de ?fonc=presaisi : une écriture par compte. « debiteur » (nom) / « deb » (id) y est le compte
+        // de l'écriture, « crediteur » / « cre » le compte en face ; montant signé : négatif = débit, positif = crédit.
+        champsPresaisie: { lignes: 'lines', date: 'date_valeur', compte: 'debiteur', compteId: 'deb', enFace: 'crediteur', enFaceId: 'cre' },
+        champDate: 'date_mouvement',      // date des lignes reçues, et envoyée à la création
+        formatDateApi: 'jj/mm/aaaa',      // dates envoyées : 'jj/mm/aaaa' ou 'aaaa-mm-jj'
+        typesMasques: ['mouvement'],      // types de ligne exclus de la liste d'attente
+        nomBanque: 'BANQUE',              // affiché pour un côté « B » et pour le compte banque_id
+        nomClub: 'CLUB',                  // affiché pour un côté « C » si club_id manque dans la liste des membres
+        virtuelsSiLibre: false,           // côté « 0 » : proposer aussi les membres virtuels (CLUB, BAPTEME…)
+        statutValider: 'debite',          // envoyé avec le mouvement_id pour valider
+        statutAnnuler: 'annule'           // envoyé avec le mouvement_id pour annuler
+      };
+
+      // ---- Helpers API ----
+      async function getApi(path, options = {}) {
+        const multipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
+        let res;
+        try {
+          res = await fetch(path, {
+            credentials: 'same-origin',
+            ...options,
+            headers: {
+              Accept: 'application/json',
+              ...(multipart ? {} : { 'Content-Type': 'application/json' }),   // le navigateur pose lui-même celui du multipart
+              ...(options.headers || {})
+            }
+          });
+        } catch (e) {
+          throw new Error('API ' + path + ' : serveur injoignable');
+        }
+        let json = null;
+        try { json = await res.json(); } catch (e) { /* réponse vide ou non JSON */ }
+        const statut = json && json.status !== undefined && json.status !== null ? Number(json.status) : res.status;
+        if (!res.ok || statut >= 400) {
+          throw new Error((json && (json.message || json.error)) || 'API ' + path + ' : ' + res.status);
+        }
+        return json || {};
+      }
+      const postApi = (path, corps) => getApi(path, { method: 'POST', body: JSON.stringify(corps) });
+
+      // ---- Outils ----
+      const texte = (v) => (v === null || v === undefined ? '' : String(v).trim());
+      const cleNom = (v) => texte(v).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').toLowerCase();
+      const pluriel = (n, un, plusieurs) => n + ' ' + (n > 1 ? plusieurs : un);
+      const autreCote = (c) => (c === 'debiteur' ? 'crediteur' : 'debiteur');
+
+      /** Montant (nombre ou texte : 100, « -10.00 », « 1 234,56 ») → centimes, ou null. */
+      function centimes(valeur) {
+        if (valeur === null || valeur === undefined || valeur === '') return null;
+        if (typeof valeur === 'number') return Number.isFinite(valeur) ? Math.round(valeur * 100) : null;
+        let v = String(valeur).replace(/[\s  €]/g, '');
+        if (v.indexOf(',') !== -1) v = v.replace(/\./g, '').replace(',', '.');
+        const m = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(v);
+        if (!m || (m[2] === '' && (m[3] || '') === '')) return null;
+        const dec = ((m[3] || '') + '000').slice(0, 3);
+        const cts = parseInt(m[2] || '0', 10) * 100 + parseInt(dec.slice(0, 2), 10) + (parseInt(dec[2], 10) >= 5 ? 1 : 0);
+        return m[1] === '-' && cts ? -cts : cts;
+      }
+      function montantSaisie(cts) {
+        const a = Math.abs(cts);
+        return (cts < 0 ? '-' : '') + Math.floor(a / 100) + ',' + String(a % 100).padStart(2, '0');
+      }
+      const montantTexte = (cts) => (cts === null || cts === undefined ? '' : montantSaisie(cts) + ' €');
+      const montantApi = (cts) => montantSaisie(cts).replace(',', '.');
+
+      /**
+       * Date reçue → « AAAA-MM-JJ », ou null. Accepte JJ/MM/AAAA, J/M/AAAA, JJ-MM-AAAA, JJ.MM.AAAA,
+       * AAAA-MM-JJ (avec ou sans heure), AAAAMMJJ, un horodatage Unix et un DateTime PHP sérialisé.
+       */
+      function dateIso(valeur) {
+        if (valeur && typeof valeur === 'object' && valeur.date) valeur = valeur.date;
+        if (typeof valeur === 'number' || (typeof valeur === 'string' && /^\d{9,13}$/.test(valeur.trim()))) {
+          const n = Number(valeur);
+          const d = new Date(n < 1e11 ? n * 1000 : n);
+          if (isNaN(d)) return null;
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        const v = texte(valeur);
+        let m, a, mo, j;
+        if ((m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(v))) { a = m[1]; mo = m[2]; j = m[3]; }
+        else if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/.exec(v))) { a = m[3]; mo = m[2]; j = m[1]; }
+        else if ((m = /^(\d{4})(\d{2})(\d{2})$/.exec(v))) { a = m[1]; mo = m[2]; j = m[3]; }
+        else return null;
+        const d = new Date(Date.UTC(+a, +mo - 1, +j));
+        if (d.getUTCFullYear() !== +a || d.getUTCMonth() !== +mo - 1 || d.getUTCDate() !== +j) return null;
+        return a + '-' + String(+mo).padStart(2, '0') + '-' + String(+j).padStart(2, '0');
+      }
+      const dateAffichee = (iso) => (iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '');
+      const dateApi = (iso) => (CONFIG.formatDateApi === 'aaaa-mm-jj' ? iso : dateAffichee(iso));
+      function aujourdhui() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      const dateBrute = (v) => (v && typeof v === 'object' ? JSON.stringify(v) : texte(v));
+
+      /** Côté d'un poste : 'B' (banque), 'C' (club), '0' (membre à choisir) ou l'idcpt d'un compte. */
+      function specCote(v) {
+        const s = texte(v).toUpperCase();
+        if (s === 'B' || s === 'C') return s;
+        return /^\d+$/.test(s) && Number(s) > 0 ? String(Number(s)) : '0';
+      }
+
+      // ---- État global ----
+      const loading        = ref(true);
+      const loadingMessage = ref('Chargement…');
+      const occupe         = ref(false);
+      const utilisateurs   = ref([]);     // [{ id (idcpt), nom, libelle, virtuel }]
+      const postes         = ref([]);     // [{ id, nom, libelle, debiteur, crediteur, montant }]
+      const attente        = ref([]);     // présaisies en attente
+      const tentative      = ref(false);  // erreurs de saisie affichées après un essai d'enregistrement
+      const messages       = ref([]);
+      const dialogue       = ref(null);
+      const champDate      = CONFIG.champDate;
+
+      let compteurCle = 0;
+      let posteAvant = null;              // poste du mouvement au dernier changement (montant par défaut)
+      function nouvelleSaisie(date) {
+        return {
+          date: date || aujourdhui(), poste: '', tier: '', montant: '', montantAuto: false,
+          commentaire: '', inverse: false,
+          repartition: null               // { cote: côté du poste ('debiteur' | 'crediteur'), lignes: [] }
+        };
+      }
+      const saisie = ref(nouvelleSaisie());
+
+      // ---- Calculs : référentiels ----
+      const membresParId = computed(() => new Map(utilisateurs.value.map((u) => [u.id, u])));
+      const membresLibres = computed(() => utilisateurs.value.filter((u) => CONFIG.virtuelsSiLibre || !u.virtuel));
+      const nomsMembres = computed(() => membresLibres.value.map((u) => u.nom));
+      const nomsPostes = computed(() => postes.value.map((p) => p.nom));
+      // Nom saisi → entrée du référentiel, ou null
+      const references = computed(() => {
+        const parPoste = new Map(postes.value.map((p) => [cleNom(p.nom), p]));
+        const parMembre = new Map(membresLibres.value.map((u) => [cleNom(u.nom), u]));
+        return {
+          poste: (nom) => parPoste.get(cleNom(nom)) || null,
+          membre: (nom) => parMembre.get(cleNom(nom)) || null
+        };
+      });
+      /** Compte (« B », « C », idcpt, banque_id, club_id) → nom affiché. */
+      function nomCompte(v) {
+        const s = texte(v);
+        if (s === '' || s === '0') return '—';
+        if (s.toUpperCase() === 'B' || s === texte(banque_id)) return CONFIG.nomBanque;
+        if (s.toUpperCase() === 'C') return Number(club_id) > 0 ? nomCompte(club_id) : CONFIG.nomClub;
+        if (!/^\d+$/.test(s)) return s;                 // déjà un nom
+        const u = membresParId.value.get(String(Number(s)));
+        if (u) return u.nom;
+        return s === texte(club_id) ? CONFIG.nomClub : 'compte ' + s;
+      }
+      /** Côté du poste où le membre est à choisir (« 0 ») : 'debiteur', 'crediteur' ou null. */
+      const coteLibre = (p) => (!p ? null : p.debiteur === '0' ? 'debiteur' : p.crediteur === '0' ? 'crediteur' : null);
+      /** Ce qu'affiche un côté (côté du poste) : membre à choisir, ou compte fixé par le poste. */
+      function compte(p, cote) {
+        if (!p) return { libre: false, texte: '' };
+        if (p[cote] === '0') return coteLibre(p) === cote ? { libre: true, texte: '' } : { libre: false, texte: 'non géré' };
+        return { libre: false, texte: nomCompte(p[cote]) };
+      }
+
+      // ---- Calculs : saisie ----
+      const posteSaisi = computed(() => references.value.poste(saisie.value.poste));
+      // Colonnes affichées : avec le sens inversé, la colonne Débiteur montre le créditeur du poste.
+      const affiche = computed(() => {
+        const p = posteSaisi.value;
+        const inv = saisie.value.inverse;
+        return { debiteur: compte(p, inv ? 'crediteur' : 'debiteur'), crediteur: compte(p, inv ? 'debiteur' : 'crediteur') };
+      });
+      const montantSaisi = computed(() => centimes(saisie.value.montant));
+      const lignesRepartition = computed(() => (saisie.value.repartition ? saisie.value.repartition.lignes : []));
+      const totalLignes = computed(() => lignesRepartition.value.reduce((s, l) => {
+        const m = centimes(l.montant);
+        return s + (m !== null && m > 0 ? m : 0);
+      }, 0));
+      const reste = computed(() => (montantSaisi.value === null ? null : montantSaisi.value - totalLignes.value));
+      const coteAffiche = computed(() => {
+        const r = saisie.value.repartition;
+        if (!r) return null;
+        return saisie.value.inverse ? autreCote(r.cote) : r.cote;
+      });
+      const comptePrincipal = computed(() => {
+        const r = saisie.value.repartition;
+        const p = posteSaisi.value;
+        if (!r || !p) return '';
+        const c = compte(p, r.cote);
+        if (!c.libre) return c.texte;
+        const u = references.value.membre(saisie.value.tier);
+        return u ? u.nom : 'membre choisi plus haut';
+      });
+      const compteLigne = (l) => compte(references.value.poste(l.poste), saisie.value.repartition ? saisie.value.repartition.cote : 'debiteur');
+      const libelleCote = (cotePoste) => ((saisie.value.inverse ? autreCote(cotePoste) : cotePoste) === 'debiteur' ? 'débiteur' : 'créditeur');
+      // Côté non réparti : une seule écriture, pour le montant total
+      const enFace = computed(() => {
+        const r = saisie.value.repartition;
+        const p = posteSaisi.value;
+        if (!r || !p) return null;
+        const o = autreCote(r.cote);
+        const c = compte(p, o);
+        const u = c.libre ? references.value.membre(saisie.value.tier) : null;
+        return { nom: c.libre ? (u ? u.nom : 'membre choisi plus haut') : c.texte, cote: libelleCote(o), montant: montantSaisi.value };
+      });
+      /** Compte (idcpt) d'un côté de poste : B → banque_id, C → club_id, id → id, 0 → membre choisi ; '' si inconnu. */
+      function compteId(p, cote, membre) {
+        if (!p) return '';
+        const s = p[cote];
+        if (s === 'B') return Number(banque_id) > 0 ? texte(banque_id) : '';
+        if (s === 'C') return Number(club_id) > 0 ? texte(club_id) : '';
+        if (s === '0') return coteLibre(p) === cote && membre ? membre.id : '';
+        return s;
+      }
+      /**
+       * Toutes les écritures d'un mouvement réparti, de total nul : une par part du côté réparti (le poste
+       * principal pour le reste, puis chaque ligne) et une seule en face, pour le montant total.
+       * Montant vu du compte uid : négatif au débiteur, positif au créditeur ; signes inversés avec ⇄.
+       */
+      const ecrituresVentilation = computed(() => {
+        const s = saisie.value;
+        const r = s.repartition;
+        const p = posteSaisi.value;
+        if (!r || !r.lignes.length || !p || montantSaisi.value === null) return null;
+        const refs = references.value;
+        const c = r.cote;
+        const signe = (cote) => (cote === 'debiteur' ? -1 : 1) * (s.inverse ? -1 : 1);
+        const membre = coteLibre(p) ? refs.membre(s.tier) : null;
+        const uidEnFace = compteId(p, autreCote(c), membre);
+        const uidPrincipal = compteId(p, c, membre);
+        const parts = [{ uid: uidPrincipal, cts: reste.value, poste: p.id }].concat(r.lignes.map((l) => {
+          const lp = refs.poste(l.poste);
+          const lm = lp && compte(lp, c).libre ? refs.membre(l.tier) : null;
+          return { uid: compteId(lp, c, lm), cts: centimes(l.montant) || 0, poste: lp ? lp.id : '' };
+        }));
+        const reparties = parts.map((x) => ({ uid: x.uid, tiers: uidEnFace, montant: signe(c) * x.cts / 100, poste: x.poste }));
+        const face = { uid: uidEnFace, tiers: uidPrincipal, montant: signe(autreCote(c)) * montantSaisi.value / 100, poste: p.id };
+        return c === 'debiteur' ? reparties.concat([face]) : [face].concat(reparties);
+      });
+
+      /** Contrôle de la saisie : champs en erreur, lignes de répartition en erreur, textes pour le message. */
+      const verification = computed(() => {
+        const s = saisie.value;
+        const refs = references.value;
+        const champs = new Set();
+        const lignes = new Map();
+        const textes = [];
+        if (!dateIso(s.date)) { champs.add('date'); textes.push('date manquante'); }
+        const p = posteSaisi.value;
+        if (!p) {
+          champs.add('poste');
+          textes.push(texte(s.poste) ? 'poste à choisir dans la liste' : 'poste manquant');
+        } else if (coteLibre(p) && !refs.membre(s.tier)) {
+          champs.add('tier');
+          textes.push(texte(s.tier) ? 'membre à choisir dans la liste' : libelleCote(coteLibre(p)) + ' à choisir');
+        }
+        const m = montantSaisi.value;
+        if (m === null || m <= 0) {
+          champs.add('montant');
+          textes.push(m === null ? (texte(s.montant) ? 'montant illisible' : 'montant manquant') : 'montant nul ou négatif');
+        }
+        if (s.repartition) {
+          s.repartition.lignes.forEach((l) => {
+            const e = new Set();
+            const lp = refs.poste(l.poste);
+            if (!lp) e.add('poste');
+            else if (compte(lp, s.repartition.cote).libre && !refs.membre(l.tier)) e.add('tier');
+            const lm = centimes(l.montant);
+            if (lm === null || lm <= 0) e.add('montant');
+            if (e.size) lignes.set(l.cle, e);
+          });
+          if (lignes.size) textes.push(pluriel(lignes.size, 'ligne de répartition incomplète', 'lignes de répartition incomplètes'));
+          if (s.repartition.lignes.length && m !== null && m > 0 && reste.value <= 0) {
+            champs.add('reste');
+            textes.push(reste.value < 0
+              ? 'la répartition dépasse le montant de ' + montantTexte(-reste.value)
+              : 'la répartition prend tout le montant : il ne reste rien pour le poste principal');
+          }
+          const ev = ecrituresVentilation.value;
+          if (ev && !champs.size && !lignes.size && ev.some((x) => !x.uid || !x.tiers)) {
+            textes.push('compte introuvable pour une écriture de la répartition (banque_id ou club_id non défini ?)');
+          }
+        }
+        return { champs, lignes, textes };
+      });
+      const saisieEnCours = computed(() => {
+        const s = saisie.value;
+        return !!(texte(s.poste) || texte(s.tier) || (texte(s.montant) && !s.montantAuto) || texte(s.commentaire)
+          || (s.repartition && s.repartition.lignes.length));
+      });
+
+      // ---- Calculs : présaisies en attente ----
+      const selection = computed(() => attente.value.filter((p) => p.coche));
+      const toutCoche = computed(() => attente.value.length > 0 && selection.value.length === attente.value.length);
+      const partielCoche = computed(() => selection.value.length > 0 && selection.value.length < attente.value.length);
+
+      // ---- Affichage ----
+      const erreur = (champ) => tentative.value && verification.value.champs.has(champ);
+      const erreurLigne = (l, champ) => {
+        if (!tentative.value) return false;
+        const e = verification.value.lignes.get(l.cle);
+        return !!e && e.has(champ);
+      };
+      const colDebit = (cts) => (cts !== null && cts < 0 ? montantTexte(cts) : '');
+      const colCredit = (cts) => (cts !== null && cts >= 0 ? montantTexte(cts) : '');
+      const iconeMessage = (type) => ({ success: 'mdi-check-circle', danger: 'mdi-alert-circle', warning: 'mdi-alert', info: 'mdi-information' }[type] || 'mdi-information');
+
+      // ---- Messages et confirmations ----
+      // showToast(titre, message, type) du site ; bandeaux dans la page s'il n'est pas chargé.
+      const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function annoncer(type, titre, texteMessage, details) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(titre, [texteMessage].concat(details || []).map(echapper).join('<br>'), type);
+        } else {
+          messages.value.push({ type: type === 'error' ? 'danger' : type, texte: texteMessage, details: details || [] });
+        }
+      }
+      const fermerMessage = (i) => { messages.value.splice(i, 1); };
+      // d : { titre, lignes, bouton, classeBouton } ou, à plusieurs boutons, { titre, lignes, boutons: [{ valeur, texte, classe }],
+      // siFerme : valeur rendue par Échap ou un clic à côté } ; ecritures : tableau d'écritures à afficher.
+      const demander = (d) => new Promise((resoudre) => {
+        dialogue.value = { classeBouton: 'btn-primary', boutons: null, ecritures: null, totaux: null, siFerme: false, ...d, resoudre };
+      });
+      function repondre(valeur) {
+        const d = dialogue.value;
+        dialogue.value = null;
+        if (d) d.resoudre(valeur);
+      }
+      const fermerDialogue = () => { if (dialogue.value) repondre(dialogue.value.siFerme); };
+
+      // ---- Actions : saisie ----
+      /** Montant par défaut du poste, si le montant est vide ou vient lui-même d'un poste. */
+      function montantParDefaut(cible, p) {
+        if (cible.montant !== '' && !cible.montantAuto) return;
+        cible.montant = p && p.montant > 0 ? montantSaisie(p.montant) : '';
+        cible.montantAuto = cible.montant !== '';
+      }
+      function posteModifie() {
+        const p = posteSaisi.value;
+        const id = p ? p.id : null;
+        if (id === posteAvant) return;
+        posteAvant = id;
+        montantParDefaut(saisie.value, p);
+      }
+      function posteLigneModifie(l) {
+        const p = references.value.poste(l.poste);
+        const id = p ? p.id : null;
+        if (id === l.posteId) return;
+        l.posteId = id;
+        montantParDefaut(l, p);
+      }
+      function inverser() {
+        saisie.value.inverse = !saisie.value.inverse;
+      }
+      /** Montant tapé en négatif : on inverse le sens et on garde le montant positif. */
+      function normaliserMontant() {
+        const s = saisie.value;
+        const m = centimes(s.montant);
+        if (m === null) return;
+        if (m < 0 && posteSaisi.value) s.inverse = !s.inverse;
+        s.montant = montantSaisie(m < 0 && posteSaisi.value ? -m : m);
+      }
+      function normaliserMontantLigne(l) {
+        const m = centimes(l.montant);
+        if (m !== null) l.montant = montantSaisie(m);
+      }
+      function ouvrirRepartition() {
+        saisie.value.repartition = { cote: coteLibre(posteSaisi.value) || 'debiteur', lignes: [] };
+        ajouterLigne();
+      }
+      function fermerRepartition() {
+        saisie.value.repartition = null;
+      }
+      function choisirCote(colonne) {
+        const r = saisie.value.repartition;
+        if (r) r.cote = saisie.value.inverse ? autreCote(colonne) : colonne;
+      }
+      function ajouterLigne() {
+        const r = saisie.value.repartition;
+        if (!r) return;
+        const p = posteSaisi.value;
+        r.lignes.push({ cle: 'r' + (++compteurCle), poste: p ? p.nom : '', posteId: p ? p.id : null, tier: '', montant: '', montantAuto: false });
+      }
+      function retirerLigne(l) {
+        const r = saisie.value.repartition;
+        if (!r) return;
+        const i = r.lignes.indexOf(l);
+        if (i !== -1) r.lignes.splice(i, 1);
+      }
+      function reinitialiser(garderDate) {
+        saisie.value = nouvelleSaisie(garderDate ? saisie.value.date : null);
+        posteAvant = null;
+        tentative.value = false;
+      }
+      function annulerSaisie() {
+        messages.value = [];
+        reinitialiser(false);
+      }
+      /** Entrée dans un champ de la saisie : Enregistrer (sauf si la liste de suggestions a pris la touche). */
+      function surEntree(e) {
+        if (e.defaultPrevented || dialogue.value || occupe.value) return;
+        const t = e.target;
+        if (!t || t.tagName !== 'INPUT' || t.type === 'checkbox') return;
+        e.preventDefault();
+        enregistrer();
+      }
+
+      /**
+       * Mouvement à envoyer : tier = membre du côté « 0 », montant signé (négatif si le sens est inversé).
+       * Avec une répartition, ventilation porte toutes les écritures : { "1": { uid, tiers, montant, poste }, … }, total nul.
+       */
+      function corpsMouvement() {
+        const s = saisie.value;
+        const refs = references.value;
+        const p = posteSaisi.value;
+        const signe = s.inverse ? -1 : 1;
+        const membre = coteLibre(p) ? refs.membre(s.tier) : null;
+        const ev = ecrituresVentilation.value;
+        return {
+          [CONFIG.champDate]: dateApi(dateIso(s.date)),
+          poste: p.libelle,
+          poste_id: p.id,
+          tier: membre ? membre.id : null,
+          montant: montantApi(signe * montantSaisi.value),
+          commentaire: texte(s.commentaire),
+          ventilation: ev ? Object.fromEntries(ev.map((x, i) => [String(i + 1), x])) : null
+        };
+      }
+      /**
+       * Réponse de ?fonc=presaisi → [{ tempId, montant, commentaire, ecritures, totaux }].
+       * data : un objet ou une liste ; lines : liste d'écritures, éventuellement regroupées en listes ([[…], […]]).
+       */
+      function lirePresaisies(rep) {
+        const cp = CONFIG.champsPresaisie;
+        const aplatir = (x) => (Array.isArray(x) ? x.reduce((t, y) => t.concat(aplatir(y)), []) : [x]);
+        const nom = (e, champNom, champId) => nomCompte(texte(e[champNom]) !== '' ? e[champNom] : e[champId]);
+        let d = rep.data;
+        if (d && !Array.isArray(d) && typeof d === 'object') d = [d];
+        return (Array.isArray(d) ? d : []).filter((x) => x && typeof x === 'object').map((x) => {
+          const brutes = aplatir(x[cp.lignes] || []).filter((e) => e && typeof e === 'object');
+          const ecritures = brutes.map((e) => ({
+            date: dateIso(e[cp.date]),
+            dateBrute: dateBrute(e[cp.date]),
+            poste: texte(e.poste),
+            compte: nom(e, cp.compte, cp.compteId),
+            enFace: nom(e, cp.enFace, cp.enFaceId),
+            montant: centimes(e.montant)
+          }));
+          const debit = ecritures.reduce((t, e) => t + (e.montant < 0 ? e.montant : 0), 0);
+          const credit = ecritures.reduce((t, e) => t + (e.montant > 0 ? e.montant : 0), 0);
+          return {
+            tempId: Number(x.mouvement_id) > 0 ? texte(x.mouvement_id) : null,
+            montant: centimes(x.montant),
+            commentaire: brutes.length ? texte(brutes[0].commentaire) : '',
+            ecritures,
+            totaux: { debit, credit, solde: debit + credit }
+          };
+        });
+      }
+      const envoyerStatut = (tempIds, statut) => postApi(CONFIG.api.mouvement, { data: tempIds.map((id) => ({ id: id, status: statut })) });
+
+      async function enregistrer() {
+        if (occupe.value) return;
+        messages.value = [];
+        normaliserMontant();
+        tentative.value = true;
+        const v = verification.value;
+        if (v.textes.length) {
+          annoncer('error', 'Nouveau mouvement', 'Le mouvement est incomplet :', v.textes);
+          return;
+        }
+        occupe.value = true;
+        let presaisie = null;
+        try {
+          presaisie = lirePresaisies(await postApi(CONFIG.api.presaisie, { data: [corpsMouvement()] }))[0] || null;
+        } catch (e) {
+          occupe.value = false;
+          annoncer('error', 'Enregistrement', 'Le mouvement n\'a pas été enregistré.', [e.message]);
+          return;
+        }
+        if (!presaisie || !presaisie.tempId) {
+          await chargerAttente();
+          occupe.value = false;
+          annoncer('warning', 'Enregistrement', 'Réponse de l\'API sans mouvement_id : la validation ne peut pas être proposée.',
+            ['Vérifiez la liste des mouvements en attente avant d\'enregistrer à nouveau.']);
+          return;
+        }
+        occupe.value = false;
+        await verifierPresaisie(presaisie);
+      }
+      /** Dialogue de vérification : valider, laisser en attente, ou supprimer la présaisie pour corriger la saisie. */
+      async function verifierPresaisie(presaisie) {
+        const n = presaisie.ecritures.length;
+        const lignes = [n
+          ? { type: 'info', texte: 'Écritures qui seront créées' + (presaisie.commentaire ? ' (« ' + presaisie.commentaire + ' »)' : '') + ' :' }
+          : { type: 'warning', texte: 'L\'API n\'a renvoyé aucune écriture pour cette présaisie.' }];
+        if (n && presaisie.totaux.solde !== 0) {
+          lignes.push({ type: 'danger', texte: 'Écritures déséquilibrées : débit ' + montantTexte(presaisie.totaux.debit)
+            + ', crédit ' + montantTexte(presaisie.totaux.credit) + '.' });
+        }
+        if (saisie.value.inverse) lignes.push({ type: 'warning', texte: 'Sens inversé par rapport au poste : vérifiez que c\'est voulu.' });
+        const choix = await demander({
+          titre: 'Vérifier le mouvement',
+          lignes,
+          ecritures: presaisie.ecritures,
+          totaux: n ? presaisie.totaux : null,
+          boutons: [
+            { valeur: 'valider', texte: 'Valider le mouvement', classe: 'btn-primary' },
+            { valeur: 'attente', texte: 'Laisser en attente', classe: 'btn-outline-primary' },
+            { valeur: 'corriger', texte: 'Supprimer et corriger', classe: 'btn-light' }
+          ],
+          siFerme: 'attente'
+        });
+        occupe.value = true;
+        if (choix === 'valider') {
+          let ok = true;
+          try { await envoyerStatut([presaisie.tempId], CONFIG.statutValider); } catch (e) {
+            ok = false;
+            annoncer('error', 'Validation', 'Le mouvement n\'a pas été validé : il reste en attente.', [e.message]);
+          }
+          reinitialiser(true);
+          await chargerAttente();
+          if (ok) annoncer('success', 'Enregistrement', 'Mouvement enregistré.');
+        } else if (choix === 'corriger') {
+          try {
+            await envoyerStatut([presaisie.tempId], CONFIG.statutAnnuler);
+            annoncer('info', 'Correction', 'Présaisie supprimée : corrigez le mouvement, puis enregistrez-le à nouveau.');
+          } catch (e) {
+            await chargerAttente();
+            annoncer('error', 'Correction', 'La présaisie n\'a pas pu être supprimée : elle reste en attente.',
+              [e.message, 'Annulez-la dans la liste avant d\'enregistrer à nouveau, pour éviter un doublon.']);
+          }
+        } else {
+          reinitialiser(true);
+          await chargerAttente();
+          annoncer('info', 'Enregistrement', 'Mouvement laissé en attente de validation.');
+        }
+        occupe.value = false;
+      }
+
+      // ---- Actions : présaisies en attente ----
+      function basculerLigne(p, e) {
+        if (occupe.value || (e && e.target && e.target.tagName === 'INPUT')) return;
+        p.coche = !p.coche;
+      }
+      function cocherTout(valeur) {
+        attente.value.forEach((p) => { p.coche = valeur; });
+      }
+      async function traiterSelection(action) {
+        const choisies = selection.value.slice();
+        if (!choisies.length || occupe.value) return;
+        const n = choisies.length;
+        const valider = action === 'valider';
+        if (!valider && !(await demander({
+          titre: 'Annuler des présaisies',
+          lignes: [{ type: 'warning', texte: pluriel(n, 'présaisie sera supprimée.', 'présaisies seront supprimées.') }],
+          bouton: 'Annuler ' + (n > 1 ? 'les présaisies' : 'la présaisie'),
+          classeBouton: 'btn-danger'
+        }))) return;
+        messages.value = [];
+        occupe.value = true;
+        let ok = true;
+        try {
+          await envoyerStatut(choisies.map((p) => p.tempId), valider ? CONFIG.statutValider : CONFIG.statutAnnuler);
+        } catch (e) {
+          ok = false;
+          annoncer('error', valider ? 'Validation' : 'Annulation', 'Rien n\'a été ' + (valider ? 'validé.' : 'annulé.'), [e.message]);
+        }
+        await chargerAttente();
+        occupe.value = false;
+        if (ok) {
+          annoncer('success', valider ? 'Validation' : 'Annulation', valider
+            ? pluriel(n, 'mouvement créé.', 'mouvements créés.')
+            : pluriel(n, 'présaisie annulée.', 'présaisies annulées.'));
+        }
+      }
+
+      // ---- Chargement ----
+      /**
+       * Réponse de l'API → [{ id, nom, libelle, … }] trié. Une entrée sans identifiant (absent ou 0) est écartée ;
+       * un nom porté par plusieurs entrées est affiché avec son identifiant : « Jean MARTIN (412) ».
+       */
+      function referentiel(rep, champId, champNom, quoi, completer) {
+        const brutes = Array.isArray(rep.data) ? rep.data : [];
+        const parId = new Map();
+        brutes.forEach((x) => {
+          const id = texte(x[champId]);
+          const libelle = texte(x[champNom]);
+          if (!(Number(id) > 0) || libelle === '' || parId.has(id)) return;
+          parId.set(id, Object.assign({ id, nom: libelle, libelle }, completer(x)));
+        });
+        const liste = Array.from(parId.values());
+        const nb = {};
+        liste.forEach((x) => { nb[cleNom(x.nom)] = (nb[cleNom(x.nom)] || 0) + 1; });
+        liste.forEach((x) => { if (nb[cleNom(x.nom)] > 1) x.nom += ' (' + x.id + ')'; });
+        if (brutes.length && !liste.length) {
+          annoncer('warning', 'Chargement', 'Liste des ' + quoi + ' inutilisable : aucune entrée n\'a de champ « ' + champId + ' » et « ' + champNom + ' ».');
+        }
+        return liste.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+      }
+      async function chargerReferentiels() {
+        const cm = CONFIG.champsMembres;
+        const cp = CONFIG.champsPostes;
+        const [u, p] = await Promise.allSettled([getApi(CONFIG.api.utilisateurs), getApi(CONFIG.api.postes)]);
+        if (u.status === 'fulfilled') {
+          utilisateurs.value = referentiel(u.value, cm.id, cm.nom, 'membres',
+            (x) => ({ virtuel: texte(x[cm.virtuel]).toLowerCase() === 'oui' }));
+        } else {
+          annoncer('warning', 'Chargement', 'Liste des membres indisponible : aucun mouvement avec un membre ne pourra être saisi.', [u.reason.message]);
+        }
+        if (p.status === 'fulfilled') {
+          postes.value = referentiel(p.value, cp.id, cp.nom, 'postes', (x) => ({
+            debiteur: specCote(x[cp.debiteur]),
+            crediteur: specCote(x[cp.crediteur]),
+            montant: centimes(x[cp.montant]) || 0
+          }));
+        } else {
+          annoncer('warning', 'Chargement', 'Liste des postes indisponible : aucun mouvement ne pourra être saisi.', [p.reason.message]);
+        }
+      }
+      /** Ligne de l'API → présaisie de la liste d'attente, ou null (mouvement, ligne sans mouvement_id). */
+      function normaliserAttente(brute) {
+        const tempId = Number(brute.mouvement_id) > 0 ? texte(brute.mouvement_id) : null;
+        if (!tempId || CONFIG.typesMasques.indexOf(texte(brute.type)) !== -1) return null;
+        const dateRecue = brute[CONFIG.champDate];
+        let montant = centimes(brute.montant);
+        if (montant === null) montant = (centimes(brute.credit) || 0) - (centimes(brute.debit) || 0);
+        return {
+          cle: 't' + tempId,
+          tempId,
+          date: dateIso(dateRecue),
+          dateBrute: dateBrute(dateRecue),
+          poste: texte(brute.poste),
+          tiers: texte(brute.tiers !== undefined ? brute.tiers : brute.tier),
+          commentaire: texte(brute.commentaire),
+          montant,
+          coche: false
+        };
+      }
+      /** Recharge la liste d'attente ; les présaisies encore présentes gardent leur sélection. */
+      async function chargerAttente() {
+        try {
+          const rep = await getApi(CONFIG.api.attente);
+          const cochees = new Set(attente.value.filter((p) => p.coche).map((p) => p.tempId));
+          const vues = new Set();
+          const liste = [];
+          (Array.isArray(rep.data) ? rep.data : []).forEach((b) => {
+            const p = b && typeof b === 'object' ? normaliserAttente(b) : null;
+            if (!p || vues.has(p.tempId)) return;
+            vues.add(p.tempId);
+            p.coche = cochees.has(p.tempId);
+            liste.push(p);
+          });
+          attente.value = liste.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+          return true;
+        } catch (e) {
+          annoncer('error', 'Chargement', 'Impossible de charger les mouvements en attente.', [e.message]);
+          return false;
+        }
+      }
+
+      // ---- Initialisation ----
+      const surQuitter = (e) => { if (saisieEnCours.value) { e.preventDefault(); e.returnValue = ''; } };
+      const surTouche = (e) => { if (e.key === 'Escape' && dialogue.value) fermerDialogue(); };
+
+      onMounted(async () => {
+        if (typeof window.addEventListener === 'function') {
+          window.addEventListener('beforeunload', surQuitter);
+          window.addEventListener('keydown', surTouche);
+        }
+        try {
+          loadingMessage.value = 'Chargement des postes et des membres…';
+          await Promise.all([chargerReferentiels(), chargerAttente()]);
+        } finally {
+          loading.value = false;
+        }
+      });
+      onBeforeUnmount(() => {
+        if (typeof window.removeEventListener === 'function') {
+          window.removeEventListener('beforeunload', surQuitter);
+          window.removeEventListener('keydown', surTouche);
+        }
+      });
+
+      return {
+        // état
+        loading, loadingMessage, occupe, attente, saisie, messages, dialogue, champDate,
+        // calculs
+        nomsMembres, nomsPostes, posteSaisi, affiche, reste, coteAffiche, comptePrincipal, enFace, selection, toutCoche, partielCoche,
+        // affichage
+        montantTexte, dateAffichee, colDebit, colCredit, compteLigne, erreur, erreurLigne, iconeMessage,
+        // actions
+        fermerMessage, repondre, fermerDialogue, posteModifie, posteLigneModifie, inverser, normaliserMontant,
+        normaliserMontantLigne, ouvrirRepartition, fermerRepartition, choisirCote, ajouterLigne, retirerLigne,
+        annulerSaisie, surEntree, enregistrer, basculerLigne, cocherTout, traiterSelection
+      };
+    }
+  }).mount('#app');
+</script>
+
+<!-- END: corps -->

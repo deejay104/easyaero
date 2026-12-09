@@ -66,7 +66,7 @@
 //$solde=0;
 	
 	// Affiche les lignes
-	$query = "SELECT id,mid,uid,date_valeur,date_creat,mouvement,commentaire,montant,hash,precedent,pointe FROM ".$MyOpt["tbl"]."_compte WHERE ".$MyOpt["tbl"]."_compte.uid='".$id."' ".$qs." ORDER BY $order $trie, id DESC LIMIT $ts,$tl";
+	$query = "SELECT id,mid,uid,date_valeur,date_creat,mouvement,commentaire,montant,hash,pointe FROM ".$MyOpt["tbl"]."_compte WHERE ".$MyOpt["tbl"]."_compte.uid='".$id."' ".$qs." ORDER BY $order $trie, id DESC LIMIT $ts,$tl";
 	$sql->Query($query);
 
 // error_log($query);
@@ -85,7 +85,7 @@
 		$tabValeur[$i]["date_valeur"]["val"]=CompleteTxt($i,"20","0");
 		$tabValeur[$i]["date_valeur"]["aff"]=date("d/m/Y",strtotime($sql->data["date_valeur"]));
 		$tabValeur[$i]["mid"]["val"]=$sql->data["mid"];
-		$tabValeur[$i]["precedent"]["val"]=$sql->data["precedent"];
+		//$tabValeur[$i]["precedent"]["val"]=$sql->data["precedent"];
 		$tabValeur[$i]["date_creat"]["val"]=$sql->data["date_creat"];
 		$tabValeur[$i]["mouvement"]["val"]=$sql->data["mouvement"];
 		$tabValeur[$i]["commentaire"]["val"]=$sql->data["commentaire"];

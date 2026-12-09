@@ -20,7 +20,7 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesSuiviBanque")) { FatalError("Accès non autorisé (AccesSuiviBanque)"); }
+	if (!GetDroit("AccesComptaExtrait")) { FatalError("Accès non autorisé (AccesComptaExtrait)"); }
 
 	require_once (APP_ROOT."/class/user.inc.php");
 

@@ -1,0 +1,1115 @@
+<!-- BEGIN: icone -->
+	<img src="{%path_module%}/img/icn48_titre.png" alt="" border=0 />
+<!-- END: icone -->
+<!-- BEGIN: infos -->
+{aff_menu}
+<!-- END: infos -->
+
+
+<!-- BEGIN: corps -->
+<script src='{%path_root%}/{%path_core%}/external/vuejs/vue.global.v3544.js'></script>
+
+<style>
+  [v-cloak] { display: none; }
+
+  /* Reprise de la page Extrait */
+  .ra-page table.dataTable tbody th,
+  .ra-page table.dataTable tbody td { padding: 2px 4px; }
+  .ra-page .bor-large-top { border-top: 2px solid var(--p67-primary); }
+  .ra-page .bor-large-bottom { border-bottom: 2px solid var(--p67-primary); }
+
+  /* En-têtes de carte : default.css impose 14rem à chaque span */
+  .ra-page .card-header span { min-width: 0; }
+  .ra-page .ra-entete { flex-wrap: wrap; }
+  .ra-page .ra-titre { margin-right: auto; }
+  .ra-page .card-header select.ra-filtre { width: auto; min-width: 12rem; }
+  .ra-page .ra-compteurs { display: inline-flex; flex-wrap: wrap; gap: 4px; font-weight: 400; }
+  .ra-page .ra-lien { font-weight: 400; font-size: 0.8rem; cursor: pointer; }
+
+  /* Relevé et soldes */
+  .ra-page .ra-releve { display: flex; flex-wrap: wrap; gap: 1rem; align-items: stretch; }
+  .ra-page .ra-import { flex: 1 1 240px; display: flex; flex-direction: column; justify-content: center; width: auto; }
+  .ra-page .ra-import .file-input-label { min-height: 64px; }
+  .ra-page .ra-survol .file-input-label { background: var(--p67-primary-border); border-color: var(--p67-primary); border-style: solid; }
+  .ra-page .ra-soldes { flex: 3 1 520px; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .ra-page .ra-solde {
+    flex: 1 1 140px; display: flex; flex-direction: column; gap: 2px; padding: 0.5rem 0.75rem;
+    background: #f7f9fc; border: 1px solid var(--p67-border); border-left: 3px solid var(--p67-primary);
+  }
+  .ra-page .ra-solde-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--p67-text-muted); margin: 0; }
+  .ra-page .ra-solde-valeur { font-size: 1.15rem; font-weight: 600; white-space: nowrap; }
+  .ra-page .ra-solde-aide { font-size: 0.72rem; color: var(--p67-text-muted); }
+  .ra-page .ra-saisie { display: flex; align-items: center; gap: 4px; }
+  .ra-page .ra-saisie input { max-width: 140px; font-weight: 600; }
+  .ra-page .ra-ok { border-left-color: var(--p67-success); background: var(--p67-success-soft); }
+  .ra-page .ra-ok .ra-solde-valeur { color: var(--p67-success); }
+  .ra-page .ra-ko { border-left-color: var(--p67-danger); background: var(--p67-danger-soft); }
+  .ra-page .ra-ko .ra-solde-valeur { color: var(--p67-danger); }
+
+  /* Tableau */
+  .ra-page .ra-c-date { width: 95px; }
+  .ra-page .ra-c-mvt { width: 250px; }
+  .ra-page .ra-c-montant { width: 110px; text-align: right; }
+  .ra-page .ra-c-statut { width: 95px; text-align: center; }
+  .ra-page .ra-c-releve { width: 65px; text-align: center; }
+  .ra-page .ra-c-action { width: 34px; }
+  .ra-page .ra-montant { text-align: right; white-space: nowrap; }
+  .ra-page .ra-centre { text-align: center; }
+  .ra-page .ra-tiers { font-size: 0.75rem; color: var(--p67-text-muted); }
+  .ra-page .ra-presaisie { margin-left: 4px; font-weight: 500; }
+  .ra-page .ra-banque { font-size: 0.75rem; color: var(--p67-text-muted); margin-top: 2px; }
+  .ra-page .ra-nouvelle td { background: var(--p67-primary-light); }
+  .ra-page .ra-estimee td { background: var(--p67-warning-soft); }
+  .ra-page .ra-mt { margin-top: 3px; }
+  .ra-page .ra-invalide { border-color: var(--p67-danger) !important; background: var(--p67-danger-soft) !important; }
+  .ra-page .ra-date-illisible { color: var(--p67-danger); font-style: italic; }
+  .ra-page .ra-supprimer { border: none; background: transparent; color: var(--p67-danger); cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0 4px; }
+  .ra-page .ra-masquees { font-size: 0.8rem; color: var(--p67-text-muted); margin: 0.5rem 0 0; }
+  .ra-page .ra-etat { margin-left: 0.75rem; font-size: 0.8rem; color: var(--p67-text-muted); }
+  .ra-page .ra-etat.ra-attention { color: var(--p67-warning); }
+
+  /* Listes de suggestions (classes jQuery UI de default.css, sans jQuery) */
+  .ra-page .ra-ac { position: relative; }
+  .ra-page .ra-ac .ui-autocomplete { list-style: none; margin: 0; }
+  .ra-page .ra-ac .ui-menu-item-wrapper { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Messages et dialogue */
+  .ra-page .ra-fermer { float: right; border: none; background: transparent; font-size: 1.2rem; line-height: 1; cursor: pointer; color: inherit; }
+  .ra-page .ra-details { margin: 0.4rem 0 0 2rem; padding: 0; }
+  .ra-page .ra-voile {
+    position: fixed; inset: 0; z-index: 1060; background: rgba(0, 0, 0, 0.35);
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh;
+  }
+  .ra-page .ra-dialogue { width: min(540px, 92vw); }
+  .ra-page .ra-dialogue-ligne { margin-bottom: 0.5rem; }
+  .ra-page .ra-dialogue-ligne .mdi { margin-right: 0.4rem; }
+</style>
+
+<div id="app" class="ra-page" v-cloak>
+    <div v-if="loading" class="card" style="padding:40px;text-align:center;color:var(--muted);">
+      <i class="mdi mdi-spin mdi-loading" style="font-size:1.5rem;color:var(--accent)"></i>
+      <div style="margin-top:8px">{{ loadingMessage }}</div>
+    </div>
+
+    <div v-else>
+
+      <!-- Messages -->
+      <div v-for="(m, i) in messages" :key="i" class="alert" :class="'alert-' + m.type" role="alert">
+        <button type="button" class="ra-fermer" @click="fermerMessage(i)" aria-label="Fermer">&times;</button>
+        <i class="mdi" :class="iconeMessage(m.type)"></i>{{ m.texte }}
+        <ul v-if="m.details.length" class="ra-details">
+          <li v-for="(d, j) in m.details" :key="j">{{ d }}</li>
+        </ul>
+      </div>
+
+      <!-- Relevé de la banque et soldes -->
+      <div class="card">
+        <div class="card-header ra-entete">
+          <span class="ra-titre">Relevé de la banque</span>
+          <a v-if="releve" class="ra-lien" @click="retirerReleve">Retirer le relevé</a>
+        </div>
+        <div class="card-body">
+          <div class="ra-releve">
+            <div class="ra-import file-input-wrapper" :class="{ 'ra-survol': survol }"
+                 @dragover.prevent="survol = true" @dragleave="survol = false" @drop.prevent="deposerFichier">
+              <input type="file" id="ra-fichier" accept=".ofx,.OFX" :disabled="occupe" @change="choisirFichier">
+              <label class="file-input-label" for="ra-fichier">
+                <i class="mdi mdi-bank-transfer-in"></i>
+                {{ releve ? 'Charger un autre relevé OFX' : 'Charger le relevé OFX' }}
+              </label>
+              <span class="file-input-name">{{ releve ? descriptionReleve : 'ou déposez le fichier ici' }}</span>
+            </div>
+
+            <div class="ra-soldes">
+              <div class="ra-solde">
+                <span class="ra-solde-label">Ancien solde</span>
+                <span class="ra-solde-valeur">{{ montantTexte(soldeDebut) }}</span>
+                <span class="ra-solde-aide">écritures closes</span>
+              </div>
+              <div class="ra-solde">
+                <span class="ra-solde-label">Solde pointé</span>
+                <span class="ra-solde-valeur">{{ montantTexte(soldePointe) }}</span>
+                <span class="ra-solde-aide">ancien solde + lignes cochées</span>
+              </div>
+              <div class="ra-solde">
+                <label class="ra-solde-label" for="ra-solde-releve">Solde du relevé</label>
+                <span class="ra-saisie">
+                  <input id="ra-solde-releve" class="form-control form-control-sm" v-model="soldeReleveSaisi"
+                         inputmode="decimal" placeholder="à saisir" autocomplete="off"> €
+                </span>
+                <span class="ra-solde-aide">{{ releve && releve.dateReleve ? 'au ' + dateAffichee(releve.dateReleve) : 'lu dans le fichier OFX ou saisi' }}</span>
+              </div>
+              <div class="ra-solde" :class="classeEcart">
+                <span class="ra-solde-label">Écart</span>
+                <span class="ra-solde-valeur">{{ ecart === null ? '—' : montantTexte(ecart) }}</span>
+                <span class="ra-solde-aide">{{ texteEcart }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mouvements -->
+      <div class="card">
+        <div class="card-header ra-entete">
+          <span class="ra-titre">Mouvements à rapprocher</span>
+          <span v-if="releve" class="ra-compteurs">
+            <span class="badge badge-success" title="Correspondances certaines">{{ compteurs.sur }} sûrs</span>
+            <span class="badge badge-warning" title="Correspondances à vérifier">{{ compteurs.estime }} estimés</span>
+            <span class="badge badge-info" title="Opérations du relevé absentes du site">{{ compteurs.nouveau }} nouveaux</span>
+            <span class="badge badge-light" title="Lignes du site absentes du relevé">{{ compteurs.non_trouve }} absents</span>
+          </span>
+          <select class="form-control form-control-sm ra-filtre" v-model="filtre" aria-label="Filtrer les lignes">
+            <option value="tout">Toutes les lignes ({{ compteurs.total }})</option>
+            <option value="a_traiter">À traiter</option>
+            <option value="nouveau">Nouvelles ({{ compteurs.nouveau }})</option>
+            <option value="estime">Estimées ({{ compteurs.estime }})</option>
+            <option value="non_pointe">Non pointées ({{ compteurs.total - compteurs.pointees }})</option>
+            <option value="pointe">Pointées ({{ compteurs.pointees }})</option>
+          </select>
+        </div>
+
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-hover dataTable no-footer">
+              <tbody>
+                <tr class="t-header">
+                  <th class="ra-c-date">Date</th>
+                  <th class="ra-c-mvt">Mouvement</th>
+                  <th>Commentaire</th>
+                  <th class="ra-c-montant">Débit</th>
+                  <th class="ra-c-montant">Crédit</th>
+                  <th class="ra-c-statut">Statut</th>
+                  <th class="ra-c-releve">Relevé</th>
+                  <th class="ra-c-action"></th>
+                </tr>
+                <tr class="bor-large-bottom t-header">
+                  <td colspan="3" class="text-right"><i>Ancien solde</i>&nbsp;</td>
+                  <td class="ra-montant"><i>{{ colDebit(soldeDebut) }}</i></td>
+                  <td class="ra-montant"><i>{{ colCredit(soldeDebut) }}</i></td>
+                  <td colspan="3"></td>
+                </tr>
+
+                <tr v-for="l in affichees" :key="l.cle" :class="classeLigne(l)" valign="top">
+                  <td>
+                    <template v-if="l.date">{{ dateAffichee(l.date) }}</template>
+                    <span v-else class="ra-date-illisible" :title="'Date illisible dans « ' + champDate + ' »'">{{ l.dateBrute || 'sans date' }}</span>
+                  </td>
+                  <td>
+                    <template v-if="l.nouvelle">
+                      <auto-complete v-model="l.poste" :options="nomsPostes" placeholder="Poste…" etiquette="Poste"
+                                     :invalide="erreur(l, 'poste')" :desactive="occupe" @saisie="modifie = true"></auto-complete>
+                      <auto-complete class="ra-mt" v-model="l.tiers" :options="nomsUtilisateurs" placeholder="Tiers…" etiquette="Tiers"
+                                     :invalide="erreur(l, 'tiers')" :desactive="occupe" @saisie="modifie = true"></auto-complete>
+                    </template>
+                    <template v-else>
+                      {{ l.poste }}<br><i class="ra-tiers">{{ l.tiers }}</i>
+                      <span v-if="l.mvtId" class="badge badge-light ra-presaisie" title="Présaisie : devient un mouvement quand elle est pointée et enregistrée">présaisie</span>
+                    </template>
+                  </td>
+                  <td>
+                    <input v-if="l.nouvelle" class="form-control form-control-sm" v-model="l.commentaire"
+                           @input="modifie = true" aria-label="Commentaire">
+                    <template v-else>{{ l.commentaire }}</template>
+                    <div v-if="l.banque && !l.nouvelle" class="ra-banque" :title="'FITID ' + l.banque.fitid">
+                      <i class="mdi mdi-bank"></i>
+                      {{ dateAffichee(l.banque.dateOperation) }} · {{ l.banque.memo }}
+                      <span v-if="tailleGroupe(l)"> · groupe de {{ tailleGroupe(l) }} lignes pour {{ montantTexte(l.banque.montant) }}</span>
+                    </div>
+                  </td>
+                  <td class="ra-montant">{{ colDebit(l.montant) }}</td>
+                  <td class="ra-montant">{{ colCredit(l.montant) }}</td>
+                  <td class="ra-centre">
+                    <span v-if="statut(l)" class="badge" :class="statut(l).classe" :title="statut(l).titre">{{ statut(l).texte }}</span>
+                  </td>
+                  <td class="ra-centre">
+                    <input type="checkbox" :checked="l.coche" :disabled="occupe"
+                           @change="basculer(l, $event.target.checked)" :aria-label="'Pointer la ligne ' + l.commentaire">
+                  </td>
+                  <td class="ra-centre">
+                    <button v-if="l.nouvelle" type="button" class="ra-supprimer" @click="masquer(l)"
+                            title="Masquer cette ligne : elle ne sera pas enregistrée" aria-label="Masquer la ligne">
+                      <i class="mdi mdi-delete"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <tr v-if="!affichees.length">
+                  <td colspan="8" class="ra-centre text-muted">Aucune ligne{{ filtre === 'tout' ? '' : ' pour ce filtre' }}.</td>
+                </tr>
+
+                <tr class="bor-large-top t-header">
+                  <td colspan="3" class="text-right"><b><i>Solde</i></b>&nbsp;</td>
+                  <td class="ra-montant"><b><i>{{ colDebit(totalComptable) }}</i></b></td>
+                  <td class="ra-montant"><b><i>{{ colCredit(totalComptable) }}</i></b></td>
+                  <td></td>
+                  <td colspan="2" class="ra-montant"><b><i>{{ montantTexte(soldePointe) }}</i></b></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p v-if="nbMasquees" class="ra-masquees">
+            <i class="mdi mdi-eye-off"></i> {{ texteMasquees }}
+            <a class="ra-lien" @click="reafficher">Réafficher</a>
+          </p>
+        </div>
+
+        <div class="card-footer">
+          <button type="button" class="btn btn-outline-primary" :disabled="!peutEnregistrer" @click="enregistrer">
+            <i class="mdi mdi-content-save"></i> Enregistrer
+          </button>&nbsp;
+          <button type="button" class="btn btn-primary" :disabled="!peutClore" @click="clore">
+            <i class="mdi mdi-lock"></i> Clore
+          </button>
+          <button type="button" class="btn btn-light" :disabled="occupe" @click="annuler">Annuler</button>
+          <span v-if="occupe" class="ra-etat"><i class="mdi mdi-loading mdi-spin"></i> Traitement…</span>
+          <span v-else-if="modifie" class="ra-etat ra-attention"><i class="mdi mdi-pencil"></i> Modifications non enregistrées</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Confirmation -->
+    <div v-if="dialogue" class="ra-voile" @click.self="repondre(false)">
+      <div class="modal-content ra-dialogue" role="dialog" aria-modal="true" :aria-label="dialogue.titre">
+        <div class="modal-header"><span class="modal-title">{{ dialogue.titre }}</span></div>
+        <div class="modal-body">
+          <p v-for="(d, i) in dialogue.lignes" :key="i" class="ra-dialogue-ligne" :class="'text-' + d.type">
+            <i class="mdi" :class="iconeMessage(d.type)"></i>{{ d.texte }}
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" :class="dialogue.classeBouton" @click="repondre(true)">{{ dialogue.bouton }}</button>
+          <button type="button" class="btn btn-light" @click="repondre(false)">Retour</button>
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+  const { createApp, ref, computed, onMounted, onBeforeUnmount, nextTick } = Vue;
+
+  // ---- Liste de suggestions (postes, tiers) ----
+  // Reprend les classes jQuery UI de default.css (ui-autocomplete, ui-menu-item…), sans jQuery.
+  // La liste est en position fixe : elle n'est pas coupée par le défilement du tableau.
+  const AutoComplete = {
+    props: {
+      modelValue: { type: String, default: '' },
+      options:    { type: Array, default: () => [] },
+      placeholder: { type: String, default: '' },
+      etiquette:  { type: String, default: '' },
+      invalide:   { type: Boolean, default: false },
+      desactive:  { type: Boolean, default: false }
+    },
+    emits: ['update:modelValue', 'saisie'],
+    setup(props, { emit }) {
+      const MAX_SUGGESTIONS = 100;
+      const uid = 'ra-ac-' + Math.random().toString(36).slice(2, 9);
+      const champ = ref(null);
+      const liste = ref(null);
+      const ouvert = ref(false);
+      const filtre = ref(false);       // vrai après une frappe : la liste suit le texte saisi
+      const actif = ref(-1);
+      const position = ref({});
+
+      const cle = (v) => String(v === null || v === undefined ? '' : v)
+        .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+      // Tous les mots saisis doivent apparaître, dans n'importe quel ordre ; les noms qui
+      // commencent par le texte saisi (ou dont un mot commence par lui) passent en premier.
+      const suggestions = computed(() => {
+        const q = filtre.value ? cle(props.modelValue) : '';
+        if (!q) return props.options;
+        const mots = q.split(' ');
+        const debut = [];
+        const ailleurs = [];
+        props.options.forEach((o) => {
+          const k = cle(o);
+          if (!mots.every((m) => k.includes(m))) return;
+          (k.startsWith(q) || k.split(/[\s/()-]+/).some((w) => w.startsWith(mots[0])) ? debut : ailleurs).push(o);
+        });
+        return debut.concat(ailleurs).slice(0, MAX_SUGGESTIONS);
+      });
+
+      function placer() {
+        if (!champ.value) return;
+        const r = champ.value.getBoundingClientRect();
+        position.value = { position: 'fixed', top: r.bottom + 'px', left: r.left + 'px', width: Math.max(r.width, 220) + 'px' };
+      }
+      function ecouter(oui) {
+        const f = oui ? 'addEventListener' : 'removeEventListener';
+        window[f]('scroll', placer, true);
+        window[f]('resize', placer);
+      }
+      function ouvrir() {
+        if (props.desactive) return;
+        placer();
+        if (!ouvert.value) ecouter(true);
+        ouvert.value = true;
+      }
+      function fermer() {
+        if (ouvert.value) ecouter(false);
+        ouvert.value = false;
+        filtre.value = false;
+        actif.value = -1;
+      }
+      function defiler() {
+        nextTick(() => {
+          const el = liste.value && liste.value.children[actif.value];
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+        });
+      }
+      function choisir(o) {
+        emit('update:modelValue', o);
+        emit('saisie');
+        fermer();
+      }
+      function surFocus() {
+        filtre.value = false;
+        ouvrir();
+        actif.value = props.options.findIndex((o) => cle(o) === cle(props.modelValue));
+        defiler();
+      }
+      function surSaisie(e) {
+        emit('update:modelValue', e.target.value);
+        emit('saisie');
+        filtre.value = true;
+        actif.value = 0;
+        ouvrir();
+      }
+      function surBlur() {
+        // « isorez matthieu » ou « matthieu isorez » tapé en entier : on garde l'écriture de la liste
+        const exact = props.options.find((o) => cle(o) === cle(props.modelValue));
+        if (exact !== undefined && exact !== props.modelValue) emit('update:modelValue', exact);
+        fermer();
+      }
+      function surTouche(e) {
+        const n = suggestions.value.length;
+        const choix = actif.value >= 0 && actif.value < n ? suggestions.value[actif.value] : null;
+        switch (e.key) {
+          case 'ArrowDown':
+            e.preventDefault();
+            if (!ouvert.value) ouvrir();
+            if (n) { actif.value = (actif.value + 1) % n; defiler(); }
+            break;
+          case 'ArrowUp':
+            e.preventDefault();
+            if (n) { actif.value = actif.value <= 0 ? n - 1 : actif.value - 1; defiler(); }
+            break;
+          case 'Enter':
+            if (ouvert.value && choix !== null) { e.preventDefault(); choisir(choix); }
+            break;
+          case 'Tab':
+            if (ouvert.value && filtre.value && choix !== null) choisir(choix);
+            break;
+          case 'Escape':
+            if (ouvert.value) { e.preventDefault(); e.stopPropagation(); fermer(); }
+            break;
+        }
+      }
+      onBeforeUnmount(() => { if (ouvert.value) ecouter(false); });
+
+      return { uid, champ, liste, ouvert, actif, position, suggestions, choisir, surFocus, surSaisie, surBlur, surTouche };
+    },
+    template: `
+      <div class="ra-ac">
+        <input ref="champ" type="text" class="form-control form-control-sm" :class="{ 'ra-invalide': invalide }"
+               :value="modelValue" :placeholder="placeholder" :aria-label="etiquette" :disabled="desactive"
+               autocomplete="off" role="combobox" aria-autocomplete="list"
+               :aria-expanded="ouvert ? 'true' : 'false'" :aria-controls="uid"
+               :aria-activedescendant="ouvert && actif >= 0 ? uid + '-' + actif : null"
+               @input="surSaisie" @focus="surFocus" @blur="surBlur" @keydown="surTouche">
+        <ul v-if="ouvert && suggestions.length" ref="liste" :id="uid" class="ui-autocomplete ui-menu" role="listbox"
+            :style="position" @mousedown.prevent>
+          <li v-for="(o, i) in suggestions" :key="o" :id="uid + '-' + i" class="ui-menu-item" role="option"
+              :aria-selected="i === actif ? 'true' : 'false'" @mousedown.prevent="choisir(o)" @mousemove="actif = i">
+            <div class="ui-menu-item-wrapper" :class="{ 'ui-state-active': i === actif }">{{ o }}</div>
+          </li>
+        </ul>
+      </div>`
+  };
+
+  createApp({
+    components: { AutoComplete },
+    setup() {
+      // ---- Réglages ----
+      const CONFIG = {
+        api: {
+          liste:        '/api/v1/comptabilite/rapprochement', // GET : mouvements non clos
+          releve:       '/api/v1/comptabilite/rapprochement', // POST (multipart) : rapprochement avec un relevé OFX
+          mouvement:    '/api/v1/comptabilite/mouvement',     // POST : création des nouveaux mouvements
+          pointage:     '/api/v1/comptabilite/pointage',      // POST : pointage et clôture (route à créer)
+          utilisateurs: '/api/v1/membres/liste',
+          postes:       '/api/v1/comptabilite/poste?tier=B'
+        },
+        champsMembres: { id: 'idcpt', nom: 'fullname' },   // tiers : id envoyé dans « tier », nom affiché
+        champsPostes:  { id: 'id', nom: 'name' },          // poste : id envoyé dans « poste_id », nom affiché
+        champFichier: 'fichier',          // nom du champ qui porte le fichier OFX
+        champDate: 'date_mouvement',      // champ de date des lignes reçues (et envoyé à la création)
+        tiersParDefaut: 'CLUB',           // tiers proposé pour les nouvelles lignes ('' : aucun)
+        tiersObligatoire: false,          // false : tiers vide ou inconnu accepté, envoyé à null (l'API le complète ou l'écarte)
+        formatDateApi: 'jj/mm/aaaa'       // dates envoyées : 'jj/mm/aaaa' ou 'aaaa-mm-jj'
+      };
+
+      // ---- Helpers API ----
+      async function getApi(path, options = {}) {
+        const multipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
+        let res;
+        try {
+          res = await fetch(path, {
+            credentials: 'same-origin',
+            ...options,
+            headers: {
+              Accept: 'application/json',
+              ...(multipart ? {} : { 'Content-Type': 'application/json' }),   // le navigateur pose lui-même celui du multipart
+              ...(options.headers || {})
+            }
+          });
+        } catch (e) {
+          throw new Error(`API ${path} : serveur injoignable`);
+        }
+        let json = null;
+        try { json = await res.json(); } catch (e) { /* réponse vide ou non JSON */ }
+        const statut = json && json.status !== undefined && json.status !== null ? Number(json.status) : res.status;
+        if (!res.ok || statut >= 400) {
+          throw new Error((json && (json.message || json.error)) || `API ${path} : ${res.status}`);
+        }
+        return json || {};
+      }
+      const postApi = (path, corps) => getApi(path, { method: 'POST', body: JSON.stringify(corps) });
+
+      // ---- Outils ----
+      const texte = (v) => (v === null || v === undefined ? '' : String(v).trim());
+      const cleNom = (v) => texte(v).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').toLowerCase();
+      const pluriel = (n, un, plusieurs) => n + ' ' + (n > 1 ? plusieurs : un);
+
+      /** Montant (nombre ou texte : 100, « -10.00 », « 1 234,56 ») → centimes, ou null. */
+      function centimes(valeur) {
+        if (valeur === null || valeur === undefined || valeur === '') return null;
+        if (typeof valeur === 'number') return Number.isFinite(valeur) ? Math.round(valeur * 100) : null;
+        let v = String(valeur).replace(/[\s  €]/g, '');
+        if (v.indexOf(',') !== -1) v = v.replace(/\./g, '').replace(',', '.');
+        const m = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(v);
+        if (!m || (m[2] === '' && (m[3] || '') === '')) return null;
+        const dec = ((m[3] || '') + '000').slice(0, 3);
+        const cts = parseInt(m[2] || '0', 10) * 100 + parseInt(dec.slice(0, 2), 10) + (parseInt(dec[2], 10) >= 5 ? 1 : 0);
+        return m[1] === '-' && cts ? -cts : cts;
+      }
+      function montantSaisie(cts) {
+        const a = Math.abs(cts);
+        return (cts < 0 ? '-' : '') + Math.floor(a / 100) + ',' + String(a % 100).padStart(2, '0');
+      }
+      const montantTexte = (cts) => (cts === null || cts === undefined ? '' : montantSaisie(cts) + ' €');
+      const montantApi = (cts) => montantSaisie(cts).replace(',', '.');
+
+      /**
+       * Date reçue → « AAAA-MM-JJ », ou null. Accepte JJ/MM/AAAA, J/M/AAAA, JJ-MM-AAAA, JJ.MM.AAAA,
+       * AAAA-MM-JJ (avec ou sans heure), AAAAMMJJ, un horodatage Unix et un DateTime PHP sérialisé.
+       */
+      function dateIso(valeur) {
+        if (valeur && typeof valeur === 'object' && valeur.date) valeur = valeur.date;
+        if (typeof valeur === 'number' || (typeof valeur === 'string' && /^\d{9,13}$/.test(valeur.trim()))) {
+          const n = Number(valeur);
+          const d = new Date(n < 1e11 ? n * 1000 : n);
+          if (isNaN(d)) return null;
+          return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        const v = texte(valeur);
+        let m, a, mo, j;
+        if ((m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/.exec(v))) { a = m[1]; mo = m[2]; j = m[3]; }
+        else if ((m = /^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})/.exec(v))) { a = m[3]; mo = m[2]; j = m[1]; }
+        else if ((m = /^(\d{4})(\d{2})(\d{2})$/.exec(v))) { a = m[1]; mo = m[2]; j = m[3]; }
+        else return null;
+        const d = new Date(Date.UTC(+a, +mo - 1, +j));
+        if (d.getUTCFullYear() !== +a || d.getUTCMonth() !== +mo - 1 || d.getUTCDate() !== +j) return null;
+        return a + '-' + String(+mo).padStart(2, '0') + '-' + String(+j).padStart(2, '0');
+      }
+      const dateAffichee = (iso) => (iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '');
+      const dateApi = (iso) => (CONFIG.formatDateApi === 'aaaa-mm-jj' ? iso : dateAffichee(iso));
+
+      function normaliserBanque(b) {
+        if (!b || typeof b !== 'object') return null;
+        return {
+          date: dateIso(b.date),
+          dateOperation: dateIso(b.date_operation) || dateIso(b.date),
+          memo: texte(b.memo),
+          fitid: texte(b.fitid),
+          montant: centimes(b.montant)
+        };
+      }
+
+      let compteurCle = 0;
+      /** Ligne de l'API → ligne de la page ; null pour une ligne close (R). */
+      function normaliserLigne(brute) {
+        const pointe = texte(brute.pointe).toUpperCase();
+        const status = texte(brute.status);
+        if (pointe === 'R' || status === 'clos') return null;
+        const id = Number(brute.id) > 0 ? texte(brute.id) : null;            // id absent ou 0 : pas encore de mouvement
+        const type = texte(brute.type);
+        const mvtId = type === 'temp' && Number(brute.mouvement_id) > 0 ? texte(brute.mouvement_id) : null;   // présaisie
+        const nouvelle = id === null && !mvtId && (type === 'banque' || status === 'nouveau');
+        const dateRecue = brute[CONFIG.champDate];
+        let montant = centimes(brute.montant);
+        if (montant === null) montant = (centimes(brute.credit) || 0) - (centimes(brute.debit) || 0);
+        return {
+          cle: id !== null ? 'm' + id : (mvtId ? 't' + mvtId : 'n' + (++compteurCle)),
+          id,
+          mvtId,
+          invalide: id === null && !mvtId && !nouvelle,
+          nouvelle,
+          date: dateIso(dateRecue),
+          dateBrute: dateRecue && typeof dateRecue === 'object' ? JSON.stringify(dateRecue) : texte(dateRecue),
+          poste: texte(brute.poste),
+          tiers: texte(brute.tiers !== undefined ? brute.tiers : brute.tier),
+          commentaire: texte(brute.commentaire),
+          montant,
+          type,
+          fitid: texte(brute.fitid),
+          coche: nouvelle || pointe === 'P',     // une ligne venue du relevé est pointée d'office
+          status: nouvelle ? 'nouveau' : status,
+          banque: normaliserBanque(brute.banque),
+          masquee: false
+        };
+      }
+
+      /** Clé d'une ligne pour retenir les choix du trésorier : id, présaisie, FITID, ou date, montant et libellé. */
+      const cleChoix = (l) => (l.id !== null ? 'm' + l.id : l.mvtId ? 't' + l.mvtId
+        : (l.fitid ? 'f' + l.fitid : 'l' + l.date + '|' + l.montant + '|' + cleNom(l.commentaire)));
+
+      // ---- État global ----
+      const loading        = ref(true);
+      const loadingMessage = ref('Chargement…');
+      const occupe         = ref(false);
+      const soldeDebut     = ref(0);
+      const lignes         = ref([]);
+      const utilisateurs   = ref([]);     // [{ id (idcpt), nom, libelle }]
+      const postes         = ref([]);     // [{ id, nom, libelle }]
+      const releve         = ref(null);   // { nom, compte, dateDebut, dateFin, dateReleve }
+      const soldeReleveSaisi = ref('');
+      const filtre         = ref('tout');
+      const modifie        = ref(false);
+      const tentative      = ref(false);  // erreurs des nouvelles lignes affichées après un essai d'enregistrement
+      const messages       = ref([]);
+      const dialogue       = ref(null);
+      const survol         = ref(false);
+      const champDate      = CONFIG.champDate;
+
+      // Hors réactivité : fichier OFX gardé pour relancer le calcul après un enregistrement,
+      // et choix du trésorier (lignes décochées ou masquées) à réappliquer sur ce nouveau calcul.
+      let fichierOfx = null;
+      const choix = { refus: new Set(), masquees: new Set() };
+
+      // ---- Calculs ----
+      const actives = computed(() => lignes.value.filter((l) => !l.masquee));
+      const affichees = computed(() => actives.value.filter((l) => {
+        switch (filtre.value) {
+          case 'a_traiter': return l.nouvelle || l.status === 'estime' || !l.coche;
+          case 'nouveau': return l.nouvelle;
+          case 'estime': return l.status === 'estime';
+          case 'non_pointe': return !l.coche;
+          case 'pointe': return l.coche;
+          default: return true;
+        }
+      }).slice().sort((a, b) => (a.date || '').localeCompare(b.date || '')));
+      const nbMasquees = computed(() => lignes.value.length - actives.value.length);
+      const texteMasquees = computed(() => (nbMasquees.value > 1
+        ? nbMasquees.value + ' nouvelles lignes masquées : elles ne seront pas enregistrées.'
+        : '1 nouvelle ligne masquée : elle ne sera pas enregistrée.'));
+      const totalComptable = computed(() => actives.value.reduce((s, l) => s + l.montant, soldeDebut.value));
+      const soldePointe = computed(() => actives.value.reduce((s, l) => s + (l.coche ? l.montant : 0), soldeDebut.value));
+      const soldeReleve = computed(() => centimes(soldeReleveSaisi.value));
+      const ecart = computed(() => (soldeReleve.value === null ? null : soldeReleve.value - soldePointe.value));
+      const classeEcart = computed(() => (ecart.value === null ? '' : (ecart.value === 0 ? 'ra-ok' : 'ra-ko')));
+      const texteEcart = computed(() => {
+        if (ecart.value === null) return texte(soldeReleveSaisi.value) ? 'montant illisible' : 'saisir le solde du relevé';
+        return ecart.value === 0 ? 'rapprochement équilibré' : 'relevé − solde pointé';
+      });
+      const compteurs = computed(() => {
+        const c = { total: 0, pointees: 0, sur: 0, estime: 0, nouveau: 0, non_trouve: 0, deja_pointe: 0 };
+        actives.value.forEach((l) => {
+          c.total++;
+          if (l.coche) c.pointees++;
+          if (c[l.status] !== undefined) c[l.status]++;
+        });
+        return c;
+      });
+      // Lignes estimées regroupées par FITID (remise de chèques : plusieurs lignes, une opération)
+      const groupes = computed(() => {
+        const g = {};
+        actives.value.forEach((l) => { if (l.status === 'estime' && l.fitid) (g[l.fitid] = g[l.fitid] || []).push(l); });
+        return g;
+      });
+      // Nom saisi → { id, nom, libelle } du référentiel, ou null
+      const references = computed(() => {
+        const parPoste = new Map(postes.value.map((p) => [cleNom(p.nom), p]));
+        const parTiers = new Map(utilisateurs.value.map((u) => [cleNom(u.nom), u]));
+        return {
+          poste: (nom) => parPoste.get(cleNom(nom)) || null,
+          tiers: (nom) => parTiers.get(cleNom(nom)) || null
+        };
+      });
+      const nomsUtilisateurs = computed(() => utilisateurs.value.map((u) => u.nom));
+      const nomsPostes = computed(() => postes.value.map((p) => p.nom));
+      const nouvelles = computed(() => actives.value.filter((l) => l.nouvelle));   // les masquées n'y sont pas
+      const presaisiesValidees = computed(() => actives.value.filter((l) => l.mvtId && l.coche));
+      /** Champs à compléter d'une nouvelle ligne : 'date', 'poste', 'tiers'. */
+      function manques(l) {
+        const m = [];
+        if (!l.date) m.push('date');
+        if (references.value.poste(l.poste) === null) m.push('poste');
+        if (CONFIG.tiersObligatoire && references.value.tiers(l.tiers) === null) m.push('tiers');
+        return m;
+      }
+      const incompletes = computed(() => nouvelles.value.filter((l) => manques(l).length > 0));
+      // Membres repérables dans un libellé bancaire : nom de famille (mots en majuscules de « Prénom NOM »,
+      // sinon le dernier mot) et prénom.
+      const MOTS_BANCAIRES = new Set(['vir', 'virement', 'sepa', 'recu', 'emis', 'inst', 'prlv', 'prelevement', 'cb', 'carte',
+        'paiement', 'chq', 'cheque', 'cheques', 'remise', 'retrait', 'frais', 'compte', 'pilote', 'cotisation', 'club', 'ref', 'motif']);
+      const mots = (v) => cleNom(v).split(/[^a-z0-9]+/).filter(Boolean);
+      const signatures = computed(() => utilisateurs.value.map((u) => {
+        const enMajuscules = u.libelle.split(/\s+/).filter((w) => /[A-Z]/.test(w) && w === w.toUpperCase()).join(' ');
+        const tous = mots(u.libelle);
+        const nom = enMajuscules ? mots(enMajuscules) : tous.slice(-1);
+        return { u, nom, prenom: tous.filter((t) => nom.indexOf(t) === -1) };
+      }).filter((sig) => sig.nom.length));
+      /**
+       * Tiers reconnu dans un libellé : nom et prénom, nom et initiale du prénom (« M ISOREZ »), ou nom seul.
+       * Le membre le mieux reconnu est retenu s'il est seul à ce niveau ; sinon rien.
+       */
+      function tiersDepuisLibelle(libelle) {
+        const m = mots(libelle);
+        if (!m.length) return '';
+        const dernier = m[m.length - 1];                 // la banque coupe parfois le dernier mot
+        const present = (t) => m.indexOf(t) !== -1 || (dernier.length >= 3 && t.length > dernier.length && t.startsWith(dernier));
+        let meilleur = 0;
+        let gagnants = [];
+        signatures.value.forEach(({ u, nom, prenom }) => {
+          if (!nom.every(present)) return;
+          let score = 1;
+          if (prenom.length && prenom.every(present)) score = 3;
+          else if (prenom.length && m.some((t) => t.length === 1 && t === prenom[0][0])) score = 2;
+          if (score === 1 && (nom.join('').length < 3 || nom.some((t) => MOTS_BANCAIRES.has(t)))) return;
+          if (score > meilleur) { meilleur = score; gagnants = [u]; } else if (score === meilleur) gagnants.push(u);
+        });
+        return gagnants.length === 1 ? gagnants[0].nom : '';
+      }
+      const tiersDefaut = computed(() => {
+        const u = references.value.tiers(CONFIG.tiersParDefaut);
+        return u ? u.nom : '';
+      });
+      const descriptionReleve = computed(() => {
+        const r = releve.value;
+        if (!r) return '';
+        let d = r.nom;
+        if (r.compte) d += ' — compte ' + r.compte;
+        if (r.dateDebut && r.dateFin) d += ' — du ' + dateAffichee(r.dateDebut) + ' au ' + dateAffichee(r.dateFin);
+        return d;
+      });
+      const peutEnregistrer = computed(() => !occupe.value && modifie.value);
+      const peutClore = computed(() => !occupe.value && actives.value.some((l) => l.coche));
+
+      // ---- Affichage ----
+      const colDebit = (cts) => (cts < 0 ? montantTexte(cts) : '');
+      const colCredit = (cts) => (cts >= 0 ? montantTexte(cts) : '');
+      const STATUTS = {
+        nouveau: { texte: 'Nouveau', classe: 'badge-info', titre: 'Opération du relevé absente du site : elle sera créée à l\'enregistrement' },
+        sur: { texte: 'Sûr', classe: 'badge-success', titre: 'Correspondance certaine avec le relevé' },
+        estime: { texte: 'Estimé', classe: 'badge-warning', titre: 'Correspondance probable : cochez la case pour la valider' },
+        non_trouve: { texte: 'Absent', classe: 'badge-light', titre: 'Absent de ce relevé' },
+        deja_pointe: { texte: 'Relevé préc.', classe: 'badge-secondary', titre: 'Pointé sur un relevé précédent' }
+      };
+      const statut = (l) => STATUTS[l.status] || null;
+      const classeLigne = (l) => ({ 'ra-nouvelle': l.nouvelle, 'ra-estimee': l.status === 'estime' && !l.coche });
+      const tailleGroupe = (l) => {
+        const g = l.status === 'estime' && l.fitid ? groupes.value[l.fitid] : null;
+        return g && g.length > 1 ? g.length : 0;
+      };
+      const erreur = (l, champ) => {
+        if (!tentative.value || !l.nouvelle || l.masquee) return false;
+        // Tiers facultatif : un nom saisi mais absent de la liste reste signalé, sans bloquer.
+        if (champ === 'tiers' && !CONFIG.tiersObligatoire) return texte(l.tiers) !== '' && references.value.tiers(l.tiers) === null;
+        return manques(l).indexOf(champ) !== -1;
+      };
+      const iconeMessage = (type) => ({ success: 'mdi-check-circle', danger: 'mdi-alert-circle', warning: 'mdi-alert', info: 'mdi-information' }[type] || 'mdi-information');
+
+      // ---- Messages et confirmations ----
+      // showToast(titre, message, type) du site ; bandeaux dans la page s'il n'est pas chargé.
+      const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function annoncer(type, titre, texteMessage, details) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(titre, [texteMessage].concat(details || []).map(echapper).join('<br>'), type);
+        } else {
+          messages.value.push({ type: type === 'error' ? 'danger' : type, texte: texteMessage, details: details || [] });
+        }
+      }
+      const fermerMessage = (i) => { messages.value.splice(i, 1); };
+      const demander = (d) => new Promise((resoudre) => { dialogue.value = { classeBouton: 'btn-primary', ...d, resoudre }; });
+      function repondre(ok) {
+        const d = dialogue.value;
+        dialogue.value = null;
+        if (d) d.resoudre(ok);
+      }
+
+      // ---- Actions sur les lignes ----
+      function basculer(l, valeur) {
+        const groupe = l.status === 'estime' && l.fitid && groupes.value[l.fitid] ? groupes.value[l.fitid] : [l];
+        groupe.forEach((x) => {
+          x.coche = valeur;
+          if (valeur) choix.refus.delete(cleChoix(x)); else choix.refus.add(cleChoix(x));
+        });
+        modifie.value = true;
+      }
+      function masquer(l) {
+        l.masquee = true;
+        choix.masquees.add(cleChoix(l));
+        modifie.value = true;
+      }
+      function reafficher() {
+        lignes.value.forEach((l) => { l.masquee = false; });
+        choix.masquees.clear();
+      }
+      function oublierChoix() {
+        choix.refus.clear();
+        choix.masquees.clear();
+      }
+      /** Réapplique les choix du trésorier après un nouveau calcul sur le même fichier. */
+      function reappliquerChoix() {
+        lignes.value.forEach((l) => {
+          if (choix.refus.has(cleChoix(l)) || (l.fitid && choix.refus.has('f' + l.fitid))) l.coche = false;
+          if (l.nouvelle && choix.masquees.has(cleChoix(l))) l.masquee = true;
+        });
+      }
+
+      // ---- Chargement ----
+      /**
+       * Réponse de l'API → [{ id, nom, libelle }] trié, sans doublon d'identifiant. Un nom porté par
+       * plusieurs entrées est affiché avec son identifiant : « Jean MARTIN (412) ».
+       */
+      function referentiel(rep, champId, champNom, quoi) {
+        const brutes = Array.isArray(rep.data) ? rep.data : [];
+        const parId = new Map();
+        brutes.forEach((x) => {
+          const id = texte(x[champId]);
+          const libelle = texte(x[champNom]);
+          if (id !== '' && libelle !== '' && !parId.has(id)) parId.set(id, { id, nom: libelle, libelle });
+        });
+        const liste = Array.from(parId.values());
+        const nb = {};
+        liste.forEach((x) => { nb[cleNom(x.nom)] = (nb[cleNom(x.nom)] || 0) + 1; });
+        liste.forEach((x) => { if (nb[cleNom(x.nom)] > 1) x.nom += ' (' + x.id + ')'; });
+        if (brutes.length && !liste.length) {
+          annoncer('warning', 'Chargement', 'Liste des ' + quoi + ' inutilisable : aucune entrée n\'a de champ « ' + champId + ' » et « ' + champNom + ' ».');
+        }
+        return liste.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+      }
+      async function chargerReferentiels() {
+        const [u, p] = await Promise.allSettled([getApi(CONFIG.api.utilisateurs), getApi(CONFIG.api.postes)]);
+        if (u.status === 'fulfilled') utilisateurs.value = referentiel(u.value, CONFIG.champsMembres.id, CONFIG.champsMembres.nom, 'membres');
+        else annoncer('warning', 'Chargement', 'Liste des membres indisponible : les nouvelles lignes ne pourront pas être enregistrées.', [u.reason.message]);
+        if (p.status === 'fulfilled') postes.value = referentiel(p.value, CONFIG.champsPostes.id, CONFIG.champsPostes.nom, 'postes');
+        else annoncer('warning', 'Chargement', 'Liste des postes indisponible : les nouvelles lignes ne pourront pas être enregistrées.', [p.reason.message]);
+      }
+      function appliquer(rep, avecReleve) {
+        soldeDebut.value = centimes(rep.solde_debut) || 0;
+        const recues = [];
+        let anomalies = 0;
+        (Array.isArray(rep.data) ? rep.data : []).forEach((b) => {
+          const l = normaliserLigne(b);
+          if (!l) return;
+          if (l.invalide) { anomalies++; return; }
+          recues.push(l);
+        });
+        lignes.value = recues;
+        completerNouvelles();
+        modifie.value = avecReleve;
+        tentative.value = false;
+        if (anomalies) annoncer('warning', 'Données reçues', pluriel(anomalies, 'ligne sans identifiant ignorée.', 'lignes sans identifiant ignorées.'));
+        const sansDate = recues.filter((l) => !l.date);
+        if (sansDate.length) {
+          annoncer('warning', 'Données reçues', pluriel(sansDate.length, 'ligne sans date lisible', 'lignes sans date lisible') + ' dans le champ « ' + CONFIG.champDate + ' ».',
+            ['Valeur reçue, par exemple : ' + (sansDate[0].dateBrute ? '« ' + sansDate[0].dateBrute + ' »' : 'champ vide ou absent') + '.',
+             'Formats lus : JJ/MM/AAAA ou AAAA-MM-JJ. Si l\'API utilise un autre nom de champ, modifier CONFIG.champDate.']);
+        }
+        const sansFitid = recues.filter((l) => l.nouvelle && !l.fitid).length;
+        if (avecReleve && sansFitid) {
+          annoncer('warning', 'Données reçues', pluriel(sansFitid, 'nouvelle ligne sans FITID', 'nouvelles lignes sans FITID') + ' dans la réponse de l\'API : '
+            + (sansFitid > 1 ? 'elles seront créées' : 'elle sera créée') + ' sans lien avec le relevé.');
+        }
+      }
+      /** Tiers des nouvelles lignes : membre reconnu dans le libellé, sinon le tiers par défaut (CLUB). */
+      function completerNouvelles() {
+        lignes.value.forEach((l) => {
+          if (l.nouvelle && !l.tiers) l.tiers = tiersDepuisLibelle(l.commentaire) || tiersDefaut.value;
+        });
+      }
+      async function chargerListe() {
+        try {
+          appliquer(await getApi(CONFIG.api.liste), false);
+          return true;
+        } catch (e) {
+          annoncer('error', 'Chargement', 'Impossible de charger les mouvements à rapprocher.', [e.message]);
+          return false;
+        }
+      }
+      async function rechargerListe() {
+        occupe.value = true;
+        await chargerListe();
+        occupe.value = false;
+      }
+
+      // ---- Relevé OFX ----
+      function choisirFichier(evt) {
+        const f = evt.target.files && evt.target.files[0];
+        evt.target.value = '';           // permet de recharger le même fichier
+        if (f) chargerReleve(f);
+      }
+      function deposerFichier(evt) {
+        survol.value = false;
+        if (occupe.value) return;
+        const f = evt.dataTransfer && evt.dataTransfer.files && evt.dataTransfer.files[0];
+        if (f) chargerReleve(f);
+      }
+      async function chargerReleve(fichier) {
+        if (modifie.value && !(await demander({
+          titre: 'Charger un autre relevé',
+          lignes: [{ type: 'warning', texte: 'Les modifications non enregistrées seront perdues.' }],
+          bouton: 'Charger le relevé'
+        }))) return;
+        messages.value = [];
+        oublierChoix();
+        if (await envoyerReleve(fichier)) {
+          const c = compteurs.value;
+          annoncer('info', 'Relevé bancaire', 'Relevé rapproché : ' + [
+            pluriel(c.sur, 'ligne sûre', 'lignes sûres'),
+            pluriel(c.estime, 'estimée à vérifier', 'estimées à vérifier'),
+            pluriel(c.nouveau, 'nouvelle', 'nouvelles'),
+            pluriel(c.non_trouve, 'absente du relevé', 'absentes du relevé')
+          ].join(', ') + '.');
+        }
+      }
+      /** Envoie le relevé ; silencieux : sans répéter les remarques (nouveau calcul après un enregistrement). */
+      async function envoyerReleve(fichier, silencieux) {
+        occupe.value = true;
+        try {
+          const donnees = new FormData();
+          donnees.append(CONFIG.champFichier, fichier, fichier.name);
+          const rep = await getApi(CONFIG.api.releve, { method: 'POST', body: donnees });
+          if (silencieux) { const avant = messages.value.length; appliquer(rep, true); messages.value.splice(avant); }
+          else appliquer(rep, true);
+          fichierOfx = fichier;
+          releve.value = {
+            nom: fichier.name,
+            compte: texte(rep.compte),
+            dateDebut: dateIso(rep.date_debut),
+            dateFin: dateIso(rep.date_fin),
+            dateReleve: dateIso(rep.date_releve)
+          };
+          const solde = centimes(rep.solde_releve);
+          soldeReleveSaisi.value = solde === null ? '' : montantSaisie(solde);
+          const remarques = Array.isArray(rep.avertissements) ? rep.avertissements : [];
+          if (remarques.length && !silencieux) annoncer('warning', 'Relevé bancaire', 'Remarques sur le relevé :', remarques);
+          return true;
+        } catch (e) {
+          annoncer('error', 'Relevé bancaire', 'Le relevé n\'a pas pu être traité.', [e.message]);
+          return false;
+        } finally {
+          occupe.value = false;
+        }
+      }
+      async function retirerReleve() {
+        if (modifie.value && !(await demander({
+          titre: 'Retirer le relevé',
+          lignes: [{ type: 'warning', texte: 'Les propositions et les modifications non enregistrées seront perdues.' }],
+          bouton: 'Retirer le relevé',
+          classeBouton: 'btn-danger'
+        }))) return;
+        messages.value = [];
+        oublierChoix();
+        fichierOfx = null;
+        releve.value = null;
+        soldeReleveSaisi.value = '';
+        await rechargerListe();
+      }
+      /** Recharge l'état du serveur ; avec un relevé, relance le calcul et réapplique les choix. */
+      async function recharger() {
+        if (!fichierOfx) return rechargerListe();
+        if (await envoyerReleve(fichierOfx, true)) {
+          reappliquerChoix();
+          modifie.value = false;
+        }
+      }
+
+      // ---- Enregistrer, clore, annuler ----
+      function verifierNouvelles() {
+        tentative.value = true;
+        const lignesIncompletes = incompletes.value;
+        if (!lignesIncompletes.length) return true;
+        const nb = { date: 0, poste: 0, tiers: 0 };
+        lignesIncompletes.forEach((l) => manques(l).forEach((m) => { nb[m]++; }));
+        const details = [];
+        if (nb.poste) details.push(pluriel(nb.poste, 'poste à choisir dans la liste', 'postes à choisir dans la liste'));
+        if (nb.tiers) details.push(pluriel(nb.tiers, 'tiers à choisir dans la liste', 'tiers à choisir dans la liste'));
+        if (nb.date) details.push(pluriel(nb.date, 'date illisible', 'dates illisibles') + ' (champ « ' + CONFIG.champDate + ' » de la réponse de l\'API)');
+        annoncer('error', 'Nouvelles lignes', pluriel(lignesIncompletes.length, 'nouvelle ligne incomplète', 'nouvelles lignes incomplètes')
+          + ' : complétez-les ou masquez-les avec la corbeille.', details);
+        filtre.value = 'nouveau';
+        return false;
+      }
+      async function enregistrer() {
+        messages.value = [];
+        if (verifierNouvelles()) await executer(false);
+      }
+      async function clore() {
+        messages.value = [];
+        if (!verifierNouvelles()) return;
+        const nbNouvelles = nouvelles.value.length;
+        const nbPresaisies = presaisiesValidees.value.length;
+        const dateReleve = releve.value && releve.value.dateReleve ? ' au relevé du ' + dateAffichee(releve.value.dateReleve) : '';
+        const lignesDialogue = [];
+        if (nbNouvelles) lignesDialogue.push({ type: 'info', texte: pluriel(nbNouvelles, 'nouveau mouvement sera d\'abord créé.', 'nouveaux mouvements seront d\'abord créés.') });
+        if (nbPresaisies) lignesDialogue.push({ type: 'info', texte: pluriel(nbPresaisies, 'présaisie pointée deviendra un mouvement.', 'présaisies pointées deviendront des mouvements.') });
+        lignesDialogue.push({ type: 'info', texte: pluriel(compteurs.value.pointees, 'ligne pointée sera close', 'lignes pointées seront closes') + dateReleve + '.' });
+        if (ecart.value === null) {
+          lignesDialogue.push({ type: 'warning', texte: 'Aucun solde de relevé saisi : l\'accord avec la banque n\'est pas vérifié.' });
+        } else if (ecart.value !== 0) {
+          lignesDialogue.push({ type: 'danger', texte: 'Écart de ' + montantTexte(ecart.value) + ' entre le solde du relevé (' + montantTexte(soldeReleve.value)
+            + ') et le solde pointé (' + montantTexte(soldePointe.value) + ').' });
+        } else {
+          lignesDialogue.push({ type: 'success', texte: 'Le solde pointé est égal au solde du relevé (' + montantTexte(soldeReleve.value) + ').' });
+        }
+        lignesDialogue.push({ type: 'warning', texte: 'La clôture est définitive : les lignes closes ne pourront plus être dépointées.' });
+        const ok = await demander({
+          titre: 'Clore le rapprochement',
+          lignes: lignesDialogue,
+          bouton: ecart.value === 0 ? 'Clore' : 'Clore malgré tout',
+          classeBouton: ecart.value === 0 ? 'btn-primary' : 'btn-danger'
+        });
+        if (ok) await executer(true);
+      }
+      async function annuler() {
+        if (modifie.value && !(await demander({
+          titre: 'Annuler les modifications',
+          lignes: [{ type: 'warning', texte: 'Les cases modifiées, les nouvelles lignes et leurs saisies reviendront à leur état initial.' }],
+          bouton: 'Annuler les modifications',
+          classeBouton: 'btn-danger'
+        }))) return;
+        messages.value = [];
+        oublierChoix();
+        if (fichierOfx) await envoyerReleve(fichierOfx);
+        else await rechargerListe();
+      }
+      /**
+       * Deux appels : création des nouveaux mouvements (déjà pointés, avec leur FITID), puis état de
+       * pointage des lignes existantes. Avec cloture, le serveur passe ensuite toutes les lignes P en R,
+       * y compris les mouvements créés juste avant.
+       */
+      async function executer(cloture) {
+        occupe.value = true;
+        const refs = references.value;
+        // Nouvelles lignes du relevé, et présaisies cochées : elles deviennent des mouvements (mouvement_id renseigné).
+        const mouvements = nouvelles.value.concat(presaisiesValidees.value).map((l) => {
+          const poste = refs.poste(l.poste);
+          const tiers = refs.tiers(l.tiers);
+          return {
+            [CONFIG.champDate]: dateApi(l.date),
+            poste: poste ? poste.libelle : l.poste,
+            poste_id: poste ? poste.id : null,
+            tier: tiers ? tiers.id : null,              // idcpt du membre, null si vide ou inconnu
+            montant: montantApi(l.montant),
+            commentaire: l.commentaire,
+            fitid: l.coche && l.fitid ? l.fitid : null,
+            pointe: l.coche ? 'P' : null,
+            mouvement_id: l.mvtId
+          };
+        });
+        // Pointage : lignes existantes seulement (les présaisies n'ont pas d'id)
+        const pointage = lignes.value.filter((l) => l.id !== null).map((l) => ({
+          id: l.id,
+          pointe: l.coche ? 'P' : null,
+          fitid: l.coche && l.fitid ? l.fitid : null
+        }));
+        const nbPointees = compteurs.value.pointees;
+        let mouvementsCrees = false;
+        try {
+          if (mouvements.length) {
+            await postApi(CONFIG.api.mouvement, { data: mouvements });
+            mouvementsCrees = true;
+          }
+          await postApi(CONFIG.api.pointage, {
+            cloture,
+            solde_releve: soldeReleve.value === null ? null : montantApi(soldeReleve.value),
+            date_releve: releve.value && releve.value.dateReleve ? dateApi(releve.value.dateReleve) : null,
+            data: pointage
+          });
+        } catch (e) {
+          occupe.value = false;
+          if (mouvementsCrees) {
+            annoncer('error', cloture ? 'Clôture' : 'Enregistrement', pluriel(mouvements.length, 'nouveau mouvement a été créé', 'nouveaux mouvements ont été créés')
+              + ', mais le pointage n\'a pas été enregistré' + (cloture ? ' et le rapprochement n\'est pas clos.' : '.'),
+              [e.message, 'La liste a été rechargée depuis le serveur : vérifiez-la, puis recommencez.']);
+            await recharger();
+          } else {
+            annoncer('error', cloture ? 'Clôture' : 'Enregistrement', 'Rien n\'a été enregistré.', [e.message]);
+          }
+          return false;
+        }
+        occupe.value = false;
+
+        const crees = mouvements.length ? ', ' + pluriel(mouvements.length, 'mouvement créé', 'mouvements créés') : '';
+        if (cloture) {
+          oublierChoix();
+          fichierOfx = null;
+          releve.value = null;
+          soldeReleveSaisi.value = '';
+          await rechargerListe();
+          annoncer('success', 'Clôture', 'Rapprochement clos : ' + pluriel(nbPointees, 'ligne close', 'lignes closes') + crees + '.');
+        } else {
+          await recharger();
+          annoncer('success', 'Enregistrement', 'Pointage enregistré : ' + pluriel(nbPointees, 'ligne pointée', 'lignes pointées') + crees + '.');
+        }
+        return true;
+      }
+
+      // ---- Initialisation ----
+      const surQuitter = (e) => { if (modifie.value) { e.preventDefault(); e.returnValue = ''; } };
+      const surTouche = (e) => { if (e.key === 'Escape' && dialogue.value) repondre(false); };
+
+      onMounted(async () => {
+        if (typeof window.addEventListener === 'function') {
+          window.addEventListener('beforeunload', surQuitter);
+          window.addEventListener('keydown', surTouche);
+        }
+        try {
+          loadingMessage.value = 'Chargement des mouvements…';
+          await Promise.all([chargerReferentiels(), chargerListe()]);
+          completerNouvelles();
+        } finally {
+          loading.value = false;
+        }
+      });
+      onBeforeUnmount(() => {
+        if (typeof window.removeEventListener === 'function') {
+          window.removeEventListener('beforeunload', surQuitter);
+          window.removeEventListener('keydown', surTouche);
+        }
+      });
+
+      return {
+        // état
+        loading, loadingMessage, occupe, soldeDebut, lignes, utilisateurs, postes, releve, soldeReleveSaisi,
+        filtre, modifie, messages, dialogue, survol, champDate,
+        // calculs
+        affichees, nbMasquees, texteMasquees, totalComptable, soldePointe, ecart, classeEcart, texteEcart,
+        compteurs, nomsUtilisateurs, nomsPostes, nouvelles, incompletes, descriptionReleve, peutEnregistrer, peutClore,
+        // affichage
+        montantTexte, dateAffichee, colDebit, colCredit, statut, classeLigne, tailleGroupe, erreur, iconeMessage,
+        // actions
+        fermerMessage, repondre, basculer, masquer, reafficher, choisirFichier, deposerFichier, chargerReleve,
+        retirerReleve, enregistrer, clore, annuler
+      };
+    }
+  }).mount('#app');
+</script>
+
+<!-- END: corps -->

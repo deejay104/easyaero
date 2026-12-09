@@ -52,7 +52,7 @@
 					"crediteur"=>$form_crediteur[$id],
 					"montant"=>$form_montant[$id]
 				);
-				$sql->Edit("mouvement",$MyOpt["tbl"]."_mouvement",$id,$t);
+				$sql->Edit("mouvement",$MyOpt["tbl"]."_poste",$id,$t);
 			}
 	  	}
 		header('Location: /admin/postes', true, 303);
@@ -65,7 +65,7 @@
 		$id=checkVar("id","numeric");
 		if ($id>0)
 		{
-			$sql->Edit("mouvement",$MyOpt["tbl"]."_mouvement",$id,array("actif"=>"non"));		
+			$sql->Edit("mouvement",$MyOpt["tbl"]."_poste",$id,array("actif"=>"non"));		
 		}
 		header('Location: /admin/postes', true, 303);
     	exit;			
@@ -82,7 +82,7 @@
 	}
 
 	  // Liste des mouvements
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_mouvement WHERE actif='oui' ORDER BY ordre,description";
+	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	  { 
@@ -123,9 +123,9 @@
 			{
 				$tmpl_x->assign("chk_compte", "selected");
 			}
-			$tmpl_x->parse("corps.lst_mouvement.lst_compte");
+			$tmpl_x->parse("corps.lst_poste.lst_compte");
 		}
-		$tmpl_x->parse("corps.lst_mouvement");
+		$tmpl_x->parse("corps.lst_poste");
 	  }
 
 	// Ligne vide

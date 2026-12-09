@@ -12,17 +12,19 @@ $tabRoles["TypeInstructeur"]="Instructeur";
 
 $tabRoles["AccesAbonnements"]="Accès à la liste des abonnements";
 $tabRoles["AccesExport"]="Accès à la page des exports";
-$tabRoles["AccesFactures"]="Accès à la liste des factures";
 $tabRoles["AccesReservations"]="Accès au calendrier de réservations";
 $tabRoles["AccesMaintenances"]="Accès à la liste des maintenances";
 
 $tabRoles["AccesSuiviClub"]="Accès aux pages de suivi du club";
 $tabRoles["AccesSuivi"]="Accès au module de suivi du club";
 
-$tabRoles["AccesSuiviMouvements"]="Accès à la page de saisi d'un mouvement";
+$tabRoles["AccesComptabilite"]="Accès au module de comptabilité";
+$tabRoles["AccesComptaMouvements"]="Accès à la page de saisi d'un mouvement";
+$tabRoles["AccesComptaExtrait"]="Accès à la page de suivi des comptes";
+$tabRoles["AccesComptaFactures"]="Accès à la liste des factures";
+
 $tabRoles["AccesSuiviEcheances"]="Accès à la page de suivi des échéances";
 $tabRoles["AccesSuiviEcheancesMembres"]="Accès à la page de suivi des échéances pour les membres";
-$tabRoles["AccesSuiviBanque"]="Accès à la page de suivi des comptes";
 $tabRoles["AccesSuiviListeComptes"]="Accès à la page de la liste des comptes";
 $tabRoles["AccesSuiviListeTarifs"]="Accès à la page des tarifs";
 $tabRoles["AccesSuiviTableauBord"]="Accès à la page des tableau de bord";

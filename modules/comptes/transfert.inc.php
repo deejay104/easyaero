@@ -64,9 +64,14 @@
 	
 		$ventil=array();
 		$ventil["ventilation"]="debiteur";
-		$ventil["data"][0]["poste"]=$MyOpt["id_PosteTransfert"];
-		$ventil["data"][0]["tiers"]=$gl_uid;
-		$ventil["data"][0]["montant"]=$val;
+		$ventil["lines"][0]["poste"]=$MyOpt["id_PosteTransfert"];
+		$ventil["lines"][0]["uid"]=$usr->data["idcpt"];
+		$ventil["lines"][0]["tiers"]=$res->data["idcpt"];
+		$ventil["lines"][0]["montant"]=-$val;
+		$ventil["lines"][1]["poste"]=$MyOpt["id_PosteTransfert"];
+		$ventil["lines"][1]["uid"]=$res->data["idcpt"];
+		$ventil["lines"][1]["tiers"]=$usr->data["idcpt"];
+		$ventil["lines"][1]["montant"]=$val;
 	
 		$mvt = new compte_class(0,$sql);
 		$mvt->Generate($res->data["idcpt"],$MyOpt["id_PosteTransfert"],$form_commentaire,$dte,$val,$ventil);

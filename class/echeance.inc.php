@@ -58,7 +58,7 @@ class echeancetype_class extends echeancetype_core
 			if ($key=="poste")
 			{
 				$sql=$this->sql;
-				$query = "SELECT id,description FROM ".$this->tbl."_mouvement WHERE actif='oui' ORDER BY ordre,description";
+				$query = "SELECT id,description FROM ".$this->tbl."_poste WHERE actif='oui' ORDER BY ordre,description";
 				$sql->Query($query);
 				$tabposte=array();
 				for($i=0; $i<$sql->rows; $i++)
@@ -81,7 +81,7 @@ class echeancetype_class extends echeancetype_core
 			if ($key=="poste")
 			{
 				$sql=$this->sql;
-				$query = "SELECT description FROM ".$this->tbl."_mouvement WHERE id=".$this->data[$key];
+				$query = "SELECT description FROM ".$this->tbl."_poste WHERE id=".$this->data[$key];
 				$res=$sql->QueryRow($query);
 				$ret=$res["description"];
 			}

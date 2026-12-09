@@ -314,7 +314,7 @@ class user_class extends user_core
 	{
 		$sql=$this->sql;
 
-		$query = "SELECT SUM(montant) AS total FROM ".$this->tbl."_comptetemp WHERE tiers='".$this->data["idcpt"]."' AND status='brouillon'";
+		$query = "SELECT SUM(montant) AS total FROM ".$this->tbl."_mouvement WHERE tiers='".$this->data["idcpt"]."' AND status='brouillon'";
 		$res=$sql->QueryRow($query);
 		
 		return $res["total"];
@@ -327,7 +327,7 @@ class user_class extends user_core
 		$s=$this->CalcSolde();
 		$s=$s+$this->data["decouvert"];
 
-		$query = "SELECT SUM(montant) AS total FROM ".$this->tbl."_comptetemp WHERE tiers='".$this->data["idcpt"]."' AND status='brouillon'";
+		$query = "SELECT SUM(montant) AS total FROM ".$this->tbl."_mouvement WHERE tiers='".$this->data["idcpt"]."' AND status='brouillon'";
 		$res=$sql->QueryRow($query);
 		
 		$s=$s+$res["total"];

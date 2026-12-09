@@ -12,12 +12,12 @@
 	$id=checkVar("id","numeric");
 	$crit=checkVar("crit","varchar",50);
 	$limit=checkVar("limit","numeric");
-	$aff=checkVar("aff","varchar",20);
+	$type=checkVar("type","varchar",20);
 	$fonc=checkVar("fonc","varchar",20);
 
 	
 //	$lstusr=ListActiveUsers($sql,"std","","non");
-    $lstusr=ListActiveUsers($sql,"std","",($aff=="virtuel") ? "oui" : "non");
+    $lstusr=ListActiveUsers($sql,"std","",$type);
 
 	$result=array();
 	$result["status"]=200;
@@ -52,11 +52,14 @@
 		if ($okcrit)
 		{
 			$result["data"][$k]["id"]=$usr->id;
-			$result["data"][$k]["name"]=$usr->fullname;
+			$result["data"][$k]["idcpt"]=$usr->val("idcpt");
+			$result["data"][$k]["fullname"]=$usr->fullname;
+			$result["data"][$k]["surname"]=$usr->val("prenom");
+			$result["data"][$k]["name"]=$usr->val("nom");
 			$result["data"][$k]["phone"]=$usr->AffTel();
 			$result["data"][$k]["mail"]=$usr->val("mail");
-			$result["data"][$k]["virtuel"]=$usr->val("virtuel");
-
+			$result["data"][$k]["actif"]=$usr->actif;
+			$result["data"][$k]["virtuel"]=$usr->virtuel;
 			$lstdoc=ListDocument($sql,$d,"avatar");
 			if (count($lstdoc)>0)
 			{

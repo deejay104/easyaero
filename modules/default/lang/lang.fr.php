@@ -3,7 +3,7 @@
 	$tabLang["lang_bapteme"]="Baptèmes";
 	$tabLang["lang_meeting"]="Manifestations";
 	$tabLang["lang_account"]="Comptes";
-	$tabLang["lang_facturation"]="Facturation";
+	$tabLang["lang_comptabilite"]="Comptabilite";
 	$tabLang["lang_club"]="Suivi Club";
 	$tabLang["lang_flight"]="Suivi des Vols";
 	$tabLang["lang_plane"]="Suivi des Avions";

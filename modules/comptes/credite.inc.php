@@ -112,7 +112,7 @@
 
 // ---- Liste des mouvements
 	$tabMvt=array();
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_mouvement WHERE actif='oui' ORDER BY ordre,description";
+	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
 
 	for($i=0; $i<$sql->rows; $i++)
