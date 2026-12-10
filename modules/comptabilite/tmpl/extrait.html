@@ -440,7 +440,7 @@
           releve:       '/api/v1/comptabilite/rapprochement', // POST (multipart) : rapprochement avec un relevé OFX
           mouvement:    '/api/v1/comptabilite/mouvement',     // POST : création des nouveaux mouvements
           pointage:     '/api/v1/comptabilite/pointage',      // POST : pointage et clôture (route à créer)
-          utilisateurs: '/api/v1/membres/liste',
+          utilisateurs: '/api/v1/membres/liste?type=both',
           postes:       '/api/v1/comptabilite/poste?tier=B'
         },
         champsMembres: { id: 'idcpt', nom: 'fullname' },   // tiers : id envoyé dans « tier », nom affiché

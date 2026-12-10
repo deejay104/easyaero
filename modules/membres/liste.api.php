@@ -16,7 +16,6 @@
 	$fonc=checkVar("fonc","varchar",20);
 
 	
-//	$lstusr=ListActiveUsers($sql,"std","","non");
     $lstusr=ListActiveUsers($sql,"std","",$type);
 
 	$result=array();
