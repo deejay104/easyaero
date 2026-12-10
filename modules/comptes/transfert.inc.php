@@ -56,7 +56,7 @@
 	{
 		$res=new user_class($form_tiers,$sql);
 		
-		$mvt = new compte_class(0,$sql);
+		$mvt = new mouvement_class(0,$sql);
 		$tmpl_x->assign("aff_mouvement_detail", $mvt->AfficheEntete());
 		$tmpl_x->parse("corps.msg_enregistre.lst_enregistre");
 
@@ -73,7 +73,7 @@
 		$ventil["lines"][1]["tiers"]=$usr->data["idcpt"];
 		$ventil["lines"][1]["montant"]=$val;
 	
-		$mvt = new compte_class(0,$sql);
+		$mvt = new mouvement_class(0,$sql);
 		$mvt->Generate($res->data["idcpt"],$MyOpt["id_PosteTransfert"],$form_commentaire,$dte,$val,$ventil);
 		$mvt->Save();
 		$nbmvt=$mvt->Debite();

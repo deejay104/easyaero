@@ -131,7 +131,7 @@
 // ---- Liste des membres
 	if (GetDroit("AccesSuiviAnnuel"))
 	{
-		$lstusr=ListActiveUsers($sql,"std",array(),"non","all");
+		$lstusr=ListActiveUsers($sql,"std",array("TypePilote","TypeInstructeur"),"regular","all");
 	}
 	else
 	{

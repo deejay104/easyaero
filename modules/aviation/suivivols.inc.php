@@ -92,7 +92,7 @@
 
 
 // ---- Liste des membres
-	$lstusr=ListActiveUsers($sql,"std","");
+	$lstusr=ListActiveUsers($sql,"std",array("TypePilote","TypeInstructeur"));
 	
 	$tabValeur=array();
 	foreach($lstusr as $i=>$id)

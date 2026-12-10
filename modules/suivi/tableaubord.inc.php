@@ -50,8 +50,7 @@
 
 
 // ---- Liste des comptes
-
-	$lst=ListActiveUsers($sql,"std",$MyOpt["restrict"]["comptes"],"");
+	$lst=ListActiveUsers($sql,"std",($MyOpt["restrict"]["comptes"]!="") ? array($MyOpt["restrict"]["comptes"]) : array(),"both");
 
 	foreach($lst as $i=>$tmpuid)
 	  {

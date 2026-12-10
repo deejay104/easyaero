@@ -52,7 +52,7 @@
 					"crediteur"=>$form_crediteur[$id],
 					"montant"=>$form_montant[$id]
 				);
-				$sql->Edit("mouvement",$MyOpt["tbl"]."_poste",$id,$t);
+				$sql->Edit("poste",$MyOpt["tbl"]."_poste",$id,$t);
 			}
 	  	}
 		header('Location: /admin/postes', true, 303);
@@ -65,7 +65,7 @@
 		$id=checkVar("id","numeric");
 		if ($id>0)
 		{
-			$sql->Edit("mouvement",$MyOpt["tbl"]."_poste",$id,array("actif"=>"non"));		
+			$sql->Edit("poste",$MyOpt["tbl"]."_poste",$id,array("actif"=>"non"));		
 		}
 		header('Location: /admin/postes', true, 303);
     	exit;			
@@ -81,13 +81,13 @@
 		$tabcompte[$sql->data["numcpt"]]=$sql->data["description"];
 	}
 
-	  // Liste des mouvements
+	  // Liste des postes
 	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
-	  { 
+	{ 
 		$sql->GetRow($i);
-	
+
 		$tmpl_x->assign("form_id", $sql->data["id"]);
 		$tmpl_x->assign("ordre_poste", $sql->data["ordre"]);
 		$tmpl_x->assign("nom_poste", $sql->data["description"]);
@@ -104,16 +104,6 @@
 
 		$tmpl_x->assign("montant_poste", $sql->data["montant"]);
 
-		$tmpl_x->assign("j0_poste", $sql->data["j0"]);
-		$tmpl_x->assign("j1_poste", $sql->data["j1"]);
-		$tmpl_x->assign("j2_poste", $sql->data["j2"]);
-		$tmpl_x->assign("j3_poste", $sql->data["j3"]);
-		$tmpl_x->assign("j4_poste", $sql->data["j4"]);
-		$tmpl_x->assign("j5_poste", $sql->data["j5"]);
-		$tmpl_x->assign("j6_poste", $sql->data["j6"]);
-
-		$tmpl_x->assign("j7_poste", $sql->data["j7"]);
-
 		foreach($tabcompte as $numcpt=>$desc)
 		{
 			$tmpl_x->assign("form_numcpt", $numcpt);
@@ -126,7 +116,7 @@
 			$tmpl_x->parse("corps.lst_poste.lst_compte");
 		}
 		$tmpl_x->parse("corps.lst_poste");
-	  }
+	}
 
 	// Ligne vide
 
@@ -145,24 +135,7 @@
 
 	$tmpl_x->assign("montant_poste", "0");
 
-	$tmpl_x->assign("j0_poste", "");
-	$tmpl_x->assign("j1_poste", "");
-	$tmpl_x->assign("j2_poste", "");
-	$tmpl_x->assign("j3_poste", "");
-	$tmpl_x->assign("j4_poste", "");
-	$tmpl_x->assign("j5_poste", "");
-	$tmpl_x->assign("j6_poste", "");
-	$tmpl_x->assign("j7_poste", "");
-
-	$tmpl_x->parse("corps.lst_mouvement");
-
-
-
-	$tmpl_x->assign("form_page", "mvt");
-  $tmpl_x->parse("corps.aff_mouvement");
-
-	if (GetModule("aviation"))
-	  {  	$tmpl_x->parse("infos.vols"); }
+	$tmpl_x->parse("corps.lst_poste");
 
 
 // ---- Affecte les variables d'affichage

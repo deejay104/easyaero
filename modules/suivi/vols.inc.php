@@ -66,7 +66,7 @@
 		$form_bloc=checkVar("form_bloc","array");
 
 
-		$mvt = new compte_class(0,$sql);
+		$mvt = new mouvement_class(0,$sql);
 		$tmpl_x->assign("enr_mouvement",$mvt->AfficheEntete());
 		$tmpl_x->parse("corps.enregistre.lst_enregistre");
 		$msg_result="";
@@ -242,7 +242,7 @@
 
 			foreach ($form_mid as $id=>$d)
 			{			
-				$mvt = new compte_class($id,$sql);
+				$mvt = new mouvement_class($id,$sql);
 				$nbmvt=$nbmvt+$mvt->Debite();
 				
 				if ($mvt->erreur!="")
@@ -278,7 +278,7 @@
 		{
 			foreach ($form_mid as $id=>$d)
 			{			
-				$mvt = new compte_class($id,$sql);
+				$mvt = new mouvement_class($id,$sql);
 				$mvt->Annule();
 			}
 		}
@@ -583,7 +583,7 @@ function DebiteVol($idvol,$temps,$idavion,$uid_pilote,$uid_instructeur,$tarif,$p
 		
 	}
 	
-	$mvt = new compte_class(0,$sql);
+	$mvt = new mouvement_class(0,$sql);
 	$mvt->Generate($pilote->data["idcpt"],$poste,"Vol de $temps min (".$ress->val("immatriculation")."/$tarif)",$dte,$p,$ventil,($MyOpt["facturevol"]=="on") ? "" : "NOFAC");
 	$mvt->Save();
 	$tmpl_x->assign("enr_mouvement",$mvt->Affiche());
@@ -596,7 +596,7 @@ function DebiteVol($idvol,$temps,$idavion,$uid_pilote,$uid_instructeur,$tarif,$p
 	{
 		$inst = new user_class($uid_instructeur,$sql);
 	
-		$mvt = new compte_class(0,$sql);
+		$mvt = new mouvement_class(0,$sql);
 		$mvt->Generate($inst->data["idcpt"],$poste,"Remb. vol d'instruction de $temps min (".$ress->val("immatriculation")."/$tarif)",$dte,-$pi,array());
 		$mvt->Save();
 		$tmpl_x->assign("enr_mouvement",$mvt->Affiche());

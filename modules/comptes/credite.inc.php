@@ -61,7 +61,7 @@
 			$form_commentaire="Crédit compte pilote ".$usr->val("fullname");
 		}
 	
-		$mvt = new compte_class(0,$sql);
+		$mvt = new mouvement_class(0,$sql);
 		$mvt->Generate($usr->data["idcpt"],$MyOpt["PosteCredite"][$form_type],$form_commentaire,$dte,$val,$ventil);
 		$mvt->Save();
 		// $nbmvt=$mvt->Debite();
@@ -128,7 +128,7 @@
 	{
 		foreach($tabBrouillon as $id=>$d)
 		{
-			$mvt = new compte_class($id,$sql);
+			$mvt = new mouvement_class($id,$sql);
 			$tmpl_x->assign("lst_date", sql2date($mvt->date_valeur));
 			$tmpl_x->assign("lst_poste", $tabMvt[$mvt->poste]);
 			$tmpl_x->assign("lst_montant", AffMontant($mvt->montant));

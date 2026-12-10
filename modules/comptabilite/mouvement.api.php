@@ -95,7 +95,7 @@
             $status=$d["status"] ?? "";
             $mouvement_id=$d["id"] ?? 0;
 
-            $mvt = new compte_class($mouvement_id ?? 0,$sql);
+            $mvt = new mouvement_class($mouvement_id ?? 0,$sql);
 
             if (($mouvement_id>0) && ($status=="annule"))
             {

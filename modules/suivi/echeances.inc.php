@@ -80,7 +80,7 @@
 		{
 			$tmpl_x->assign("form_date",$form_date);
 
-			$mvt = new compte_class(0,$sql);
+			$mvt = new mouvement_class(0,$sql);
 			$tmpl_x->assign("enr_mouvement",$mvt->AfficheEntete());
 			$tmpl_x->parse("corps.aff_visualisation.lst_visualisation");
 	
@@ -88,7 +88,7 @@
 			{
 				$dte = new echeance_class($id,$sql,0);
 				$usr = new user_class($dte->uid,$sql,false);
-				$mvt = new compte_class(0,$sql);
+				$mvt = new mouvement_class(0,$sql);
 	
 				$mvt->Generate($usr->idcpt,$form_poste,$form_commentaire." jusqu'au ".sql2date($form_date),date("Y-m-d"),$form_cout,array());
 				$mvt->Save();
@@ -122,7 +122,7 @@
 			$ok=0;
 			foreach ($form_mid as $id=>$d)
 			{			
-				$mvt = new compte_class($id,$sql);
+				$mvt = new mouvement_class($id,$sql);
 				$nbmvt=$nbmvt+$mvt->Debite();
 				
 				if ($mvt->erreur!="")

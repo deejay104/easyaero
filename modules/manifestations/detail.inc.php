@@ -97,7 +97,7 @@
 			$tabParticipant[$i]=$sql->data;
 		}
 
-		$mvt = new compte_class(0,$sql);
+		$mvt = new mouvement_class(0,$sql);
 		$tmpl_x->assign("aff_mouvement_detail", $mvt->AfficheEntete());
 		$tmpl_x->parse("corps.msg_enregistre.lst_enregistre");
 
@@ -106,13 +106,13 @@
 		$ok=0;
 		foreach ($tabParticipant as $i=>$v)
 		{
-			$val=$res["cout"]*$v["nb"];
-			$dte=date("Y-m-d");
+			$montant=$res["cout"]*$v["nb"];
+			$date_valeur=date("Y-m-d");
 
 			$form_commentaire=addslashes($res["titre"])." du ".sql2date($res["dte_manip"])." (".$v["nb"]."x".AffMontant($res["cout"]).")";
 			
-			$mvt = new compte_class(0,$sql);
-			$mvt->Generate($v["idcpt"],$MyOpt["id_PosteManip"],$form_commentaire,date("Y-m-d"),$val,array());
+			$mvt = new mouvement_class(0,$sql);
+			$mvt->Generate($v["idcpt"],$MyOpt["id_PosteManip"],$form_commentaire,$date_valeur,$montant,array());
 			$mvt->Save();
 			$nbmvt=getInt($nbmvt)+getInt($mvt->Debite());
 

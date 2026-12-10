@@ -82,12 +82,12 @@
 
 			$txt="Taxe AT ".$dest." du ".$date;
 
-			$mvt = new compte_class(0,$sql);
+			$mvt = new mouvement_class(0,$sql);
 			$tmpl_x->assign("aff_mouvement_detail",$mvt->AfficheEntete());
 			$tmpl_x->parse("corps.aff_mvt_detail.aff_mvt_ligne");
 
 			
-			$mvt = new compte_class(0,$sql);
+			$mvt = new mouvement_class(0,$sql);
 			$mvt->Generate($usr->Val("idcpt"),$MyOpt["id_PosteTaxeAT"],$txt,date("Y-m-d"),$taxe,array());
 			$mvt->Save();
 			$mvt->Debite();

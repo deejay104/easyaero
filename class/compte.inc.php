@@ -1,7 +1,7 @@
 <?php
 require_once (CORE_ROOT."/class/user.inc.php");
 
-class compte_class{
+class mouvement_class{
 
 	public $id=0;
 	public $deb=0;

@@ -54,7 +54,7 @@
 	$tabTitre["decouvert"]["aff"]="Découvert";
 	$tabTitre["decouvert"]["width"]=70;
 
-	$lstusr=ListActiveUsers($sql,"std",$MyOpt["restrict"]["comptes"],"");
+	$lstusr=ListActiveUsers($sql,"std",($MyOpt["restrict"]["comptes"]!="") ? array($MyOpt["restrict"]["comptes"]) : array(),"both");
 
 	$tabValeur=array();
 	foreach($lstusr as $i=>$id)

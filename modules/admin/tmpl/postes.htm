@@ -23,20 +23,10 @@
 					<th width="90">Débiteur</th>
 					<th width="90">Créditeur</th>
 					<th width="90">Montant</th>
-					<!-- BEGIN: aff_jour -->
-					<th align='center'>Di</th>
-					<th align='center'>Lu</th>
-					<th align='center'>Ma</th>
-					<th align='center'>Me</th>
-					<th align='center'>Je</th>
-					<th align='center'>Ve</th>
-					<th align='center'>Sa</th>
-					<th align='center'>Vac</th>
-					<!-- END: aff_jour -->
 					<th width="24">&nbsp;</th>
 				</TR>
 
-				<!-- BEGIN: lst_mouvement -->
+				<!-- BEGIN: lst_poste -->
 				<tr class="action">
 					<TD>
 						<INPUT type="text" name="form_ordre[{form_id}]" class="form-control" value="{ordre_poste}" maxlength="4">
@@ -69,37 +59,11 @@
 					<TD>
 						<INPUT type="text" name="form_montant[{form_id}]" class="form-control" value="{montant_poste}">
 					</TD>
-					<!-- BEGIN: aff_jour_ligne -->
-					<TD align='right'>
-						<INPUT type="text" name="form_j0[{form_id}]" class="form-control" value="{j0_poste}">
-					</TD>
-					<TD>
-						<INPUT type="text" name="form_j1[{form_id}]" class="form-control" value="{j1_poste}">
-					</TD>
-					<TD>
-						<INPUT type="text" name="form_j2[{form_id}]" class="form-control" value="{j2_poste}">
-					</TD>
-					<TD>
-						<INPUT type="text" name="form_j3[{form_id}]" class="form-control" value="{j3_poste}">
-					</TD>
-					<TD>
-						<INPUT type="text" name="form_j4[{form_id}]" class="form-control" value="{j4_poste}">
-					</TD>
-					<TD>
-						<INPUT type="text" name="form_j5[{form_id}]" class="form-control" value="{j5_poste}">
-					</TD>
-					<TD>
-						<INPUT type="text" name="form_j6[{form_id}]" class="form-control" value="{j6_poste}">
-					</TD>
-					<TD>
-						<INPUT type="text" name="form_j7[{form_id}]" class="form-control" value="{j7_poste}">
-					</TD>
-					<!-- END: aff_jour_ligne -->
 					<TD>
 						<div style='width:32px;'><span class="feed-actions"><a href="{path_root}/admin/postes?fonc=delete&id={form_id}"><i class="mdi mdi-close"></i></a></span></div>
 					</TD>
 				</TR>
-				<!-- END: lst_mouvement -->
+				<!-- END: lst_poste -->
 			</TABLE>
 			</div>
 		</div>
