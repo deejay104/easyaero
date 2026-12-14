@@ -193,7 +193,7 @@
 	$taboldposte=array();
 
 	$mois="";
-	if (isset($show))
+	if ($show!="0000-00-00")
 	{
 		$tmpl_x->assign("form_mois", $show);
 	  	//$mois=preg_replace("/([0-9]{2})\/([0-9]{2})\/([0-9]{4})/","$2-$1",$show);
@@ -206,21 +206,21 @@
 		$sql->Query($query);
 		$t=array();
 		for($i=0; $i<$sql->rows; $i++)
-		  { 
+		{ 
 			$sql->GetRow($i);
 			$tmp=explode("/",$sql->data["mouvement"]);
 		  	$taboldposte=somme($taboldposte,$tmp,$sql->data);
 		  	$tabposte=somme($tabposte,$tmp,$t);
-		  }
+		}
 
 		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".(($mois=="") ? ($annee+1)."-01-01" : $annee."-".$mois )."' ORDER BY mouvement";
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
-		  { 
+		{ 
 			$sql->GetRow($i);
 			$tmp=explode("/",$sql->data["mouvement"]);
 		  	$tabposte=somme($tabposte,$tmp,$sql->data);
-		  }
+		}
 
 	//	asort($tabposte);
 
@@ -244,7 +244,7 @@
 			// Affiche le résultat
 			$tmpl_x->parse("corps.lst_poste.lst_old_poste");
 			$tmpl_x->parse("corps.lst_poste");
-		  }
+		}
 	
 		$tmpl_x->parse("corps.old_poste");
 		$tmpl_x->assign("total", AffMontant($total));
