@@ -122,7 +122,15 @@
                         }
                     }
 
-                    $montant=$mvt->montantBanque($d["poste_id"],$d["montant"]);
+                    if ((isset($d["type"])) && ($d["type"]=="extrait"))
+                    {
+                        $montant=$mvt->montantBanque($d["poste_id"],$d["montant"]);
+                    }
+                    else
+                    {
+                        $montant=$d["montant"];
+                    }
+
                     $mvt->Generate($d["tier"] ?? 0,$d["poste_id"],$d["commentaire"],date2sql($d["date_mouvement"]),$montant,$ventilations,"NOFAC","",$d["fitid"] ?? '');        
                     $mvt->Save();
                     $result["count"]["temp"]+=1;
