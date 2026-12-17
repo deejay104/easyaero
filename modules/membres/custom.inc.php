@@ -61,16 +61,16 @@
 		$tmpl_custom->assign("form_$k", $usrcus->aff($k,$typeaff));
 	}
 
-	if (((GetDroit("ModifUserDecouvert")) || (GetMyId($id))) && (GetModule("compta")))
+	if (((GetDroit("ModifUserDecouvert")) || (GetMyId($id))) && (GetModule("comptabilite")))
 	{
 		$tmpl_custom->parse("left.decouvert");
 	}
-	if ((GetDroit("AccesComptaMouvements")) && (GetModule("compta")))
+	if ((GetDroit("AccesComptaMouvements")) && (GetModule("comptabilite")))
 	{
 		$tmpl_custom->parse("left.rubrique");
 	}
 
-	if ((((GetDroit("ModifUserTarif")) || (GetMyId($id))) && (GetModule("compta"))) && (GetModule("aviation")))
+	if ((((GetDroit("ModifUserTarif")) || (GetMyId($id))) && (GetModule("comptabilite"))) && (GetModule("aviation")))
 	{
 		$tmpl_custom->parse("left.tarif");
 	}
@@ -91,7 +91,7 @@
 	$tmpl_custom->assign("unitPoids", $MyOpt["unitPoids"]);
 
 
-  	if (((GetDroit("AccesSuiviListeComptes")) || (GetMyId($id))) && (GetModule("compta")))
+  	if (((GetDroit("AccesSuiviListeComptes")) || (GetMyId($id))) && (GetModule("comptabilite")))
 	{
 		$tmpl_custom->assign("aff_solde", $usrcus->AffSolde());
 	  	$tmpl_custom->parse("right.compta");
