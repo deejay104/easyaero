@@ -89,7 +89,7 @@
         {
             $result["data"][$i]=array(
                 "id"=>$sql->data["id"],
-                "libelle"=>$sql->data["nom"],
+                "libelle"=>ucwords($sql->data["nom"]),
                 "rubrique"=>$sql->data["rubrique"],
                 "solde"=>$sql->data["solde"],
             );  

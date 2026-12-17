@@ -1085,7 +1085,7 @@
        * Réponse de l'API → [{ id, nom, libelle, … }] trié. Une entrée sans identifiant (absent ou 0) est écartée ;
        * un nom porté par plusieurs entrées est affiché avec son identifiant : « Jean MARTIN (412) ».
        */
-      function referentiel(rep, champId, champNom, quoi, completer) {
+      function referentiel(rep, champId, champNom, quoi, completer, preciser) {
         const brutes = Array.isArray(rep.data) ? rep.data : [];
         const parId = new Map();
         brutes.forEach((x) => {
@@ -1094,10 +1094,16 @@
           if (!(Number(id) > 0) || libelle === '' || parId.has(id)) return;
           parId.set(id, Object.assign({ id, nom: libelle, libelle }, completer(x)));
         });
+
         const liste = Array.from(parId.values());
-        const nb = {};
-        liste.forEach((x) => { nb[cleNom(x.nom)] = (nb[cleNom(x.nom)] || 0) + 1; });
-        liste.forEach((x) => { if (nb[cleNom(x.nom)] > 1) x.nom += ' (' + x.id + ')'; });
+        const distinguer = (suffixe) => {
+          const nb = {};
+          liste.forEach((x) => { nb[cleNom(x.nom)] = (nb[cleNom(x.nom)] || 0) + 1; });
+          liste.forEach((x) => { if (nb[cleNom(x.nom)] > 1) x.nom += ' (' + (suffixe(x) || x.id) + ')'; });
+        };
+        if (preciser) distinguer(preciser);
+        distinguer((x) => x.id);
+  
         if (brutes.length && !liste.length) {
           annoncer('warning', 'Chargement', 'Liste des ' + quoi + ' inutilisable : aucune entrée n\'a de champ « ' + champId + ' » et « ' + champNom + ' ».');
         }
@@ -1114,11 +1120,13 @@
           annoncer('warning', 'Chargement', 'Liste des membres indisponible : aucun mouvement avec un membre ne pourra être saisi.', [u.reason.message]);
         }
         if (p.status === 'fulfilled') {
+
           postes.value = referentiel(p.value, cp.id, cp.nom, 'postes', (x) => ({
             debiteur: specCote(x[cp.debiteur]),
             crediteur: specCote(x[cp.crediteur]),
             montant: centimes(x[cp.montant]) || 0
-          }));
+          }), (x) => [x.debiteur, x.crediteur].filter((c) => Number(c) > 0).map(nomCompte).join(' / '));
+
         } else {
           annoncer('warning', 'Chargement', 'Liste des postes indisponible : aucun mouvement ne pourra être saisi.', [p.reason.message]);
         }
