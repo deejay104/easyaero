@@ -18,6 +18,7 @@
 				<TABLE class="table table-hover datatable">
 				  	<TR class="t-header">
 						<th width="110">Compte</th>
+						<th width="110">Type</th>
 						<th width="410">Description</th>
 						<th width="24">&nbsp;</th>
 				  	</TR>
@@ -26,6 +27,12 @@
 					<tr class="action">
 						<TD>
 							<INPUT type="text" name="form_numcpt[{form_id}]" class="form-control" value="{form_numcpt}" maxlength="10">
+						</TD>
+						<TD>
+							<select name="form_type[{form_id}]" class="form-control">
+								<option value="recette" {form_select_recette}>Recette</option>
+								<option value="depense" {form_select_depense}>Dépense</option>
+							</select>
 						</TD>
 						<TD>
 							<INPUT type="text" name="form_description[{form_id}]" class="form-control" value="{form_description}">

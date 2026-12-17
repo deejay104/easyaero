@@ -22,13 +22,14 @@ $tabRoles["AccesComptabilite"]="Accès au module de comptabilité";
 $tabRoles["AccesComptaMouvements"]="Accès à la page de saisi d'un mouvement";
 $tabRoles["AccesComptaExtrait"]="Accès à la page de suivi des comptes";
 $tabRoles["AccesComptaFactures"]="Accès à la liste des factures";
+$tabRoles["AccesComptaResultat"]="Accès au résultat comptable";
+$tabRoles["AccesComptaBilan"]="Accès au bilan comptable";
 
 $tabRoles["AccesSuiviEcheances"]="Accès à la page de suivi des échéances";
 $tabRoles["AccesSuiviEcheancesMembres"]="Accès à la page de suivi des échéances pour les membres";
 $tabRoles["AccesSuiviListeComptes"]="Accès à la page de la liste des comptes";
 $tabRoles["AccesSuiviListeTarifs"]="Accès à la page des tarifs";
 $tabRoles["AccesSuiviTableauBord"]="Accès à la page des tableau de bord";
-$tabRoles["AccesSuiviBilan"]="Accès à la page du bilan comptable";
 
 $tabRoles["AccesSuiviVolsMembres"]="Accès à la page de suivi des membres par les instructeur pour les vols";
 $tabRoles["AccesSuiviHorametre"]="Accès à la page de suivi des horamètres";

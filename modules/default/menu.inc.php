@@ -51,6 +51,8 @@
 				array("nom"=>"Mouvement","url"=>geturl("comptabilite","mouvement",""),"droit"=>"AccesComptaMouvements"),
 				array("nom"=>"Extrait Comptes","url"=>geturl("comptabilite","extrait",""),"droit"=>"AccesComptaExtrait"),
 				array("nom"=>"Facturation","url"=>geturl("comptabilite","factures",""),"droit"=>"AccesComptaFactures"),
+				array("nom"=>"Résultat Comptable","url"=>geturl("comptabilite","resultat",""),"droit"=>"AccesComptaResultat"),
+				array("nom"=>"Bilan Comptable","url"=>geturl("comptabilite","bilan",""),"droit"=>"AccesComptaBilan"),
 			),
 		);
 	}
@@ -68,7 +70,6 @@
 			array("nom"=>"Taxe AT","url"=>geturl("suivi","taxeat",""),"droit"=>"AccesSuiviTaxeAT"),
 			array("nom"=>"Comptes membres","url"=>geturl("suivi","liste",""),"droit"=>"AccesSuiviListeComptes"),
 			array("nom"=>"Tableau de bord","url"=>geturl("suivi","tableaubord",""),"droit"=>"AccesSuiviTableauBord"),
-			array("nom"=>"Bilan Comptable","url"=>geturl("suivi","bilan",""),"droit"=>"AccesSuiviBilan"),
 			array("nom"=>"Rapport Annuel","url"=>geturl("suivi","rapport",""),"droit"=>"AccesSuiviRapportAnnuel"),
 		)
 	);

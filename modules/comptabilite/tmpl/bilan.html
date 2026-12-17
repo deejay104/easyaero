@@ -1,0 +1,595 @@
+<!-- BEGIN: icone -->
+	<img src="{%path_module%}/img/icn48_titre.png" alt="" border=0 />
+<!-- END: icone -->
+<!-- BEGIN: infos -->
+{aff_menu}
+<!-- END: infos -->
+
+<!-- BEGIN: corps -->
+<script src='{%path_root%}/{%path_core%}/external/vuejs/vue.global.v3544.js'></script>
+<style>
+  [v-cloak] { display: none; }
+  .bi-page .card-header span { min-width: 0; }
+
+  /* En-tête : titre à gauche, exercice et comparaison à droite */
+  .bi-page .bi-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .bi-page .bi-titre,
+  .bi-page .bi-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .bi-page .bi-annee { min-width: 4.5rem; font-weight: 600; cursor: default; }
+
+  /* Actif et passif côte à côte, l'un sous l'autre sur un écran étroit */
+  .bi-page .bi-colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; }
+  @media (max-width: 991px) { .bi-page .bi-colonnes { grid-template-columns: minmax(0, 1fr); } }
+  .bi-page .bi-colonne { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .bi-page .bi-titre-colonne { margin: 0; padding-bottom: 4px; font-size: 1rem; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--p67-primary); border-bottom: 2px solid var(--p67-primary); }
+
+  /* Tableaux compacts, comme la page Extrait */
+  .bi-page .bi-table { width: 100%; margin-bottom: 0; }
+  .bi-page table.dataTable thead th,
+  .bi-page table.dataTable tbody td,
+  .bi-page table.dataTable tfoot td { padding: 2px 6px; vertical-align: bottom; }
+  .bi-page .bi-montant { width: 9rem; text-align: right; white-space: nowrap; }
+  .bi-page .bi-total td { font-weight: 600; }
+  .bi-page .bi-detail { display: block; font-size: 0.85em; line-height: 1.2; color: var(--p67-text-muted, var(--muted)); }
+  .bi-page .bi-a-classer thead th { color: var(--p67-danger); background: var(--p67-danger-soft); }
+
+  /* Exercice précédent : en italique, au-dessus du montant */
+  .bi-page .bi-n1 { display: block; font-style: italic; font-weight: 400; font-size: 0.85em; line-height: 1.2;
+    color: var(--p67-text-muted, var(--muted)); }
+
+  /* Total de chaque colonne, aligné en bas */
+  .bi-page .bi-total-colonne { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    padding: 6px; font-weight: 700; background: rgba(0, 0, 0, 0.03);
+    border-top: 2px solid var(--p67-primary); border-bottom: 2px solid var(--p67-primary); }
+
+  /* Contrôles en pied de carte */
+  .bi-page .bi-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+  .bi-page .bi-pastille { display: inline-flex; align-items: center; gap: 4px; padding: 1px 10px; border-radius: 10px; font-weight: 600; }
+  .bi-page .bi-bon { background: var(--p67-success-soft); color: var(--p67-success); }
+  .bi-page .bi-alerte { background: var(--p67-danger-soft); color: var(--p67-danger); }
+
+  /* Trésorerie nette, à part */
+  .bi-page .bi-tresorerie { margin-top: 24px; max-width: 720px; }
+  .bi-page .bi-explication { margin: 8px 0 0; font-size: 0.85em; }
+
+  @media print { .bi-page .bi-commandes { display: none; } }
+</style>
+
+<div id="app" class="bi-page" v-cloak>
+    <div v-if="loading" class="card" style="padding:40px;text-align:center;color:var(--muted);">
+      <i class="mdi mdi-spin mdi-loading" style="font-size:1.5rem;color:var(--accent)"></i>
+      <div style="margin-top:8px">{{ loadingMessage }}</div>
+    </div>
+
+    <div v-else>
+      <div v-for="(m, i) in messages" :key="'msg' + i" class="alert" :class="'alert-' + m.type" role="alert">
+        <button type="button" class="close" aria-label="Fermer" @click="fermerMessage(i)">&times;</button>
+        {{ m.texte }}
+        <div v-for="(d, j) in m.details" :key="'d' + j">{{ d }}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header bi-entete">
+          <div class="bi-titre">
+            <span>Bilan au {{ dateArrete }}</span>
+            <span v-if="provisoire" class="badge badge-warning">Provisoire</span>
+          </div>
+          <div class="bi-commandes">
+            <i v-if="occupe" class="mdi mdi-spin mdi-loading" style="color:var(--accent)" aria-hidden="true"></i>
+            <div class="btn-group" role="group" aria-label="Exercice">
+              <button type="button" class="btn btn-sm btn-light" :disabled="occupe" @click="changerAnnee(-1)"
+                      :title="'Exercice ' + (annee - 1)" :aria-label="'Exercice ' + (annee - 1)">
+                <i class="mdi mdi-chevron-left"></i>
+              </button>
+              <span class="btn btn-sm btn-light bi-annee" aria-hidden="true">{{ annee }}</span>
+              <button type="button" class="btn btn-sm btn-light" :disabled="occupe || !peutAvancer" @click="changerAnnee(1)"
+                      :title="'Exercice ' + (annee + 1)" :aria-label="'Exercice ' + (annee + 1)">
+                <i class="mdi mdi-chevron-right"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm" :class="comparer ? 'btn-primary' : 'btn-outline-primary'"
+                    :aria-pressed="comparer ? 'true' : 'false'" :disabled="occupe" @click="basculerComparaison">
+              <i class="mdi mdi-compare-horizontal"></i> Comparer avec {{ annee - 1 }}
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div v-if="!donneesN" class="text-muted" style="padding:16px 0;">
+            Le bilan {{ annee }} n'est pas chargé.
+            <button type="button" class="btn btn-sm btn-outline-primary" :disabled="occupe" @click="recharger">Réessayer</button>
+          </div>
+
+          <div v-else-if="!lignes.length" class="text-muted" style="padding:16px 0;">Aucun compte au {{ dateArrete }}.</div>
+
+          <div v-else class="bi-colonnes">
+            <div v-for="c in colonnes" :key="c.code" class="bi-colonne">
+              <h2 class="bi-titre-colonne">{{ c.titre }}</h2>
+
+              <table v-for="s in c.sections" :key="s.cle" class="table table-hover dataTable no-footer bi-table"
+                     :class="{ 'bi-a-classer': s.aClasser }" :aria-label="c.titre + ' : ' + s.titre">
+                <thead class="t-header">
+                  <tr>
+                    <th>{{ s.titre }}</th>
+                    <th class="bi-montant">
+                      <span v-if="avecN1" class="bi-n1">{{ annee - 1 }}</span>
+                      {{ annee }}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="l in s.lignes" :key="l.cle">
+                    <td>
+                      {{ l.libelle }}
+                      <span v-if="l.sousTitre" class="bi-detail">{{ l.sousTitre }}</span>
+                    </td>
+                    <td class="bi-montant">
+                      <span v-if="avecN1" class="bi-n1">{{ euros(l.soldeN1) }}</span>
+                      <span :class="l.classeMontant">{{ euros(l.solde) }}</span>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot v-if="s.avecTotal">
+                  <tr class="bi-total">
+                    <td class="bor-large-top">{{ s.libelleTotal }}</td>
+                    <td class="bi-montant bor-large-top">
+                      <span v-if="avecN1" class="bi-n1">{{ euros(s.totalN1) }}</span>
+                      <span>{{ euros(s.total) }}</span>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <div class="bi-total-colonne">
+                <span>{{ c.libelleTotal }}</span>
+                <span class="bi-montant">
+                  <span v-if="avecN1" class="bi-n1">{{ euros(c.totalN1) }}</span>
+                  {{ euros(c.total) }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="donneesN && lignes.length" class="card-footer bi-controles">
+          <span class="bi-pastille" :class="equilibre ? 'bi-bon' : 'bi-alerte'">
+            <i class="mdi" :class="equilibre ? 'mdi-check' : 'mdi-alert'" aria-hidden="true"></i> {{ texteEquilibre }}
+          </span>
+          <span class="bi-pastille" :class="nbAClasser ? 'bi-alerte' : 'bi-bon'">
+            <i class="mdi" :class="nbAClasser ? 'mdi-alert' : 'mdi-check'" aria-hidden="true"></i> {{ texteAClasser }}
+          </span>
+          <span v-if="legende" class="text-muted">{{ legende }}</span>
+        </div>
+      </div>
+
+      <div v-if="donneesN && lignes.length" class="card bi-tresorerie">
+        <div class="card-header"><span>Trésorerie nette au {{ dateArrete }}</span></div>
+        <div class="card-body">
+          <table class="table dataTable no-footer bi-table" aria-label="Trésorerie nette">
+            <thead class="t-header">
+              <tr>
+                <th>Disponibilités moins dettes à court terme</th>
+                <th class="bi-montant">
+                  <span v-if="avecN1" class="bi-n1">{{ annee - 1 }}</span>
+                  {{ annee }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="t in tresorerie.lignes" :key="t.cle">
+                <td>
+                  {{ t.libelle }}
+                  <span v-if="t.detail" class="bi-detail">{{ t.detail }}</span>
+                </td>
+                <td class="bi-montant">
+                  <span v-if="avecN1" class="bi-n1">{{ euros(t.montantN1) }}</span>
+                  <span>{{ euros(t.montant) }}</span>
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bi-total">
+                <td class="bor-large-top">Trésorerie nette</td>
+                <td class="bi-montant bor-large-top">
+                  <span v-if="avecN1" class="bi-n1">{{ euros(tresorerie.totalN1) }}</span>
+                  <span :class="tresorerie.negative ? 'text-danger' : 'text-success'">{{ euros(tresorerie.total) }}</span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+          <p class="text-muted bi-explication">
+            Ce qui resterait en banque si le club réglait toutes ses dettes à court terme. L'emprunt, remboursé par échéances, n'en fait pas partie.
+          </p>
+          <p v-if="tresorerie.negative" class="text-danger bi-explication">
+            Trésorerie négative : le club fonctionne en partie avec l'argent avancé par ses membres et ses clients.
+          </p>
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+  const { createApp, ref, computed, onMounted } = Vue;
+
+  createApp({
+    setup() {
+      // ---- Réglages ----
+      const CONFIG = {
+        api: { bilan: '/api/v1/comptabilite/bilan' },
+        paramAnnee: 'dte',                  // /bilan?dte=2026
+        anneeDefaut: null,                  // null : année en cours
+        comparerParDefaut: true,            // comparaison avec l'exercice précédent à l'ouverture
+        // Signe du « solde » de l'API : 1 si un compte débiteur est positif, comme sur le site
+        // (BANQUE approvisionnée, pilote qui doit de l'argent ; CLUB après des excédents est négatif) ; -1 sinon
+        signeSolde: -1,
+        rubriqueResultat: 'resultat',       // seconde ligne de CLUB, en vert (excédent) ou en rouge (déficit)
+        // Comptes « selon le solde » (rubrique de côté « signe ») : rubrique où ils vont, selon le côté
+        tiers: { actif: 'creance', passif: 'dette' },
+        // Regroupements de ces comptes (champ « groupe » de l'API) : une ligne par côté, avec le nombre de comptes
+        groupes: {
+          membres: { actif: 'Comptes membres débiteurs', passif: 'Comptes membres créditeurs', unite: 'compte' },
+          fournisseurs: { actif: 'Avances versées aux fournisseurs', passif: 'Fournisseurs', unite: 'fournisseur' }
+        },
+        // Trésorerie nette = rubriques « plus » − rubriques « moins » (dettes à court terme, hors emprunt et provisions)
+        tresorerie: { plus: ['disponibilite'], moins: ['dette', 'avance'] },
+        sectionAClasser: 'À classer'        // tableau des comptes sans rubrique, en fin de colonne
+      };
+      const COTES = [
+        { code: 'actif', titre: 'Actif', libelleTotal: 'Total actif' },
+        { code: 'passif', titre: 'Passif', libelleTotal: 'Total passif' }
+      ];
+      const ORDRE_A_CLASSER = 1e9;
+
+      // ---- Helpers API ----
+      async function getApi(path, options = {}) {
+        const multipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
+        let res;
+        try {
+          res = await fetch(path, {
+            credentials: 'same-origin',
+            ...options,
+            headers: {
+              Accept: 'application/json',
+              ...(multipart ? {} : { 'Content-Type': 'application/json' }),
+              ...(options.headers || {})
+            }
+          });
+        } catch (e) {
+          throw new Error('API ' + path + ' : serveur injoignable');
+        }
+        let json = null;
+        try { json = await res.json(); } catch (e) { /* réponse vide ou non JSON */ }
+        const statut = json && json.status !== undefined && json.status !== null ? Number(json.status) : res.status;
+        if (!res.ok || statut >= 400) {
+          throw new Error((json && (json.message || json.error)) || 'API ' + path + ' : ' + res.status);
+        }
+        return json || {};
+      }
+
+      // ---- Outils ----
+      const texte = (v) => (v === null || v === undefined ? '' : String(v).trim());
+      const cleTexte = (v) => texte(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const coteValide = (c) => c === 'actif' || c === 'passif';
+
+      // "-27427.73" → -2742773 ; vide → 0 ; illisible → null
+      function centimes(v) {
+        const t = texte(v).replace(/\s/g, '').replace(',', '.');
+        if (t === '') return 0;
+        const n = Number(t);
+        return Number.isFinite(n) ? Math.sign(n) * Math.round(Math.abs(n) * 100) || 0 : null;
+      }
+      // Champ facultatif : absent → null
+      const centimesFacultatif = (v) => (texte(v) === '' ? null : centimes(v));
+      // 1816579 → "18165,79 €" ; null → "—" (ligne absente cette année-là)
+      function euros(c) {
+        if (c === null || c === undefined) return '—';
+        const a = Math.abs(c);
+        return (c < 0 ? '-' : '') + Math.floor(a / 100) + ',' + String(a % 100).padStart(2, '0') + ' €';
+      }
+      const vrai = (v) => v === true || v === 1 || ['1', 'true', 'oui'].includes(cleTexte(v));
+      const deux = (n) => String(n).padStart(2, '0');
+      // "17/12/2026", "2026-12-17", "2026-12-17 11:10:49" → "17/12/2026" ; illisible : tel quel
+      function lireDate(v) {
+        const t = texte(v);
+        let m = t.match(/^(\d\d?)\/(\d\d?)\/(\d\d\d\d)/);   // sans accolades : le moteur de gabarit PHP pourrait les lire
+        if (m) return deux(m[1]) + '/' + deux(m[2]) + '/' + m[3];
+        m = t.match(/^(\d\d\d\d)-(\d\d?)-(\d\d?)/);
+        if (m) return deux(m[3]) + '/' + deux(m[2]) + '/' + m[1];
+        return t;
+      }
+
+      // Groupe d'un compte : champ « groupe » (« Membre » ou « membres »), ou, s'il manque, « membres »
+      // pour un compte non virtuel (champ « virtuel » à « non »). Vide : pas de regroupement.
+      function lireGroupe(d) {
+        const g = cleTexte(d.groupe);
+        if (g) return !CONFIG.groupes[g] && CONFIG.groupes[g + 's'] ? g + 's' : g;
+        const v = texte(d.virtuel);
+        return v !== '' && !vrai(v) ? 'membres' : '';
+      }
+
+      // Réponse de l'API (une ligne par compte) → rubriques et lignes du bilan d'un exercice :
+      // - compte d'une rubrique d'actif ou de passif : une ligne, montant dans le sens de son côté ;
+      // - compte qui porte un « resultat » (CLUB) : report à nouveau et résultat de l'exercice ;
+      // - autre compte d'un groupe (membres, fournisseurs) : créance s'il doit au club, dette sinon,
+      //   une ligne par groupe et par côté ;
+      // - compte « selon le solde » (tiers) sans groupe : une ligne, en créance ou en dette ;
+      // - compte sans rubrique, ou de rubrique inconnue : « À classer », du côté que donne son solde.
+      function lireBilan(json, an) {
+        // Rubriques : une liste [{ code, … }], ou un objet indexé par code ({ code: { libelle, … } })
+        const rubriques = new Map();
+        const brutes = json.rubriques && typeof json.rubriques === 'object' ? json.rubriques : [];
+        const listeRubriques = Array.isArray(brutes) ? brutes
+          : Object.keys(brutes).map((k) => ({ ...brutes[k], code: texte(brutes[k] && brutes[k].code) || k }));
+        listeRubriques.forEach((r) => {
+          const code = texte(r && r.code);
+          if (!code) return;
+          const libelle = texte(r.libelle) || code;
+          rubriques.set(code, { code, libelle, cote: cleTexte(r.cote), section: texte(r.section) || libelle, ordre: Number(r.ordre) || 0 });
+        });
+        // Place d'une ligne : sa rubrique si elle existe de ce côté, « À classer » sinon
+        function placer(code, cote) {
+          const r = rubriques.get(code);
+          if (r && r.cote === cote) return { rubrique: code, section: r.section, ordre: r.ordre, aClasser: false };
+          return { rubrique: '', section: CONFIG.sectionAClasser, ordre: ORDRE_A_CLASSER, aClasser: true };
+        }
+
+        const parCle = new Map();
+        const ignorees = [];
+        function ajouter(l) {
+          const cle = l.cote + ':' + l.id;
+          const x = parCle.get(cle);
+          if (x) { x.solde += l.solde; x.nb += 1; return; }
+          parCle.set(cle, { cle, nb: 1, detail: '', unite: '', brut: null, amortissements: null, ...l });
+        }
+
+        (Array.isArray(json.data) ? json.data : []).forEach((d) => {
+          if (!d) return;
+          const id = texte(d.id);
+          const nom = texte(d.libelle) || (id ? 'Compte ' + id : '(compte sans nom)');
+          const lu = centimes(d.solde);
+          if (lu === null) { ignorees.push(nom + ' : solde « ' + texte(d.solde) + ' » illisible'); return; }
+          const solde = lu * CONFIG.signeSolde || 0;          // positif = débiteur
+          const code = texte(d.rubrique);
+          const r = rubriques.get(code);
+          const resultat = centimesFacultatif(d.resultat);
+
+          if (resultat !== null && r && r.cote === 'passif') {
+            const rr = rubriques.get(CONFIG.rubriqueResultat);
+            ajouter({ id: id + ':report', libelle: r.libelle, detail: texte(d.detail), cote: 'passif', ...placer(code, 'passif'), solde: -solde - resultat || 0 });
+            ajouter({ id: id + ':resultat', libelle: rr ? rr.libelle : "Résultat de l'exercice", detail: 'Compte de résultat ' + an,
+              cote: 'passif', ...placer(CONFIG.rubriqueResultat, 'passif'), solde: resultat });
+            return;
+          }
+          if (solde === 0) return;
+
+          if (r && coteValide(r.cote)) {
+            ajouter({
+              id, libelle: nom, detail: texte(d.detail), cote: r.cote, ...placer(code, r.cote),
+              solde: (r.cote === 'actif' ? solde : -solde) || 0,
+              brut: centimesFacultatif(d.brut), amortissements: centimesFacultatif(d.amortissements)
+            });
+            return;
+          }
+          const cote = solde > 0 ? 'actif' : 'passif';
+          const montant = Math.abs(solde);
+          const groupe = lireGroupe(d);
+          if (groupe) {
+            const g = CONFIG.groupes[groupe];
+            ajouter({
+              id: 'groupe:' + groupe, cote, ...placer(CONFIG.tiers[cote], cote), solde: montant,
+              libelle: g ? g[cote] : groupe + (cote === 'actif' ? ' débiteurs' : ' créditeurs'), unite: g ? g.unite : 'compte'
+            });
+          } else if (r && r.cote === 'signe') {
+            ajouter({ id, libelle: nom, detail: texte(d.detail), cote, ...placer(CONFIG.tiers[cote], cote), solde: montant });
+          } else {
+            ajouter({ id, libelle: nom, detail: texte(d.detail), cote, ...placer('', cote), solde: montant });
+          }
+        });
+
+        const lignes = Array.from(parCle.values()).map((l) => {
+          const detail = l.unite ? l.nb + ' ' + l.unite + (l.nb > 1 ? 's' : '') : l.detail;
+          const immo = l.brut === null ? ''
+            : 'Brut ' + euros(l.brut) + (l.amortissements === null ? '' : ' − amortissements ' + euros(l.amortissements));
+          return {
+            cle: l.cle, cote: l.cote, section: l.section, ordre: l.ordre, aClasser: l.aClasser, rubrique: l.rubrique,
+            libelle: l.libelle, detail, solde: l.solde, sousTitre: [detail, immo].filter(Boolean).join(' · ')
+          };
+        });
+        const date = lireDate(json.date_arrete);
+        const provisoire = json.provisoire === undefined || json.provisoire === null ? null : vrai(json.provisoire);
+        return { dateArrete: date || '31/12/' + an, provisoire, rubriques, lignes, ignorees };
+      }
+
+      // ---- État global ----
+      const loading = ref(true);
+      const loadingMessage = ref('Chargement du bilan…');
+      const anneeCourante = new Date().getFullYear();
+      const annee = ref(Number(CONFIG.anneeDefaut) || anneeCourante);
+      const anneeMax = Math.max(anneeCourante, annee.value);
+      const comparer = ref(CONFIG.comparerParDefaut);
+      const parAnnee = ref({});           // année → bilan lu ; absente si pas chargée (ou en erreur)
+      const occupe = ref(false);
+      const messages = ref([]);
+
+      // ---- Calculs ----
+      const donneesN = computed(() => parAnnee.value[annee.value] || null);
+      const donneesN1 = computed(() => parAnnee.value[annee.value - 1] || null);
+      // off : pas demandée ; ok ; vide : pas de comptes l'année précédente ; erreur : pas chargée
+      const etatN1 = computed(() => {
+        if (!comparer.value) return 'off';
+        if (!donneesN1.value) return 'erreur';
+        return donneesN1.value.lignes.length ? 'ok' : 'vide';
+      });
+      const avecN1 = computed(() => etatN1.value === 'ok');
+      const peutAvancer = computed(() => annee.value < anneeMax);
+      const dateArrete = computed(() => (donneesN.value ? donneesN.value.dateArrete : '31/12/' + annee.value));
+      const provisoire = computed(() => {
+        const p = donneesN.value ? donneesN.value.provisoire : null;
+        return p === null ? annee.value >= anneeCourante : p;
+      });
+
+      const parOrdre = (a, b) => a.ordre - b.ordre || a.libelle.localeCompare(b.libelle, 'fr', { numeric: true });
+      const somme = (liste, champ) => liste.reduce((t, l) => t + (l[champ] || 0), 0);
+
+      // Lignes de l'exercice, plus celles de l'exercice précédent si on compare
+      const lignes = computed(() => {
+        const m = new Map();
+        (donneesN.value ? donneesN.value.lignes : []).forEach((l) => { m.set(l.cle, { ...l, soldeN1: null }); });
+        if (avecN1.value) {
+          donneesN1.value.lignes.forEach((l) => {
+            const x = m.get(l.cle);
+            if (x) x.soldeN1 = l.solde;
+            else m.set(l.cle, { ...l, solde: null, soldeN1: l.solde, sousTitre: l.detail });
+          });
+        }
+        return Array.from(m.values()).map((l) => ({
+          ...l,
+          classeMontant: l.rubrique === CONFIG.rubriqueResultat && l.solde !== null ? (l.solde < 0 ? 'text-danger' : 'text-success') : ''
+        }));
+      });
+
+      // Une colonne par côté ; un tableau par section, dans l'ordre de ses rubriques
+      const colonnes = computed(() => COTES.map((c) => {
+        const parSection = new Map();
+        lignes.value.filter((l) => l.cote === c.code).forEach((l) => {
+          let s = parSection.get(l.section);
+          if (!s) {
+            s = { cle: c.code + ':' + l.section, titre: l.section, ordre: l.ordre, aClasser: l.aClasser, lignes: [] };
+            parSection.set(l.section, s);
+          }
+          s.ordre = Math.min(s.ordre, l.ordre);
+          s.lignes.push(l);
+        });
+        const sections = Array.from(parSection.values()).sort((a, b) => a.ordre - b.ordre || a.titre.localeCompare(b.titre, 'fr'));
+        sections.forEach((s) => {
+          s.lignes.sort(parOrdre);
+          s.libelleTotal = 'Total ' + s.titre.toLowerCase();
+          s.avecTotal = s.lignes.length > 1;
+          s.total = somme(s.lignes, 'solde');
+          s.totalN1 = avecN1.value ? somme(s.lignes, 'soldeN1') : null;
+        });
+        const toutes = lignes.value.filter((l) => l.cote === c.code);
+        return { ...c, sections, total: somme(toutes, 'solde'), totalN1: avecN1.value ? somme(toutes, 'soldeN1') : null };
+      }));
+
+      const ecart = computed(() => colonnes.value[0].total - colonnes.value[1].total);
+      const equilibre = computed(() => ecart.value === 0);
+      const nbAClasser = computed(() => lignes.value.filter((l) => l.aClasser && l.solde !== null).length);
+
+      // Trésorerie nette : disponibilités, puis chaque dette à court terme en négatif
+      const tresorerie = computed(() => {
+        const plus = lignes.value.filter((l) => CONFIG.tresorerie.plus.includes(l.rubrique));
+        const moins = lignes.value.filter((l) => CONFIG.tresorerie.moins.includes(l.rubrique)).sort(parOrdre);
+        const rubriques = donneesN.value ? donneesN.value.rubriques : new Map();
+        const nomPlus = CONFIG.tresorerie.plus.map((c) => (rubriques.get(c) ? rubriques.get(c).libelle : c)).join(' + ');
+        const negatif = (v) => (v === null ? null : -v || 0);
+        const liste = [{
+          cle: 'plus', libelle: nomPlus, detail: plus.map((l) => l.libelle).join(', '),
+          montant: somme(plus, 'solde'), montantN1: avecN1.value ? somme(plus, 'soldeN1') : null
+        }].concat(moins.map((l) => ({
+          cle: 'moins:' + l.cle, libelle: l.libelle, detail: l.detail, montant: negatif(l.solde), montantN1: negatif(l.soldeN1)
+        })));
+        const total = somme(plus, 'solde') - somme(moins, 'solde');
+        const totalN1 = avecN1.value ? somme(plus, 'soldeN1') - somme(moins, 'soldeN1') : null;
+        return { lignes: liste, total, totalN1, negative: total < 0 };
+      });
+
+      // ---- Affichage ----
+      const texteEquilibre = computed(() => (equilibre.value ? 'Actif = passif' : 'Écart actif − passif : ' + euros(ecart.value)));
+      const texteAClasser = computed(() => {
+        const n = nbAClasser.value;
+        if (!n) return 'Aucun compte à classer';
+        return n + ' compte' + (n > 1 ? 's' : '') + ' à classer : rubrique à choisir dans ' + (n > 1 ? 'leur fiche' : 'sa fiche');
+      });
+      const legende = computed(() => {
+        const avant = annee.value - 1;
+        switch (etatN1.value) {
+          case 'ok': return 'Montants au ' + donneesN1.value.dateArrete + ' en italique, au-dessus de ceux du ' + dateArrete.value + '.';
+          case 'vide': return 'Aucun compte au 31/12/' + avant + ' : pas de comparaison.';
+          case 'erreur': return 'Le bilan ' + avant + " n'est pas chargé : pas de comparaison.";
+          default: return '';
+        }
+      });
+
+      // ---- Messages et confirmations ----
+      // showToast(titre, message, type) du site ; bandeaux dans la page s'il n'est pas chargé.
+      const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function annoncer(type, titre, texteMessage, details) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(titre, [texteMessage].concat(details || []).map(echapper).join('<br>'), type);
+        } else {
+          messages.value.push({ type: type === 'error' ? 'danger' : type, texte: texteMessage, details: details || [] });
+        }
+      }
+      const fermerMessage = (i) => { messages.value.splice(i, 1); };
+
+      // ---- Actions ----
+      async function chargerAnnee(an) {
+        if (parAnnee.value[an]) return parAnnee.value[an];
+        const json = await getApi(CONFIG.api.bilan + '?' + CONFIG.paramAnnee + '=' + encodeURIComponent(an));
+        const lu = lireBilan(json, an);
+        parAnnee.value = { ...parAnnee.value, [an]: lu };
+        if (lu.ignorees.length) {
+          annoncer('warning', 'Chargement', 'Bilan ' + an + ' : ' + lu.ignorees.length + ' ligne(s) ignorée(s).', lu.ignorees);
+        }
+        return lu;
+      }
+
+      // Charge l'exercice (et le précédent si on compare), puis l'affiche. En cas d'échec, l'affichage ne change pas.
+      async function afficher(an) {
+        occupe.value = true;
+        try {
+          const [n, n1] = await Promise.allSettled([
+            chargerAnnee(an),
+            comparer.value ? chargerAnnee(an - 1) : Promise.resolve(null)
+          ]);
+          if (n.status === 'rejected') {
+            annoncer('error', 'Chargement', 'Le bilan ' + an + " n'a pas pu être chargé.", [n.reason.message]);
+            return false;
+          }
+          annee.value = an;
+          if (n1.status === 'rejected') {
+            annoncer('warning', 'Comparaison', 'Le bilan ' + (an - 1) + " n'a pas pu être chargé : pas de comparaison.", [n1.reason.message]);
+          }
+          return true;
+        } finally {
+          occupe.value = false;
+        }
+      }
+      const changerAnnee = (pas) => afficher(annee.value + pas);
+      const recharger = () => afficher(annee.value);
+
+      async function basculerComparaison() {
+        comparer.value = !comparer.value;
+        const avant = annee.value - 1;
+        if (!comparer.value || parAnnee.value[avant]) return;
+        occupe.value = true;
+        try {
+          await chargerAnnee(avant);
+        } catch (e) {
+          annoncer('warning', 'Comparaison', 'Le bilan ' + avant + " n'a pas pu être chargé : pas de comparaison.", [e.message]);
+        } finally {
+          occupe.value = false;
+        }
+      }
+
+      // ---- Initialisation ----
+      onMounted(async () => {
+        try {
+          await afficher(annee.value);
+        } finally {
+          loading.value = false;
+        }
+      });
+
+      return {
+        loading, loadingMessage, annee, comparer, occupe, messages,
+        donneesN, avecN1, peutAvancer, dateArrete, provisoire, lignes, colonnes, equilibre, nbAClasser, tresorerie,
+        texteEquilibre, texteAClasser, legende,
+        euros, fermerMessage, changerAnnee, recharger, basculerComparaison
+      };
+    }
+  }).mount('#app');
+</script>
+<!-- END: corps -->

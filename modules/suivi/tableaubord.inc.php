@@ -160,7 +160,7 @@
 				  {
 					foreach($v as $enr)
 					  {	
-						$tmpl_x->assign("nom_sousposte", Duplique("&nbsp;",$dep)."<A href=\"index.php?mod=suivi&rub=tableaubord&poste=". $enr["mouvement"]."&id=$id&dte=$annee\">".$enr["commentaire"]."</A>");
+						$tmpl_x->assign("nom_sousposte", Duplique("&nbsp;",$dep)."<A href=\"index.php?mod=suivi&rub=tableaubord&poste=". $enr["poste"]."&id=$id&dte=$annee\">".$enr["commentaire"]."</A>");
 						$tmpl_x->assign("date_sousposte", sql2date($enr["date_valeur"]));
 						$tmpl_x->assign("tot_sousposte", AffMontant($enr["montant"]));
 				
@@ -202,23 +202,23 @@
 
 	if ($poste=="")
 	  {
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='".($annee-1)."-01-01' AND date_valeur<'".(($mois=="") ? "$annee-01-01" : ($annee-1)."-".$mois )."' ORDER BY mouvement";
+		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='".($annee-1)."-01-01' AND date_valeur<'".(($mois=="") ? "$annee-01-01" : ($annee-1)."-".$mois )."' ORDER BY poste";
 		$sql->Query($query);
 		$t=array();
 		for($i=0; $i<$sql->rows; $i++)
 		{ 
 			$sql->GetRow($i);
-			$tmp=explode("/",$sql->data["mouvement"]);
+			$tmp=explode("/",$sql->data["poste"]);
 		  	$taboldposte=somme($taboldposte,$tmp,$sql->data);
 		  	$tabposte=somme($tabposte,$tmp,$t);
 		}
 
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".(($mois=="") ? ($annee+1)."-01-01" : $annee."-".$mois )."' ORDER BY mouvement";
+		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".(($mois=="") ? ($annee+1)."-01-01" : $annee."-".$mois )."' ORDER BY poste";
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
 		{ 
 			$sql->GetRow($i);
-			$tmp=explode("/",$sql->data["mouvement"]);
+			$tmp=explode("/",$sql->data["poste"]);
 		  	$tabposte=somme($tabposte,$tmp,$sql->data);
 		}
 
@@ -254,14 +254,14 @@
 	  }
 	else
 	  {
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".($annee+1)."-01-01' AND mouvement LIKE '$poste%' ORDER BY mouvement,date_valeur";
+		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".($annee+1)."-01-01' AND poste LIKE '$poste%' ORDER BY poste,date_valeur";
 		$total=0;
 
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
 		  { 
 			$sql->GetRow($i);
-			$tmp=explode("/",$sql->data["mouvement"]);
+			$tmp=explode("/",$sql->data["poste"]);
 		  	$tabposte=somme($tabposte,$tmp,$sql->data,true);
 		  }
 

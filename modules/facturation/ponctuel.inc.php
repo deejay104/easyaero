@@ -155,7 +155,7 @@
 						  		$query.="uid='".$deb."', ";
 						  		$query.="tiers='".$cre."', ";
 						  		$query.="montant='".(-$res["montant"])."', ";
-						  		$query.="mouvement='".addslashes($res["description"])."', ";
+						  		$query.="poste='".addslashes($res["description"])."', ";
 						  		$query.="commentaire='Pr�sence ponctuelle le ".$form_dte."', ";
 						  		$query.="date_valeur='".$dte."', ";
 						  		$query.="dte='".date("Ym",strtotime($dte))."', ";
@@ -167,7 +167,7 @@
 						  		$query.="uid='".$cre."', ";
 						  		$query.="tiers='".$deb."', ";
 						  		$query.="montant='".($res["montant"])."', ";
-						  		$query.="mouvement='".addslashes($res["description"])."', ";
+						  		$query.="poste='".addslashes($res["description"])."', ";
 						  		$query.="commentaire='Pr�sence ponctuelle le ".$form_dte."', ";
 						  		$query.="date_valeur='".$dte."', ";
 						  		$query.="dte='".date("Ym",strtotime($dte))."', ";

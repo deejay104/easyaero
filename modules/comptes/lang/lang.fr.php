@@ -11,7 +11,7 @@
 	$tabLang["lang_showsign"]="Afficher les signatures";
 
 
-	$tabLang["lang_movement"]="Mouvement";
+	$tabLang["lang_movement"]="Poste";
 	$tabLang["lang_comment"]="Commentaire";
 	$tabLang["lang_amount"]="Montant";
 	$tabLang["lang_balance"]="Solde";

@@ -328,7 +328,7 @@ class mouvement_class{
 			$query.="uid='".$m["uid"]."', ";
 			$query.="tiers='".$m["tiers"]."', ";
 			$query.="montant='".$montant."', ";
-			$query.="mouvement='".addslashes($res["description"])."', ";
+			$query.="poste='".addslashes($res["description"])."', ";
 			$query.="commentaire='".addslashes($this->commentaire)."', ";
 			$query.="date_valeur='".$this->date_valeur."', ";
 			$query.="dte='".date("Ym",strtotime($this->date_valeur))."', ";
@@ -467,7 +467,7 @@ function AfficheDetailMouvement($id,$mid)
 		$usrc = new user_class($d["uid"],$sql);
 		$usrd = new user_class($d["tiers"],$sql);
 
-		$txt.=(($d["uid"]==$id) ? "* " : "").$usrc->fullname." (".$usrd->fullname.") : ".$d["mouvement"]." (".AffMontant($d["montant"]).")\n";
+		$txt.=(($d["uid"]==$id) ? "* " : "").$usrc->fullname." (".$usrd->fullname.") : ".$d["poste"]." (".AffMontant($d["montant"]).")\n";
 	}
 	return $txt;
 }

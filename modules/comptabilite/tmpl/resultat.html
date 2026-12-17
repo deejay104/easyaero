@@ -1,0 +1,401 @@
+<!-- BEGIN: icone -->
+	<img src="{%path_module%}/img/icn48_titre.png" alt="" border=0 />
+<!-- END: icone -->
+<!-- BEGIN: infos -->
+{aff_menu}
+<!-- END: infos -->
+
+<!-- BEGIN: corps -->
+<script src='{%path_root%}/{%path_core%}/external/vuejs/vue.global.v3544.js'></script>
+<style>
+  [v-cloak] { display: none; }
+  .cr-page .card-header span { min-width: 0; }
+
+  /* En-tête : titre à gauche, exercice et comparaison à droite */
+  .cr-page .cr-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .cr-page .cr-commandes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .cr-page .cr-annee { min-width: 4.5rem; font-weight: 600; cursor: default; }
+
+  /* Recettes et dépenses côte à côte, l'une sous l'autre sur un écran étroit */
+  .cr-page .cr-colonnes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: start; }
+  @media (max-width: 991px) { .cr-page .cr-colonnes { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Tableaux compacts, comme la page Extrait */
+  .cr-page .cr-table { width: 100%; margin-bottom: 0; }
+  .cr-page table.dataTable tbody td,
+  .cr-page table.dataTable tfoot td { padding: 2px 4px; vertical-align: bottom; }
+  .cr-page .cr-compte { width: 4.5rem; white-space: nowrap; }
+  .cr-page .cr-montant { width: 8.5rem; text-align: right; white-space: nowrap; }
+  .cr-page .cr-total td { font-weight: 600; }
+
+  /* Exercice précédent : en italique, au-dessus du montant */
+  .cr-page .cr-n1 { display: block; font-style: italic; font-weight: 400; font-size: 0.85em; line-height: 1.2;
+    color: var(--p67-text-muted, var(--muted)); }
+  .cr-page .cr-absent { color: var(--p67-text-muted, var(--muted)); }
+
+  /* Résultat d'exploitation */
+  .cr-page .cr-resultat { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px;
+    margin-top: 16px; padding: 8px 12px; border-top: 2px solid; border-bottom: 2px solid; }
+  .cr-page .cr-excedent { background: var(--p67-success-soft); border-color: var(--p67-success); }
+  .cr-page .cr-deficit { background: var(--p67-danger-soft); border-color: var(--p67-danger); }
+  .cr-page .cr-resultat-titre { font-weight: 600; }
+  .cr-page .cr-resultat-detail { font-size: 0.85em; color: var(--p67-text-muted, var(--muted)); }
+  .cr-page .cr-resultat .cr-montant { width: auto; font-size: 1.15em; font-weight: 600; }
+  .cr-page .cr-sens { font-size: 0.8em; font-weight: 400; margin-left: 6px; }
+
+  @media print { .cr-page .cr-commandes { display: none; } }
+</style>
+
+<div id="app" class="cr-page" v-cloak>
+    <div v-if="loading" class="card" style="padding:40px;text-align:center;color:var(--muted);">
+      <i class="mdi mdi-spin mdi-loading" style="font-size:1.5rem;color:var(--accent)"></i>
+      <div style="margin-top:8px">{{ loadingMessage }}</div>
+    </div>
+
+    <div v-else>
+      <div v-for="(m, i) in messages" :key="'msg' + i" class="alert" :class="'alert-' + m.type" role="alert">
+        <button type="button" class="close" aria-label="Fermer" @click="fermerMessage(i)">&times;</button>
+        {{ m.texte }}
+        <div v-for="(d, j) in m.details" :key="'d' + j">{{ d }}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header cr-entete">
+          <span>Compte de résultat {{ annee }}</span>
+          <div class="cr-commandes">
+            <i v-if="occupe" class="mdi mdi-spin mdi-loading" style="color:var(--accent)" aria-hidden="true"></i>
+            <div class="btn-group" role="group" aria-label="Exercice">
+              <button type="button" class="btn btn-sm btn-light" :disabled="occupe" @click="changerAnnee(-1)"
+                      :title="'Exercice ' + (annee - 1)" :aria-label="'Exercice ' + (annee - 1)">
+                <i class="mdi mdi-chevron-left"></i>
+              </button>
+              <span class="btn btn-sm btn-light cr-annee" aria-hidden="true">{{ annee }}</span>
+              <button type="button" class="btn btn-sm btn-light" :disabled="occupe || !peutAvancer" @click="changerAnnee(1)"
+                      :title="'Exercice ' + (annee + 1)" :aria-label="'Exercice ' + (annee + 1)">
+                <i class="mdi mdi-chevron-right"></i>
+              </button>
+            </div>
+            <button type="button" class="btn btn-sm" :class="comparer ? 'btn-primary' : 'btn-outline-primary'"
+                    :aria-pressed="comparer ? 'true' : 'false'" :disabled="occupe" @click="basculerComparaison">
+              <i class="mdi mdi-compare-horizontal"></i> Comparer avec {{ annee - 1 }}
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div v-if="!donneesN" class="text-muted" style="padding:16px 0;">
+            Les comptes {{ annee }} ne sont pas chargés.
+            <button type="button" class="btn btn-sm btn-outline-primary" :disabled="occupe" @click="recharger">Réessayer</button>
+          </div>
+
+          <template v-else>
+            <div class="cr-colonnes">
+              <div v-for="s in sections" :key="s.code">
+                <table class="table table-hover dataTable no-footer cr-table" :aria-label="s.titre + ' ' + annee">
+                  <thead class="t-header">
+                    <tr>
+                      <th class="cr-compte">Compte</th>
+                      <th>{{ s.titre }}</th>
+                      <th class="cr-montant">
+                        <span v-if="avecN1" class="cr-n1">{{ annee - 1 }}</span>
+                        {{ annee }}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="l in s.lignes" :key="l.cle">
+                      <td class="cr-compte">{{ l.compte }}</td>
+                      <td>{{ l.description }}</td>
+                      <td class="cr-montant">
+                        <span v-if="avecN1" class="cr-n1">{{ euros(l.montantN1) }}</span>
+                        <span :class="{ 'cr-absent': l.montant === null }">{{ euros(l.montant) }}</span>
+                      </td>
+                    </tr>
+                    <tr v-if="!s.lignes.length">
+                      <td colspan="3" class="text-muted">{{ s.vide }} en {{ annee }}.</td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr class="cr-total">
+                      <td colspan="2" class="bor-large-top">{{ s.libelleTotal }}</td>
+                      <td class="cr-montant bor-large-top">
+                        <span v-if="avecN1" class="cr-n1">{{ euros(s.totalN1) }}</span>
+                        <span>{{ euros(s.total) }}</span>
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="cr-resultat" :class="deficit ? 'cr-deficit' : 'cr-excedent'">
+              <div>
+                <div class="cr-resultat-titre">Résultat d'exploitation {{ annee }}</div>
+                <div class="cr-resultat-detail">
+                  Recettes {{ euros(recettes.total) }} − Dépenses {{ euros(depenses.total) }}
+                </div>
+              </div>
+              <div class="cr-montant">
+                <span v-if="avecN1" class="cr-n1">{{ euros(resultatN1) }}</span>
+                <span :class="deficit ? 'text-danger' : 'text-success'">{{ euros(resultat) }}</span>
+                <span class="cr-sens">{{ deficit ? 'Déficit' : 'Excédent' }}</span>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <div v-if="legende" class="card-footer text-muted">{{ legende }}</div>
+      </div>
+    </div>
+</div>
+
+<script>
+  const { createApp, ref, computed, onMounted } = Vue;
+
+  createApp({
+    setup() {
+      // ---- Réglages ----
+      const CONFIG = {
+        api: { comptes: '/api/v1/comptabilite/comptes' },
+        paramAnnee: 'dte',                  // /comptes?dte=2026
+        anneeDefaut: null,                  // null : année en cours
+        comparerParDefaut: true,            // comparaison avec l'exercice précédent à l'ouverture
+        // Champ « type » (sans accents ni majuscules) → partie de la page et signe appliqué au « total ».
+        // Recettes et dépenses sont affichées en positif ; un montant négatif (avoir, correction) le reste.
+        // actif / passif : ancienne réponse, recettes en négatif ("-27427.73"). À retirer quand l'API sera à jour.
+        types: {
+          recette:  { partie: 'recettes', signe: -1 },
+          depense:  { partie: 'depenses', signe: 1 },
+        }
+      };
+      const SECTIONS = [
+        { code: 'recettes', titre: 'Recettes', libelleTotal: 'Total des recettes', vide: 'Aucune recette' },
+        { code: 'depenses', titre: 'Dépenses', libelleTotal: 'Total des dépenses', vide: 'Aucune dépense' }
+      ];
+
+      // ---- Helpers API ----
+      async function getApi(path, options = {}) {
+        const multipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
+        let res;
+        try {
+          res = await fetch(path, {
+            credentials: 'same-origin',
+            ...options,
+            headers: {
+              Accept: 'application/json',
+              ...(multipart ? {} : { 'Content-Type': 'application/json' }),
+              ...(options.headers || {})
+            }
+          });
+        } catch (e) {
+          throw new Error('API ' + path + ' : serveur injoignable');
+        }
+        let json = null;
+        try { json = await res.json(); } catch (e) { /* réponse vide ou non JSON */ }
+        const statut = json && json.status !== undefined && json.status !== null ? Number(json.status) : res.status;
+        if (!res.ok || statut >= 400) {
+          throw new Error((json && (json.message || json.error)) || 'API ' + path + ' : ' + res.status);
+        }
+        return json || {};
+      }
+
+      // ---- Outils ----
+      const texte = (v) => (v === null || v === undefined ? '' : String(v).trim());
+      const cleTexte = (v) => texte(v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+      // "-27427.73" → -2742773 ; vide → 0 ; illisible → null
+      function centimes(v) {
+        const t = texte(v).replace(/\s/g, '').replace(',', '.');
+        if (t === '') return 0;
+        const n = Number(t);
+        return Number.isFinite(n) ? Math.sign(n) * Math.round(Math.abs(n) * 100) : null;
+      }
+      // 1816579 → "18165,79 €" ; null → "—" (compte absent cette année-là)
+      function euros(c) {
+        if (c === null || c === undefined) return '—';
+        const a = Math.abs(c);
+        return (c < 0 ? '-' : '') + Math.floor(a / 100) + ',' + String(a % 100).padStart(2, '0') + ' €';
+      }
+
+      // Type de l'API → { partie, signe }, ou null s'il est inconnu
+      function lireType(type) {
+        const t = cleTexte(type);
+        const k = Object.keys(CONFIG.types).find((x) => cleTexte(x) === t);
+        const lu = k ? CONFIG.types[k] : null;
+        return lu && SECTIONS.some((x) => x.code === lu.partie) ? lu : null;
+      }
+
+      // Réponse de l'API → une ligne par partie et par compte (deux lignes d'un même compte sont additionnées)
+      function lireComptes(data) {
+        const parCle = new Map();
+        const ignorees = [];
+        (Array.isArray(data) ? data : []).forEach((r) => {
+          if (!r) return;
+          const compte = texte(r.compte);
+          const description = texte(r.description);
+          const nom = (compte + ' ' + description).trim() || '(compte sans nom)';
+          const type = lireType(r.type);
+          if (!type) { ignorees.push(nom + ' : type « ' + texte(r.type) + ' » inconnu'); return; }
+          const c = centimes(r.total);
+          if (c === null) { ignorees.push(nom + ' : montant « ' + texte(r.total) + ' » illisible'); return; }
+          const partie = type.partie;
+          const montant = c * type.signe || 0;
+          const cle = partie + ':' + (compte || '?' + cleTexte(description));
+          const ligne = parCle.get(cle);
+          if (ligne) {
+            ligne.montant += montant;
+            if (!ligne.description) ligne.description = description;
+          } else {
+            parCle.set(cle, { cle, partie, compte, description, montant });
+          }
+        });
+        return { lignes: Array.from(parCle.values()), ignorees };
+      }
+
+      // ---- État global ----
+      const loading = ref(true);
+      const loadingMessage = ref('Chargement des comptes…');
+      const anneeCourante = new Date().getFullYear();
+      const annee = ref(Number(CONFIG.anneeDefaut) || anneeCourante);
+      const anneeMax = Math.max(anneeCourante, annee.value);
+      const comparer = ref(CONFIG.comparerParDefaut);
+      const parAnnee = ref({});           // année → lignes lues ; absente si pas chargée (ou en erreur)
+      const occupe = ref(false);
+      const messages = ref([]);
+
+      // ---- Calculs ----
+      const donneesN = computed(() => parAnnee.value[annee.value] || null);
+      const donneesN1 = computed(() => parAnnee.value[annee.value - 1] || null);
+      // off : pas demandée ; ok ; vide : aucun compte l'année précédente ; erreur : pas chargée
+      const etatN1 = computed(() => {
+        if (!comparer.value) return 'off';
+        if (!donneesN1.value) return 'erreur';
+        return donneesN1.value.length ? 'ok' : 'vide';
+      });
+      const avecN1 = computed(() => etatN1.value === 'ok');
+      const peutAvancer = computed(() => annee.value < anneeMax);
+
+      const parCompte = (a, b) => a.compte.localeCompare(b.compte, 'fr', { numeric: true })
+        || a.description.localeCompare(b.description, 'fr');
+
+      // Lignes de chaque partie : les comptes de l'année, plus ceux de l'année précédente si on compare
+      const sections = computed(() => SECTIONS.map((s) => {
+        const lignes = new Map();
+        (donneesN.value || []).filter((l) => l.partie === s.code).forEach((l) => {
+          lignes.set(l.cle, { cle: l.cle, compte: l.compte, description: l.description, montant: l.montant, montantN1: null });
+        });
+        if (avecN1.value) {
+          donneesN1.value.filter((l) => l.partie === s.code).forEach((l) => {
+            const x = lignes.get(l.cle);
+            if (x) {
+              x.montantN1 = l.montant;
+              if (!x.description) x.description = l.description;
+            } else {
+              lignes.set(l.cle, { cle: l.cle, compte: l.compte, description: l.description, montant: null, montantN1: l.montant });
+            }
+          });
+        }
+        const liste = Array.from(lignes.values()).sort(parCompte);
+        const somme = (champ) => liste.reduce((t, l) => t + (l[champ] || 0), 0);
+        return { ...s, lignes: liste, total: somme('montant'), totalN1: avecN1.value ? somme('montantN1') : null };
+      }));
+      const recettes = computed(() => sections.value.find((s) => s.code === 'recettes'));
+      const depenses = computed(() => sections.value.find((s) => s.code === 'depenses'));
+      const resultat = computed(() => recettes.value.total - depenses.value.total);
+      const resultatN1 = computed(() => (avecN1.value ? recettes.value.totalN1 - depenses.value.totalN1 : null));
+      const deficit = computed(() => resultat.value < 0);
+
+      // ---- Affichage ----
+      const legende = computed(() => {
+        const avant = annee.value - 1;
+        if (!donneesN.value) return '';
+        switch (etatN1.value) {
+          case 'ok':
+            return 'Montants ' + avant + ' en italique, au-dessus de ceux de ' + annee.value + '.'
+              + (annee.value === anneeCourante ? ' Exercice ' + annee.value + " en cours : il est comparé à l'exercice " + avant + ' complet.' : '');
+          case 'vide': return 'Aucun compte en ' + avant + ' : pas de comparaison.';
+          case 'erreur': return 'Les comptes ' + avant + ' ne sont pas chargés : pas de comparaison.';
+          default: return '';
+        }
+      });
+
+      // ---- Messages et confirmations ----
+      // showToast(titre, message, type) du site ; bandeaux dans la page s'il n'est pas chargé.
+      const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function annoncer(type, titre, texteMessage, details) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(titre, [texteMessage].concat(details || []).map(echapper).join('<br>'), type);
+        } else {
+          messages.value.push({ type: type === 'error' ? 'danger' : type, texte: texteMessage, details: details || [] });
+        }
+      }
+      const fermerMessage = (i) => { messages.value.splice(i, 1); };
+
+      // ---- Actions ----
+      async function chargerAnnee(an) {
+        if (parAnnee.value[an]) return parAnnee.value[an];
+        const json = await getApi(CONFIG.api.comptes + '?' + CONFIG.paramAnnee + '=' + encodeURIComponent(an));
+        const lu = lireComptes(json.data);
+        parAnnee.value = { ...parAnnee.value, [an]: lu.lignes };
+        if (lu.ignorees.length) {
+          annoncer('warning', 'Chargement', 'Comptes ' + an + ' : ' + lu.ignorees.length + ' ligne(s) ignorée(s).', lu.ignorees);
+        }
+        return lu.lignes;
+      }
+
+      // Charge l'exercice (et le précédent si on compare), puis l'affiche. En cas d'échec, l'affichage ne change pas.
+      async function afficher(an) {
+        occupe.value = true;
+        try {
+          const [n, n1] = await Promise.allSettled([
+            chargerAnnee(an),
+            comparer.value ? chargerAnnee(an - 1) : Promise.resolve(null)
+          ]);
+          if (n.status === 'rejected') {
+            annoncer('error', 'Chargement', 'Les comptes ' + an + " n'ont pas pu être chargés.", [n.reason.message]);
+            return false;
+          }
+          annee.value = an;
+          if (n1.status === 'rejected') {
+            annoncer('warning', 'Comparaison', 'Les comptes ' + (an - 1) + " n'ont pas pu être chargés : pas de comparaison.", [n1.reason.message]);
+          }
+          return true;
+        } finally {
+          occupe.value = false;
+        }
+      }
+      const changerAnnee = (pas) => afficher(annee.value + pas);
+      const recharger = () => afficher(annee.value);
+
+      async function basculerComparaison() {
+        comparer.value = !comparer.value;
+        const avant = annee.value - 1;
+        if (!comparer.value || parAnnee.value[avant]) return;
+        occupe.value = true;
+        try {
+          await chargerAnnee(avant);
+        } catch (e) {
+          annoncer('warning', 'Comparaison', 'Les comptes ' + avant + " n'ont pas pu être chargés : pas de comparaison.", [e.message]);
+        } finally {
+          occupe.value = false;
+        }
+      }
+
+      // ---- Initialisation ----
+      onMounted(async () => {
+        try {
+          await afficher(annee.value);
+        } finally {
+          loading.value = false;
+        }
+      });
+
+      return {
+        loading, loadingMessage, annee, comparer, occupe, messages,
+        donneesN, avecN1, peutAvancer, sections, recettes, depenses, resultat, resultatN1, deficit, legende,
+        euros, fermerMessage, changerAnnee, recharger, basculerComparaison
+      };
+    }
+  }).mount('#app');
+</script>
+<!-- END: corps -->

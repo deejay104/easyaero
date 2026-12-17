@@ -284,7 +284,7 @@ class facture_class
 			foreach($this->lignes as $i=>$v)
 			  {
 				$tmpl_pdf->assign("id_ligne", $v["id"]);
-				$tmpl_pdf->assign("designation_ligne", htmlentities($v["mouvement"],ENT_HTML5,"ISO-8859-1"));
+				$tmpl_pdf->assign("designation_ligne", htmlentities($v["poste"],ENT_HTML5,"ISO-8859-1"));
 				$tmpl_pdf->assign("comment_ligne", htmlentities($v["commentaire"],ENT_HTML5,"ISO-8859-1"));
 				$tmpl_pdf->assign("date_ligne", date("d/m/Y",strtotime($v["date_valeur"])));
 				$tmpl_pdf->assign("montant_ligne", AffMontant(round(-$v["montant"],2)));
@@ -300,7 +300,7 @@ class facture_class
 			foreach($this->reglements as $i=>$v)
 			  {
 				$tmpl_pdf->assign("id_ligne", $v["id"]);
-				$tmpl_pdf->assign("designation_ligne", htmlentities($v["mouvement"],ENT_HTML5,"ISO-8859-1"));
+				$tmpl_pdf->assign("designation_ligne", htmlentities($v["poste"],ENT_HTML5,"ISO-8859-1"));
 				$tmpl_pdf->assign("comment_ligne", htmlentities($v["commentaire"],ENT_HTML5,"ISO-8859-1"));
 				$tmpl_pdf->assign("date_ligne", date("d/m/Y",strtotime($v["date_valeur"])));
 				$tmpl_pdf->assign("montant_ligne", htmlentities(AffMontant(round($v["montant"],2)),ENT_HTML5,"ISO-8859-1"));

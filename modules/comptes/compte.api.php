@@ -31,7 +31,7 @@
 	{
 		$qs="AND (";
 		$qs.="date_valeur LIKE '%".$search["value"]."%' OR ";
-		$qs.="mouvement LIKE '%".$search["value"]."%' OR ";
+		$qs.="poste LIKE '%".$search["value"]."%' OR ";
 		$qs.="commentaire LIKE '%".$search["value"]."%' OR ";
 		$qs.="montant LIKE '%".$search["value"]."%' OR ";
 		$qs.="hash LIKE '%".$search["value"]."%'";
@@ -66,7 +66,7 @@
 //$solde=0;
 	
 	// Affiche les lignes
-	$query = "SELECT id,mid,uid,date_valeur,date_creat,mouvement,commentaire,montant,hash,pointe FROM ".$MyOpt["tbl"]."_compte WHERE ".$MyOpt["tbl"]."_compte.uid='".$id."' ".$qs." ORDER BY $order $trie, id DESC LIMIT $ts,$tl";
+	$query = "SELECT id,mid,uid,date_valeur,date_creat,poste,commentaire,montant,hash,pointe FROM ".$MyOpt["tbl"]."_compte WHERE ".$MyOpt["tbl"]."_compte.uid='".$id."' ".$qs." ORDER BY $order $trie, id DESC LIMIT $ts,$tl";
 	$sql->Query($query);
 
 // error_log($query);
@@ -87,7 +87,7 @@
 		$tabValeur[$i]["mid"]["val"]=$sql->data["mid"];
 		//$tabValeur[$i]["precedent"]["val"]=$sql->data["precedent"];
 		$tabValeur[$i]["date_creat"]["val"]=$sql->data["date_creat"];
-		$tabValeur[$i]["mouvement"]["val"]=$sql->data["mouvement"];
+		$tabValeur[$i]["poste"]["val"]=$sql->data["poste"];
 		$tabValeur[$i]["commentaire"]["val"]=$sql->data["commentaire"];
 		$tabValeur[$i]["commentaire"]["aff"]=$sql->data["commentaire"];
 		$tabValeur[$i]["line"]["val"]="<line>";
@@ -127,8 +127,8 @@
 	{
 		foreach($tabValeur as $i=>$d)
 		{
-			$tabValeur[$i]["date_valeur"]["aff"]="<a title='Créé le ".sql2date($tabValeur[$i]["date_creat"]["val"])."'>".$tabValeur[$i]["date_valeur"]["aff"]."</a>";
-			$tabValeur[$i]["mouvement"]["aff"]="<a title='".AfficheDetailMouvement($id,$d["mid"]["val"])."'>".$tabValeur[$i]["mouvement"]["val"]."</a>";
+			$tabValeur[$i]["date_valeur"]["aff"]="<span title='Créé le ".sql2date($tabValeur[$i]["date_creat"]["val"])."'>".$tabValeur[$i]["date_valeur"]["aff"]."</span>";
+			$tabValeur[$i]["poste"]["aff"]="<span title='".AfficheDetailMouvement($id,$d["mid"]["val"])."'>".$tabValeur[$i]["poste"]["val"]."</span>";
 		}
 	}
 	else
@@ -136,7 +136,7 @@
 		foreach($tabValeur as $i=>$d)
 		{
 			$tabValeur[$i]["date_valeur"]["aff"]=$tabValeur[$i]["date_valeur"]["aff"];
-			$tabValeur[$i]["mouvement"]["aff"]=$tabValeur[$i]["mouvement"]["val"];
+			$tabValeur[$i]["poste"]["aff"]=$tabValeur[$i]["poste"]["val"];
 		}
 	}
 
@@ -158,12 +158,14 @@
 			else if ($confirm["res"]=="nok")
 			{
 				$aff="<i class='mdi mdi-lock-alert' style='color:red;' title='Cette transaction ou la précédente sont altérées. ID courant:".$d["lid"]["val"]." ID précédent:".$confirm["previd"]."' /></i>";
-				$tabValeur[$i]["hash"]["aff"]="<s>".$tabValeur[$i]["hash"]["val"]."</s><br />".$confirm["hash"];
+				//$tabValeur[$i]["hash"]["aff"]="<s>".$tabValeur[$i]["hash"]["val"]."</s><br />".$confirm["hash"];
 			}
 			else if ($confirm["res"]=="mvt")
 			{
 				$aff="<i class='mdi mdi-alert' style='color:red;' title='Le mouvement n a pas un total nul. Une des transaction a pu être altérée. Mouvement ID:".$d["mid"]["val"]." Total:".$confirm["total"]."' /></i>";
-			}
+				$tabValeur[$i]["hash"]["val"]="";
+				$tabValeur[$i]["hash"]["aff"]="";
+		}
 			
 			$tabValeur[$i]["signature"]["val"]=$confirm;
 			$tabValeur[$i]["signature"]["aff"]=$aff;
@@ -175,7 +177,7 @@
 		$ret["data"][$i]=array();
 		$ret["data"][$i]["id"]=$i;
 		$ret["data"][$i]["date_valeur"]=$d["date_valeur"]["aff"];
-		$ret["data"][$i]["mouvement"]=$d["mouvement"]["aff"];
+		$ret["data"][$i]["poste"]=$d["poste"]["aff"];
 		$ret["data"][$i]["commentaire"]=$d["commentaire"]["aff"];
 		$ret["data"][$i]["montant"]=$d["montant"]["aff"];
 		$ret["data"][$i]["solde"]=($search["value"]=="") ? $d["solde"]["aff"] : "NA";
@@ -183,7 +185,7 @@
 		$ret["data"][$i]["hash"]=$d["hash"]["aff"];
 		if (GetDroit("AfficheSignatureCompte"))
 		{
-					$ret["data"][$i]["signature"]=(isset($d["signature"]["aff"])) ? $d["signature"]["aff"] : "";
+			$ret["data"][$i]["signature"]=(isset($d["signature"]["aff"])) ? $d["signature"]["aff"] : "";
 		}
 	}
 

@@ -83,7 +83,7 @@
 		  		$query.="uid='".$d["idcpt"]."', ";
 		  		$query.="tiers='".$MyOpt["uid_club"]."', ";
 		  		$query.="montant='".(-$val)."', ";
-		  		$query.="mouvement='".addslashes($d["description"])."', ";
+		  		$query.="poste='".addslashes($d["description"])."', ";
 		  		$query.="commentaire='Abonnement ".strtoupper($tabMois[date("n")])." (".$d["abonum"].")', ";
 		  		$query.="date_valeur='".$dte."', ";
 		  		$query.="dte='".date("Ym",strtotime($dte))."', ";
@@ -95,7 +95,7 @@
 		  		$query.="uid='".$MyOpt["uid_club"]."', ";
 		  		$query.="tiers='".$d["idcpt"]."', ";
 		  		$query.="montant='".$val."', ";
-		  		$query.="mouvement='".addslashes($d["description"])."', ";
+		  		$query.="poste='".addslashes($d["description"])."', ";
 		  		$query.="commentaire='Abonnement ".strtoupper($tabMois[date("n")])." (".$d["abonum"].")', ";
 		  		$query.="date_valeur='".$dte."', ";
 		  		$query.="dte='".date("Ym",strtotime($dte))."', ";

@@ -32,13 +32,14 @@
 	if ($fonc=="Enregistrer")
 	{
 		$form_numcpt=checkVar("form_numcpt","array");
+		$form_type=checkVar("form_type","array");
 		$form_description=checkVar("form_description","array");
 
 	  	foreach($form_numcpt as $id=>$num)
 	  	{
 			if ($num!="")
 			{
-				$sql->Edit("numcompte",$MyOpt["tbl"]."_numcompte",$id,array("numcpt"=>$num,"description"=>$form_description[$id]));
+				$sql->Edit("numcompte",$MyOpt["tbl"]."_numcompte",$id,array("numcpt"=>$num,"type"=>$form_type[$id],"description"=>$form_description[$id]));
 			}
 		}
 		header('Location: /admin/comptes', true, 303);
@@ -68,6 +69,7 @@
 	
 		$tmpl_x->assign("form_id", $sql->data["id"]);
 		$tmpl_x->assign("form_numcpt", $sql->data["numcpt"]);
+		$tmpl_x->assign("form_select_".$sql->data["type"],"selected" );
 		$tmpl_x->assign("form_description", $sql->data["description"]);
 		$tmpl_x->parse("corps.lst_mouvement");
 	  }

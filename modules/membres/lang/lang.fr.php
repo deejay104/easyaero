@@ -14,6 +14,7 @@
 	$tabLang["lang_license"]="Licence";
 	$tabLang["lang_allowedplane"]="Laché avions";
 	$tabLang["lang_decouvert"]="Découvert autorisé";
+	$tabLang["lang_rubrique"]="Rubrique";
 	$tabLang["lang_price"]="Tarif instructeur";
 	$tabLang["lang_summary"]="Résumé";
 	$tabLang["lang_balance"]="Solde du compte";

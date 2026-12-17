@@ -63,7 +63,7 @@
         $line=array();
 		$line["id"]=$d["id"];
 		$line["date_mouvement"]=$d["date_valeur"];
-		$line["poste"]=$d["mouvement"];
+		$line["poste"]=$d["poste"];
 		$line["fitid"]=$d["fitid"];
 		$line["commentaire"]=$d["commentaire"];
 		$line["type"]="mouvement";

@@ -47,6 +47,9 @@
 							<OPTION value="0" {chk_debiteur_0}>Tiers</OPTION>
 							<OPTION value="B" {chk_debiteur_B}>Banque</OPTION>
 							<OPTION value="C" {chk_debiteur_C}>Club</OPTION>
+							<!-- BEGIN: lst_virtuel_debiteur -->
+							<OPTION value="{form_virtual_id}" {chk_debiteur_id}>{form_virtual_name}</OPTION>
+							<!-- END: lst_virtuel_debiteur -->
 						</SELECT>
 					</TD>
 					<TD>
@@ -54,6 +57,9 @@
 							<OPTION value="0" {chk_crediteur_0}>Tiers</OPTION>
 							<OPTION value="B" {chk_crediteur_B}>Banque</OPTION>
 							<OPTION value="C" {chk_crediteur_C}>Club</OPTION>
+							<!-- BEGIN: lst_virtuel_crediteur -->
+							<OPTION value="{form_virtual_id}" {chk_crediteur_id}>{form_virtual_name}</OPTION>
+							<!-- END: lst_virtuel_crediteur -->
 						</SELECT>
 					</TD>
 					<TD>

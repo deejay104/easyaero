@@ -28,7 +28,7 @@ $tabCustom=Array
 		"uid" => Array("Type" => "int(10) unsigned", "Default" => "0", "Index" => "1", ),
 		"tiers" => Array("Type" => "int(10) unsigned", "Default" => "0", "Index" => "1", ),
 		"montant" => Array("Type" => "decimal(10,2)", "Default" => "0.00", ),
-		"mouvement" => Array("Type" => "varchar(100)", "Index" => "1", ),
+		"poste" => Array("Type" => "varchar(100)", "Index" => "1", ),
 		"commentaire" => Array("Type" => "tinytext", ),
 		"date_valeur" => Array("Type" => "date", "Default" => "0000-00-00", ),
 		"dte" => Array("Type" => "varchar(6)", "Index" => "1", ),
@@ -150,6 +150,7 @@ $tabCustom=Array
 	(
 		"id" => Array("Type" => "int(10) unsigned", "Index" => "PRIMARY", ),
 		"numcpt" => Array("Type" => "varchar(10)", "Index" => "1", ),
+		"type" => Array("Type" => "enum('recette','depense')", "Index" => "1","Default"=>"recette" ),
 		"description" => Array("Type" => "varchar(40)"),
 		"actif" => Array("Type" => "enum('oui','non')", "Default" => "oui", "Index"=>1  ),
 	),

@@ -17,6 +17,28 @@
 
 // Classe Utilisateur
 
+const RUBRIQUES_BILAN = [
+    // ---- Actif ----
+    'immobilisation'    => ['libelle' => 'Immobilisations',             'cote' => 'actif',  'section' => 'Immobilisations', 'ordre' => 10, 'saisie' => true],   // AVION F-XXXX, gros matériel
+    'stock'             => ['libelle' => 'Stocks',                      'cote' => 'actif',  'section' => 'Stocks',          'ordre' => 20, 'saisie' => true],   // carburant en cuve
+    'creance'           => ['libelle' => 'Créances',                    'cote' => 'actif',  'section' => 'Créances',        'ordre' => 30, 'saisie' => true],   // subvention à recevoir ; tiers débiteurs
+    'disponibilite'     => ['libelle' => 'Disponibilités',              'cote' => 'actif',  'section' => 'Disponibilités',  'ordre' => 40, 'saisie' => true],   // BANQUE, LIVRET, CAISSE
+
+    // ---- Passif ----
+    'fonds'             => ['libelle' => 'Fonds associatifs',           'cote' => 'passif', 'section' => 'Fonds propres',   'ordre' => 50, 'saisie' => true],   // FONDS ASSOCIATIFS
+    'reserve'           => ['libelle' => 'Réserves',                    'cote' => 'passif', 'section' => 'Fonds propres',   'ordre' => 51, 'saisie' => true],   // RÉSERVE (votée en AG)
+    'report'            => ['libelle' => 'Report à nouveau',            'cote' => 'passif', 'section' => 'Fonds propres',   'ordre' => 52, 'saisie' => true],   // CLUB, et lui seul
+    'resultat'          => ['libelle' => "Résultat de l'exercice",      'cote' => 'passif', 'section' => 'Fonds propres',   'ordre' => 53, 'saisie' => false],  // seconde ligne de CLUB
+    'provision'         => ['libelle' => 'Provisions',                  'cote' => 'passif', 'section' => 'Provisions',      'ordre' => 60, 'saisie' => true],   // PROVISION MOTEUR F-XXXX
+    'emprunt'           => ['libelle' => 'Emprunts',                    'cote' => 'passif', 'section' => 'Dettes',          'ordre' => 70, 'saisie' => true],   // EMPRUNT F-XXXX
+    'dette'             => ['libelle' => 'Autres dettes',               'cote' => 'passif', 'section' => 'Dettes',          'ordre' => 71, 'saisie' => true],   // avance reçue ; tiers créditeurs
+    'avance'            => ['libelle' => "Produits constatés d'avance", 'cote' => 'passif', 'section' => 'Dettes',          'ordre' => 72, 'saisie' => true],   // BAPTÊME
+
+    // ---- Selon le solde : créance si le compte doit au club, dette si le club lui doit ----
+    'tiers'             => ['libelle' => 'Selon le solde',              'cote' => 'signe',  'section' => '',                'ordre' => 90, 'saisie' => true],   // club partenaire, fédération ; membres et fournisseurs par défaut
+];
+
+
 class user_class extends user_core
 {
 	public $idcpt=0;
@@ -45,6 +67,7 @@ class user_class extends user_core
 		"lache" => Array("type" => "varchar","len"=>2, ),
 		"type" => Array("type" => "enum", "default" => "pilote", "index" => "1"),
 		"decouvert" => Array("type" => "number", "default" => "0", "placeholder"=>"0"),
+		"rubrique" => Array("type" => "enum", "default" => "tiers","index"=>1),
 		"tarif" => Array("type" => "number", "default" => "0", "placeholder"=>"0" ),
 		"dte_naissance" => Array("type" => "birthday", "default" => "0000-00-00", ),
 		"dte_inscription" => Array("type" => "date", "default" => "now"),
@@ -125,6 +148,13 @@ class user_class extends user_core
 		$this->data["sexe"]="NA";
 		$this->data["lache"]=array();
 
+		$this->tabList_loc["rubrique"]=array();
+		foreach(RUBRIQUES_BILAN as $k=>$d)
+		{
+			$this->tabList_loc["rubrique"]["fr"][$k]=$d["libelle"];
+			$this->tabList_loc["rubrique"]["en"][$k]=$d["libelle"];
+			$this->tabList_loc["rubrique"]["ca"][$k]=$d["libelle"];
+		}
 
 		// $this->type=array_merge($this->typeea, $this->type); 
 		$this->fields=array_merge($this->fields,$this->fields_loc); 

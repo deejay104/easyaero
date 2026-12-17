@@ -65,6 +65,10 @@
 	{
 		$tmpl_custom->parse("left.decouvert");
 	}
+	if ((GetDroit("AccesComptaMouvements")) && (GetModule("compta")))
+	{
+		$tmpl_custom->parse("left.rubrique");
+	}
 
 	if ((((GetDroit("ModifUserTarif")) || (GetMyId($id))) && (GetModule("compta"))) && (GetModule("aviation")))
 	{

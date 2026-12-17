@@ -72,16 +72,27 @@
 	}
 
 // ---- Affiche la page demandée
-	$tabcompte=array();
+	$lstcompte=array();
 	$query = "SELECT * FROM ".$MyOpt["tbl"]."_numcompte WHERE actif='oui' ORDER BY numcpt";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
 		$sql->GetRow($i);
-		$tabcompte[$sql->data["numcpt"]]=$sql->data["description"];
+		$lstcompte[$sql->data["numcpt"]]=$sql->data["description"];
 	}
 
-	  // Liste des postes
+	$lstusr=array();
+	$query = "SELECT * FROM ".$MyOpt["tbl"]."_utilisateurs AS usr WHERE actif='oui' AND virtuel='oui' ORDER BY prenom,nom";
+	$sql->Query($query);
+	for($i=0; $i<$sql->rows; $i++)
+	{ 
+		$sql->GetRow($i);
+		$lstusr[$sql->data["id"]]=$sql->data["nom"];
+	}
+
+
+
+	// Liste des postes
 	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
@@ -104,7 +115,7 @@
 
 		$tmpl_x->assign("montant_poste", $sql->data["montant"]);
 
-		foreach($tabcompte as $numcpt=>$desc)
+		foreach($lstcompte as $numcpt=>$desc)
 		{
 			$tmpl_x->assign("form_numcpt", $numcpt);
 			$tmpl_x->assign("form_compte", $numcpt."-".$desc);
@@ -115,6 +126,35 @@
 			}
 			$tmpl_x->parse("corps.lst_poste.lst_compte");
 		}
+
+		foreach($lstusr as $id=>$name)
+		{
+			$tmpl_x->assign("form_virtual_id", $id);
+			$tmpl_x->assign("form_virtual_name", strtoupper($name));
+
+			if ($sql->data["debiteur"]==$id)
+			{
+				$tmpl_x->assign("chk_debiteur_id", "selected");
+			}
+			else
+			{
+				$tmpl_x->assign("chk_debiteur_id", "");
+			}
+
+			if ($sql->data["crediteur"]==$id)
+			{
+				$tmpl_x->assign("chk_crediteur_id", "selected");
+			}
+			else
+			{
+				$tmpl_x->assign("chk_crediteur_id", "");
+			}
+
+			$tmpl_x->parse("corps.lst_poste.lst_virtuel_debiteur");
+			$tmpl_x->parse("corps.lst_poste.lst_virtuel_crediteur");
+		}
+
+
 		$tmpl_x->parse("corps.lst_poste");
 	}
 

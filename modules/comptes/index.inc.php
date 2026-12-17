@@ -76,8 +76,8 @@
 	$tabTitre["date_valeur"]["width"]=110;
 	if ($theme!="phone")
 	{
-		$tabTitre["mouvement"]["aff"]=$tabLang["lang_movement"];
-		$tabTitre["mouvement"]["width"]=350;
+		$tabTitre["poste"]["aff"]=$tabLang["lang_movement"];
+		$tabTitre["poste"]["width"]=350;
 		// $tabTitre["mouvement"]["mobile"]="no";
 		$tabTitre["commentaire"]["aff"]=$tabLang["lang_comment"];
 		$tabTitre["commentaire"]["width"]=350;

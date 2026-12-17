@@ -14,6 +14,7 @@
 	$tabLang["lang_license"]="License";
 	$tabLang["lang_allowedplane"]="Allowed plane";
 	$tabLang["lang_decouvert"]="Overdraft";
+	$tabLang["lang_rubrique"]="Section";
 	$tabLang["lang_price"]="Instructor Price";
 	$tabLang["lang_summary"]="Summary";
 	$tabLang["lang_balance"]="Account balance";
