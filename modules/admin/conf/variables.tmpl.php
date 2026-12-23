@@ -42,6 +42,11 @@ $MyOptHelp["id_PosteTransfert"]="ID du poste pour le transfert vers le compte d'
 $MyOptTmpl["id_PosteTaxeAT"]=0;
 $MyOptHelp["id_PosteTaxeAT"]="ID du poste pour les taxes d'atterrissage";
 
+// Code groupe pour les fournisseurs
+$MyOptTmpl["grp_fournisseur"]="FOU";
+$MyOptHelp["grp_fournisseur"]="Code groupe pour les fournisseurs";
+
+
 // ID poste pour les crédits de compte
 $MyOptTmpl["PosteCredite"]["virement"]=0;
 $MyOptHelp["PosteCredite"]["virement"]="ID du poste pour le crédit de son compte par virement";

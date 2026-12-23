@@ -6,16 +6,33 @@
 <!-- END: infos -->
 
 <!-- BEGIN: corps -->
+<script type="text/javascript">
+	function Recharge()
+	{
+		document.location='{path_root}/suivi/rapport?annee='+document.getElementById('form_date').value;
+	}
+
+</script>
 
 <FORM name="compte" id="compte" method="post" action="{path_root}/suivi/bilan" enctype="multipart/form-data" OnSubmit="return false;">
 
-	
 
 <div class="row">
 	<div class="col grid-margin stretch-card">
 		<div class="card">
+			<div class="card-header">	
+				<div class="form-inline">
+					Année : 
+					<SELECT id="form_date" class='form-control' style="min-width:100px!important;" name="form_date" OnChange="Recharge();">
+					<!-- BEGIN: lst_annee -->
+						<OPTION value="{dte_annee}" {chk_annee}>{dte_annee}</OPTION>
+					<!-- END: lst_annee -->
+					</SELECT>
+				</div>
+			</div>
+
 			<div class="card-body">
-			{aff_tableau}
+				{aff_tableau}
 			</div>
 		</div>
 	</div>
@@ -24,6 +41,7 @@
 <div class="row">
 	<div class="col grid-margin stretch-card">
 		<div class="card">
+			<div class="card-header">Liste des Instructeurs</div>
 			<div class="card-body">
 			{aff_instructeur}
 			</div>
@@ -35,11 +53,14 @@
 <div class="row">
 	<div class="col grid-margin stretch-card">
 		<div class="card">
+			<div class="card-header">Rapports des mouvements</div>
 			<div class="card-body">
                 Total des mouvements : {nb_mouvement}<br />
 				Total hors instruction : {nb_pilote} h<br />
 				Total instruction : {nb_instruction} h<br />
 				Total : {nb_total} h<br />
+			</div>
+			<div class="card-body">
                 {aff_activite}
 			</div>
 		</div>
@@ -49,6 +70,8 @@
 <div class="row">
 	<div class="col grid-margin stretch-card">
 		<div class="card">
+			<div class="card-header">Rapports par avion</div>
+
 			<div class="card-body">
                 {aff_avions}
 			</div>

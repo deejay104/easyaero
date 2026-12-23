@@ -10,6 +10,29 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 
+// ---- Liste des années
+	$annee=checkVar("annee","numeric");
+	if (($annee==0) || (!preg_match("/[0-9]{4}/",$annee)))
+	{
+        $annee=date("Y");
+    }
+
+	$query = "SELECT MIN(date_valeur) AS dtedeb FROM ".$MyOpt["tbl"]."_compte";
+	$res=$sql->QueryRow($query);
+
+	$dte1=date("Y",strtotime($res["dtedeb"]));
+	if ($dte1<1970)
+	  { $dte1=1970; }
+
+	for($i=$dte1; $i<=date("Y"); $i++)
+	  { 
+			$tmpl_x->assign("dte_annee", $i);
+			$tmpl_x->assign("chk_annee", ($i==$annee) ? "selected" : "") ;
+			
+			$tmpl_x->parse("corps.lst_annee");
+	  }
+
+
 // ---- Affiche les infos
 	$tabTitre=array();
 	$tabTitre["age"]["aff"]="";
@@ -54,8 +77,8 @@
     $lstusr=ListActiveUsers($sql,"std","","non");
 
     
-    $dte_deb='2025-01-01';
-    $dte_fin='2026-01-01';
+    $dte_deb=$annee.'-01-01';
+    $dte_fin=($annee+1).'-01-01';
 
     $iii=0;
 

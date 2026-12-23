@@ -39,10 +39,16 @@
                    $usr->Valid($k,$v);
                 }
                 $usr->Valid("virtuel","oui");
+                $usr->Valid("aff_mail","non");
+                $usr->Valid("aff_infos","non");
+                $usr->Valid("groupe",$MyOpt["grp_fournisseur"]);
                 $usr->Save();
 
                 $usr->Valid("idcpt",$usr->id);
                 $usr->Save();
+
+                $usr->AddGroupe($MyOpt["grp_fournisseur"]);
+
                 $result["data"][$ii]["id"]=$usr->id;
                 $result["data"][$ii]["action"]=($id>0) ? "updated" : "created";
             }

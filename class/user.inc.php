@@ -257,6 +257,8 @@ class user_class extends user_core
 	
 	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
+		global $MyOpt;
+
 		$render=$typeaff;
 		$ret=parent::aff($key,$typeaff,$formname,$render,$formid,$link);
 
@@ -266,6 +268,7 @@ class user_class extends user_core
 		{
 			$txt=$this->data[$key];
 		}
+
 		if ($render=="form")
 		{
 			if ($key=="lache")
@@ -295,7 +298,27 @@ class user_class extends user_core
 		}
 		else
 		{
-			if ($key=="lache")
+			if ($key=="nom")
+			{
+				$nom=strtoupper($this->data[$key]);
+				if ($this->TstDroit("TypeFournisseur"))
+				{
+					$ret="<i class='mdi mdi-truck mdi-compte'></i> ".$nom;	
+				}
+				else if ($this->id==$MyOpt["uid_banque"])
+				{
+					$ret="<i class='mdi mdi-bank mdi-compte'></i> ".$nom;
+				}
+				else if ($this->id==$MyOpt["uid_club"])
+				{
+					$ret="<i class='mdi mdi-airplane mdi-compte'></i> ".$nom;
+				}
+				else if ($this->id==$MyOpt["uid_system"])
+				{
+					$ret="<i class='mdi mdi-settings mdi-compte'></i> ".$nom;
+				}
+			}
+			else if ($key=="lache")
 			{
 				$ret="";
 				if (is_array($this->data[$key]))

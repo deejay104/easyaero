@@ -9,6 +9,7 @@
 $tabRoles["TypeMembre"]="Membre";
 $tabRoles["TypePilote"]="Pilote";
 $tabRoles["TypeInstructeur"]="Instructeur";
+$tabRoles["TypeFournisseur"]="Fournisseur";
 
 $tabRoles["AccesAbonnements"]="Accès à la liste des abonnements";
 $tabRoles["AccesExport"]="Accès à la page des exports";

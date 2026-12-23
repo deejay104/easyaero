@@ -38,7 +38,7 @@
 
 	if (preg_match("/[0-9]{4}/",$dte))
 	  { $annee=$dte; }
-	if (($annee=="") && (!preg_match("/[0-9]{4}/",$annee)))
+	if (($annee=="") || (!preg_match("/[0-9]{4}/",$annee)))
 	  { $annee=date("Y"); }
 	$dte=$annee;
 
