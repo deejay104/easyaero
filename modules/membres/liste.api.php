@@ -14,6 +14,7 @@
 	$limit=checkVar("limit","numeric");
 	$type=checkVar("type","varchar",20);
 	$fonc=checkVar("fonc","varchar",20);
+	$role=checkVar("role","varchar",40);
 
 	
     $lstusr=ListActiveUsers($sql,"std","",$type);
@@ -33,6 +34,11 @@
 		}
 
 		$usr = new user_class($d,$sql,false);
+
+		if (($role!="") && (!$usr->TstDroit($role)))
+		{
+			continue;
+		}
 
 		if ($crit!="")
 		{
