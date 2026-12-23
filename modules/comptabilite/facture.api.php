@@ -6,10 +6,10 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaFactures")) { FatalError("Accès non autorisé (AccesComptaFactures)"); }
+    if (!GetDroit("AccesComptaFactures")) { ApiForbiden("Forbidden access","AccesComptaFactures");  }
 
 // ---- Paramètres
     $data=checkVar("data","array");
@@ -97,6 +97,7 @@
     }
     else if ($content=="multipart/form-data")
     {
+        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
         $result["type"]="file";
 
         if ($id>0)
@@ -117,35 +118,24 @@
     }
     else if (($_SERVER['REQUEST_METHOD']=="DELETE") && ($id>0))
     {
+        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
+
         $fac=new facture_class($id,$sql);
         $fac->Delete();
         $result["status"]= 200;
     }
     else if (($_SERVER['REQUEST_METHOD']=="DELETE") && ($doc>0))
     {
+        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
+        
         $doc = new document_core($doc,$sql);
         $doc->Delete();
         $result["status"]= 200;
     }
     else if (($_SERVER['REQUEST_METHOD']=="POST") && ($id==0))
     {
+        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
 
-        /*
-        data	(1)[…]
-        0	{…}
-        avoir_de	null
-        commentaire	""
-        date_echeance	"20/01/2027"
-        date_facture	"21/12/2026"
-        fournisseur	"41"
-        lettrer	[]
-        montant	"502.20"
-        numero	"1818"
-        poste	"Avions/XX/Entretien (sans tiers)"
-        poste_id	"24"
-        reglement	null
-        ventilation	null
-        */
         $data=checkVar("data","array");
 
         if (count($data)>0)

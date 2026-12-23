@@ -4,10 +4,10 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaMouvements")) { FatalError("Accès non autorisé (AccesComptaMouvements)"); }
+    if (!GetDroit("AccesComptaMouvements")) { ApiForbiden("Forbidden access","AccesComptaMouvements");  }
 
 // ---- Paramètres
     $data=checkVar("data","array");
@@ -78,14 +78,8 @@
     }
     else if ($_SERVER['REQUEST_METHOD']=="POST")
 	{
-        /*
-        { "data": [
-        { "date_mouvement": "08/11/2026", "poste": "Énergie/Électricité hangar", "tier": "8",
-            "montant": "-96.40", "commentaire": "PRLV SEPA EDF SA HANGAR CONTRAT 4471",
-            "FITID": "2026110800001", "pointe": "P" }
-        ] }
-            */  
-        
+        if (!GetDroit("CreeMouvement")) { ApiForbiden("Forbidden access","CreeMouvement");  }
+
         $result["count"]["temp"]=0;
         $result["count"]["mouvement"]=0;
         $result["count"]["annule"]=0;

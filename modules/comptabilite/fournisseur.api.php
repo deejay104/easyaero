@@ -4,10 +4,10 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaFactures")) { FatalError("Accès non autorisé (AccesComptaFactures)"); }
+    if (!GetDroit("AccesComptaFactures")) { ApiForbiden("Forbidden access","AccesComptaFactures");  }
 
 // ---- Paramètres
     $data=checkVar("data","array");
@@ -24,6 +24,8 @@
     }
     else if ($_SERVER['REQUEST_METHOD']=="POST")
     {
+        if (!GetDroit("CreeFournisseur")) { ApiForbiden("Forbidden access","CreeFournisseur");  }
+
         $data=checkVar("data","array");
 
         if (count($data)>0)

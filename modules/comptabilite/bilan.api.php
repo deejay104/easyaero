@@ -3,10 +3,11 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaMouvements")) { FatalError("Accès non autorisé (AccesComptaMouvements)"); }
+    if (!GetDroit("AccesComptaBilan")) { ApiForbiden("Forbidden access","AccesComptaBilan");  }
+
 
 // ---- Paramètres
     $data=checkVar("data","array");

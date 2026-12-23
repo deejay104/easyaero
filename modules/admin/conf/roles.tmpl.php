@@ -133,7 +133,6 @@ $tabRoles["SupprimeFormation"]="Suppression d'un livret de progression";
 $tabRoles["AccesFormations"]="Accès à la page de suivi des formations";
 
 
-$tabRoles["CreeFacture"]="Créer une nouvelle facture";
 
 $tabRoles["CreeFamille"]="Créer une famille";
 $tabRoles["CreeNavigation"]="Créer une navigation";
@@ -143,7 +142,6 @@ $tabRoles["SupprimeUser"]="Supprimer un membre";
 $tabRoles["SupprimeMessage"]="Supprimer un message dans le module document";
 $tabRoles["SupprimeGroupe"]="Supprimer un groupe";
 
-$tabRoles["EnregistreFacture"]="Droit d'enregistrer une facture";
 
 $tabRoles["ListeVols"]="Autorise l'affichage des vols des membres";
 $tabRoles["ListeTerrains"]="Autorise l'affichage des terrains visités par les des membres";
@@ -169,11 +167,22 @@ $tabRoles["ModifParticipant"]="Ajout/Suppression de participants à une manifest
 $tabRoles["SupprimeManifestation"]="Suppression d'une manifestation";
 
 
+// Comptabilité
+$tabRoles["AfficheSignatureCompte"]="Vérifie la signature des transactions";
+$tabRoles["AfficheDetailMouvement"]="Affiche le détail d'un mouvement";
+
+
+// Facturation
 $tabRoles["ListeFactures"]="Lister l'ensemble des factures";
 $tabRoles["PayerFacture"]="Payer des factures";
 $tabRoles["FactureManips"]="Facture une manifestation";
-$tabRoles["AfficheDetailMouvement"]="Affiche le détail d'un mouvement";
-$tabRoles["AfficheSignatureCompte"]="Vérifie la signature des transactions";
+$tabRoles["EnregistreFacture"]="Droit d'enregistrer une facture";
+
+
+$tabRoles["CreeMouvement"]="Création d'un mouvement";
+$tabRoles["CreeFacture"]="Créer une nouvelle facture";
+$tabRoles["CreeFournisseur"]="Créer un fournisseur";
+
 
 // Baptèmes
 $tabRoles["CreeBapteme"]="Création d'un baptème";
