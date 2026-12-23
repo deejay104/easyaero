@@ -962,7 +962,7 @@
           };
         });
       }
-      const envoyerStatut = (tempIds, statut) => postApi(CONFIG.api.mouvement, { data: tempIds.map((id) => ({ id: id, status: statut })) });
+      const envoyerStatut = (tempIds, statut) => postApi(CONFIG.api.mouvement, { data: tempIds.map((id) => ({ mouvement_id: id, status: statut })) });
 
       async function enregistrer() {
         if (occupe.value) return;

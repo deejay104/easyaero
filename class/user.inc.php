@@ -77,6 +77,9 @@ class user_class extends user_core
 		"aff_jour" => Array("type" => "date", "default" => "0000-00-00", ),
 		"aff_msg" => Array("type" => "number", "default" => "0", ),
 		"licence" => Array("type" => "varchar", "len"=>10, "default" => "", ),
+		"poste_id" => Array("type" => "number", ),
+		"mode_reglement" => Array("type" => "enum", "default" => "virement" ),
+		"delai_paiement" => Array("type" => "number", "default"=>30),
 	);
 
 	public $tabList_loc=array(
@@ -94,6 +97,11 @@ class user_class extends user_core
 			"fr"=>array("M"=>"Masculin","F"=>"Féminin","NA"=>"Non renseigné"),
 			"en"=>array("M"=>"Male","F"=>"Female","NA"=>"Non set"),
 			"ca"=>array("M"=>"Masculin","F"=>"Féminin","NA"=>"Non renseigné"),
+		),
+		"mode_reglement"=>array(
+			"fr"=>array("virement"=>"Virement","prelevement"=>"Prélèvement","carte"=>"Carte","cheque"=>"Chèque"),
+			"en"=>array("virement"=>"Virement","prelevement"=>"Prélèvement","carte"=>"Carte","cheque"=>"Chèque"),
+			"ca"=>array("virement"=>"Virement","prelevement"=>"Prélèvement","carte"=>"Carte","cheque"=>"Chèque"),
 		),
 
 			

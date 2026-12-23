@@ -1,0 +1,1884 @@
+<!-- BEGIN: icone -->
+<!-- END: icone -->
+<!-- BEGIN: infos -->
+<!-- END: infos -->
+
+
+<!-- BEGIN: corps -->
+<script src='{%path_root%}/{%path_core%}/external/vuejs/vue.global.v3544.js'></script>
+<style>
+  [v-cloak] { display: none; }
+
+  .fa-page .card-header span { min-width: 0; }
+  .fa-page .fa-filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fa-page .fa-filtres select { width: auto; min-width: 12rem; }
+  .fa-page .fa-espace { flex: 1 1 auto; }
+  .fa-page .fa-melange { flex-basis: 100%; text-align: right; font-size: 0.8rem; }
+
+  .fa-page table.dataTable tbody td { padding: 2px 4px; vertical-align: middle; }
+  .fa-page table.dataTable thead th { padding: 4px; white-space: nowrap; }
+  .fa-page .fa-table.fa-recharge { opacity: 0.5; }
+  .fa-page .fa-coche { width: 28px; text-align: center; }
+  .fa-page .fa-tri { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+  .fa-page .fa-tri .mdi { font-size: 0.9em; }
+  .fa-page .fa-tri-inactif { opacity: 0.3; }
+  .fa-page tr.fa-cochee td { background: var(--p67-primary-light); }
+  .fa-page .fa-actions { white-space: nowrap; text-align: right; }
+  .fa-page .fa-actions .btn { padding: 0 6px; }
+  .fa-page .fa-actions a { font-size: 1.2rem; vertical-align: middle; margin-right: 4px; }
+  .fa-page .fa-petit { font-size: 0.78rem; }
+  .fa-page .fa-retard { color: var(--p67-danger); font-weight: 600; }
+  .fa-page .fa-badge-danger { background: var(--p67-danger); color: #fff; }
+  .fa-page .fa-badge-avalider { background: var(--p67-warning-soft); color: var(--p67-warning); border: 1px solid var(--p67-warning); }
+  .fa-page .fa-badge-attente { background: var(--p67-primary-light); color: var(--p67-primary); border: 1px solid var(--p67-primary-border); }
+  .fa-page .fa-total td { font-weight: 600; }
+  .fa-page .bor-large-top td { border-top: 2px solid var(--p67-primary); }
+  .fa-page .fa-alerte div { font-size: 0.85rem; }
+
+  .fa-page .fa-voile { position: fixed; inset: 0; z-index: 1060; background: rgba(0, 0, 0, 0.35);
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 5vh; }
+  .fa-page .fa-voile.fa-niveau-2 { z-index: 1070; padding-top: 9vh; }
+  .fa-page .fa-voile.fa-niveau-3 { z-index: 1080; padding-top: 12vh; }
+  .fa-page .fa-modal { width: min(820px, 96vw); max-height: 90vh; display: flex; flex-direction: column; }
+  .fa-page .fa-modal-etroit { width: min(640px, 94vw); }
+  .fa-page .fa-dialogue { width: min(540px, 92vw); }
+  .fa-page .fa-modal .modal-body { overflow-y: auto; }
+  .fa-page .modal-header .close { background: none; border: 0; font-size: 1.4rem; line-height: 1; opacity: 0.6; }
+  .fa-page .modal-header .badge { margin-left: 8px; }
+  .fa-page .modal-footer .fa-gauche { margin-right: auto; }
+  .fa-page .fa-etat { padding: 6px 10px; font-size: 0.85rem; }
+
+  .fa-page .fa-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; }
+  .fa-page .fa-large { grid-column: span 2; }
+  .fa-page .fa-pleine { grid-column: 1 / -1; }
+  @media (max-width: 700px) {
+    .fa-page .fa-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fa-page .fa-large { grid-column: 1 / -1; }
+  }
+  .fa-page .fa-champ label { display: block; font-size: 0.8rem; color: var(--p67-text-muted, var(--muted)); margin-bottom: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fa-page .fa-grille.fa-grille-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fa-page .fa-cp-ville { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 8px 12px; }
+  @media (max-width: 500px) {
+    .fa-page .fa-grille.fa-grille-2, .fa-page .fa-cp-ville { grid-template-columns: minmax(0, 1fr); }
+  }
+  .fa-page .fa-beneficiaire { font-size: 0.85rem; margin-bottom: 8px; }
+  .fa-page .fa-ligne { display: flex; gap: 4px; align-items: center; }
+  .fa-page .fa-ligne > .ra-ac, .fa-page .fa-ligne > input { flex: 1 1 auto; min-width: 0; }
+  .fa-page .fa-ligne > input[type=date] { flex: 0 0 auto; width: auto; }
+  .fa-page .fa-aide { font-size: 0.78rem; color: var(--p67-text-muted, var(--muted)); margin-top: 2px; }
+  .fa-page .fa-section { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--p67-border); }
+  .fa-page .fa-titre-section { font-weight: 600; font-size: 0.85rem; margin-bottom: 6px; }
+  .fa-page .fa-coche-ligne { display: flex; gap: 6px; align-items: center; font-weight: normal; margin: 2px 0; cursor: pointer; }
+  .fa-page .fa-lignes { margin: 14px 0 0; }
+  .fa-page .fa-lignes td:nth-child(2), .fa-page .fa-lignes th:nth-child(2) { width: 10rem; }
+  .fa-page .fa-lignes td:nth-child(3) { width: 2.5rem; }
+  .fa-page .fa-lignes .fa-total td { padding-top: 6px; font-size: 1rem; }
+  .fa-page .fa-paiement td:nth-child(4) { width: 9rem; }
+  .fa-page .fa-copie input[readonly] { background: var(--p67-primary-light); font-family: monospace; }
+  .fa-page .fa-fichier { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+  .fa-page .fa-pieces { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .fa-page .attach-pill .link-delete { visibility: hidden; cursor: pointer; margin-left: 6px; }
+  .fa-page .attach-pill:hover .link-delete, .fa-page .attach-pill:focus-within .link-delete { visibility: visible; }
+  .fa-page .fa-actions .fa-doc { font-size: 1.1rem; margin-right: 2px; }
+
+  .fa-page .ra-ac { position: relative; }
+  .fa-page .ra-ac .ui-autocomplete { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; z-index: 1100; background: #fff; border: 1px solid var(--p67-border); }
+  .fa-page .ra-ac .ui-menu-item-wrapper { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 3px 8px; cursor: pointer; }
+  .fa-page .ra-invalide { border-color: var(--p67-danger) !important; background: var(--p67-danger-soft) !important; }
+</style>
+
+<div id="app" class="fa-page" v-cloak>
+  <div v-for="(m, i) in messages" :key="'msg' + i" class="alert" :class="'alert-' + m.type">
+    <button type="button" class="close" aria-label="Fermer" @click="messages.splice(i, 1)">&times;</button>
+    {{ m.texte }}
+    <div v-for="(d, j) in m.details" :key="'md' + j">{{ d }}</div>
+  </div>
+
+  <div v-if="loading" class="card" style="padding:40px;text-align:center;color:var(--muted);">
+    <i class="mdi mdi-spin mdi-loading" style="font-size:1.5rem;color:var(--accent)"></i>
+    <div style="margin-top:8px">{{ loadingMessage }}</div>
+  </div>
+
+  <div v-else>
+    <!-- Filtres et actions -->
+    <div class="card">
+      <div class="card-body fa-filtres">
+        <select class="form-control form-control-sm" v-model="filtre.fournisseur" aria-label="Fournisseur" @change="changerFiltre">
+          <option value="">Tous les fournisseurs</option>
+          <option v-for="f in fournisseurs" :key="'fo' + f.id" :value="f.id">{{ f.affiche }}</option>
+        </select>
+        <button v-if="filtre.fournisseur" type="button" class="btn btn-sm btn-light" title="Modifier la fiche du fournisseur"
+                @click="ouvrirFiche(filtre.fournisseur, false)"><i class="mdi mdi-pencil"></i></button>
+        <select class="form-control form-control-sm" v-model="filtre.annee" aria-label="Année" @change="changerFiltre">
+          <option value="">Toutes les années</option>
+          <option v-for="a in annees" :key="'an' + a" :value="a">{{ a }}</option>
+        </select>
+        <div class="btn-group" role="group" aria-label="Factures affichées">
+          <button type="button" class="btn btn-sm" :class="filtre.ouvertes ? 'btn-primary' : 'btn-outline-primary'"
+                  @click="changerOuvertes(true)">Non soldées</button>
+          <button type="button" class="btn btn-sm" :class="filtre.ouvertes ? 'btn-outline-primary' : 'btn-primary'"
+                  @click="changerOuvertes(false)">Toutes</button>
+        </div>
+        <span class="fa-espace"></span>
+        <button type="button" class="btn btn-sm btn-outline-primary" :disabled="!peutPayer || occupe"
+                :title="peutPayer ? 'Payer les factures cochées' : 'Cocher une ou plusieurs factures validées d\'un même fournisseur'"
+                @click="ouvrirPaiementSelection">
+          <i class="mdi mdi-bank-transfer-out"></i> Payer<template v-if="selection.length"> ({{ selection.length }})</template>
+        </button>
+        <button type="button" class="btn btn-sm btn-light" :disabled="occupe" @click="ouvrirFiche(null, false)">
+          <i class="mdi mdi-account-plus"></i> Créer fournisseur
+        </button>
+        <button type="button" class="btn btn-sm btn-primary" :disabled="occupe" @click="ouvrirNouvelle">
+          <i class="mdi mdi-plus"></i> Nouvelle facture
+        </button>
+        <div v-if="selectionMelangee" class="fa-melange text-warning">
+          Les factures cochées sont de plusieurs fournisseurs : un paiement se fait pour un seul fournisseur.
+        </div>
+      </div>
+    </div>
+
+    <!-- Règlements arrivés avant leur facture -->
+    <div v-if="nonLettresAffiches.length" class="alert alert-warning fa-alerte">
+      <i class="mdi mdi-alert"></i>
+      {{ nonLettresAffiches.length }} règlement(s) sans facture : ils seront proposés à la saisie de la facture du fournisseur.
+      <div v-for="n in nonLettresAffiches" :key="'nl' + n.id">
+        {{ afficherDate(n.date) || n.dateBrute }} · {{ nomCompte(n.fournisseur) }} · {{ n.commentaire }} · {{ euros(-n.montant) }}
+      </div>
+    </div>
+
+    <!-- Liste -->
+    <div class="card">
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover dataTable no-footer fa-table" :class="{ 'fa-recharge': rechargement }">
+            <thead>
+              <tr class="t-header">
+                <th class="fa-coche">
+                  <input type="checkbox" :checked="toutCoche" :disabled="!payables.length" aria-label="Tout cocher"
+                         @change="cocherTout($event.target.checked)">
+                </th>
+                <th v-for="c in colonnes" :key="'th' + c.cle" :class="c.classe" :aria-sort="ariaTri(c.cle)">
+                  <button type="button" class="fa-tri" :title="'Trier par ' + c.titre.toLowerCase()" @click="trier(c.cle)">
+                    {{ c.titre }} <i class="mdi" :class="iconeTri(c.cle)"></i>
+                  </button>
+                </th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-if="!facturesAffichees.length">
+                <td colspan="10" class="text-center text-muted" style="padding:16px">
+                  {{ filtre.ouvertes ? 'Aucune facture à payer.' : 'Aucune facture.' }}
+                </td>
+              </tr>
+              <tr v-for="f in facturesAffichees" :key="'f' + f.id" :class="{ 'fa-cochee': estCochee(f) }">
+                <td class="fa-coche">
+                  <input type="checkbox" :checked="estCochee(f)" :disabled="!payable(f)"
+                         :aria-label="'Choisir la facture ' + f.numero" @change="cocher(f, $event.target.checked)">
+                </td>
+                <td :class="{ 'text-danger': !f.date }" :title="f.date ? '' : 'Date illisible reçue de l\'API'">
+                  {{ f.date ? afficherDate(f.date) : f.dateBrute }}
+                </td>
+                <td>{{ f.fournisseurNom }}</td>
+                <td><a href="#" @click.prevent="editer(f)">{{ f.numero || '(sans numéro)' }}</a></td>
+                <td>{{ f.poste }}</td>
+                <td class="text-right" :class="{ 'text-danger': f.montant < 0 }">{{ euros(f.montant) }}</td>
+                <td class="text-right">
+                  {{ f.reste === null ? '—' : euros(f.reste) }}
+                  <div v-if="f.enAttente" class="fa-petit text-muted" title="Règlement en attente de validation (rapprochement)">
+                    <i class="mdi mdi-clock-outline"></i> {{ euros(f.enAttente) }} en attente
+                  </div>
+                </td>
+                <td :class="{ 'fa-retard': enRetard(f), 'text-danger': f.echeanceBrute && !f.echeance }">
+                  {{ f.echeance ? afficherDate(f.echeance) : f.echeanceBrute }}
+                  <div v-if="enRetard(f)" class="fa-petit">en retard</div>
+                </td>
+                <td>
+                  <span class="badge" :class="statut(f).classe">{{ statut(f).texte }}</span>
+                  <div v-if="f.avoirDe" class="fa-petit text-muted">sur {{ numeroFacture(f.avoirDe) }}</div>
+                </td>
+                <td class="fa-actions">
+                  <a v-for="d in f.pieces" :key="'pj' + d.cle" :href="d.url" target="_blank" rel="noopener" class="fa-doc" :title="d.name"
+                     @click="d.read = true"><i class="mdi" :class="iconeDoc(d)" :style="{ color: d.color }"></i></a>
+                  <button v-if="f.statut === 'brouillon'" type="button" class="btn btn-sm btn-light" title="Valider"
+                          :disabled="occupe" @click="validerDepuisListe(f)"><i class="mdi mdi-check-bold"></i></button>
+                  <button v-if="payable(f)" type="button" class="btn btn-sm btn-light" title="Payer"
+                          :disabled="occupe" @click="ouvrirPaiement([f])"><i class="mdi mdi-bank-transfer-out"></i></button>
+                  <button type="button" class="btn btn-sm btn-light" :title="f.statut === 'brouillon' ? 'Modifier' : 'Voir'" :disabled="occupe"
+                          @click="editer(f)"><i class="mdi" :class="f.statut === 'brouillon' ? 'mdi-pencil' : 'mdi-eye'"></i></button>
+                </td>
+              </tr>
+              <tr v-if="facturesAffichees.length" class="fa-total bor-large-top">
+                <td></td>
+                <td colspan="4">Total ({{ facturesAffichees.length }} facture{{ facturesAffichees.length > 1 ? 's' : '' }})</td>
+                <td class="text-right">{{ euros(totaux.montant) }}</td>
+                <td class="text-right">
+                  {{ euros(totaux.reste) }}
+                  <div v-if="totaux.enAttente" class="fa-petit text-muted">dont {{ euros(totaux.enAttente) }} en attente</div>
+                </td>
+                <td colspan="3"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal facture -->
+  <div v-if="saisie" class="fa-voile" @click.self="fermerSaisie">
+    <div class="modal-content fa-modal" role="dialog" aria-modal="true" :aria-label="titreSaisie">
+      <div class="modal-header">
+        <span class="modal-title">{{ titreSaisie }}</span>
+        <span v-if="saisie.id" class="badge" :class="saisie.validee ? 'badge-success' : 'fa-badge-avalider'">{{ saisie.validee ? 'Validée' : 'À valider' }}</span>
+        <button type="button" class="close" aria-label="Fermer" @click="fermerSaisie">&times;</button>
+      </div>
+
+      <div class="modal-body" @input="marquerSaisie" @change="marquerSaisie">
+        <div v-if="saisie.id && saisie.validee" class="alert alert-info fa-etat">
+          Validée{{ saisie.mouvementId ? ' (mouvement n° ' + saisie.mouvementId + ')' : '' }} : seuls l'échéance, le commentaire
+          et la pièce jointe sont modifiables. Pour corriger un montant, saisir un avoir.
+        </div>
+        <div v-else-if="saisie.id && saisie.aUnMouvement" class="alert alert-light fa-etat">
+          À valider : son mouvement{{ saisie.mouvementId ? ' (n° ' + saisie.mouvementId + ')' : '' }} est en présaisie.
+          La facture reste modifiable jusqu'à sa validation.
+        </div>
+        <div v-else-if="saisie.id" class="alert alert-warning fa-etat">
+          Cette facture n'a pas de mouvement : « Enregistrer » le crée.
+        </div>
+
+        <div class="fa-grille">
+          <div class="fa-champ fa-large">
+            <label>Fournisseur *</label>
+            <div class="fa-ligne">
+              <auto-complete v-model="saisie.fournisseurNom" :options="nomsFournisseurs" placeholder="Fournisseur…" etiquette="Fournisseur"
+                             :invalide="tenteEt('fournisseur')" :desactive="occupe || !!saisie.id"
+                             @saisie="surFournisseur"></auto-complete>
+              <button v-if="!saisie.id" type="button" class="btn btn-sm btn-light" title="Créer un fournisseur" :disabled="occupe"
+                      @click="ouvrirFiche(null, true)"><i class="mdi mdi-account-plus"></i></button>
+            </div>
+            <div v-if="saisieFournisseur" class="fa-aide">
+              {{ libelleMode(saisieMode) }} · échéance à {{ delaiFournisseur }} jour{{ delaiFournisseur > 1 ? 's' : '' }}
+            </div>
+          </div>
+          <div class="fa-champ">
+            <label>N° de facture *</label>
+            <input type="text" class="form-control form-control-sm" v-model.trim="saisie.numero" aria-label="Numéro de facture"
+                   :class="{ 'ra-invalide': tenteEt('numero') }" :disabled="occupe || saisie.validee">
+          </div>
+          <div class="fa-champ">
+            <label>Type</label>
+            <div class="btn-group" role="group" aria-label="Facture ou avoir">
+              <button type="button" class="btn btn-sm" :class="saisie.avoir ? 'btn-outline-primary' : 'btn-primary'"
+                      :disabled="occupe || !!saisie.id" @click="basculerAvoir(false)">Facture</button>
+              <button type="button" class="btn btn-sm" :class="saisie.avoir ? 'btn-danger' : 'btn-outline-primary'"
+                      :disabled="occupe || !!saisie.id" @click="basculerAvoir(true)">Avoir</button>
+            </div>
+          </div>
+          <div class="fa-champ">
+            <label>Date *</label>
+            <input type="date" class="form-control form-control-sm" v-model="saisie.date" aria-label="Date de la facture"
+                   :class="{ 'ra-invalide': tenteEt('date') }" :disabled="occupe || saisie.validee" @change="surDate">
+          </div>
+          <div class="fa-champ">
+            <label>Échéance</label>
+            <input type="date" class="form-control form-control-sm" v-model="saisie.echeance" aria-label="Échéance"
+                   :class="{ 'ra-invalide': tenteEt('echeance') }" :disabled="occupe" @change="surEcheance">
+          </div>
+          <div v-if="saisie.avoir" class="fa-champ fa-large">
+            <label>Facture corrigée</label>
+            <select class="form-control form-control-sm" v-model="saisie.avoirDe" aria-label="Facture corrigée"
+                    :class="{ 'ra-invalide': tenteEt('avoirDe') }" :disabled="occupe || saisie.validee">
+              <option value="">Aucune (avoir à imputer plus tard)</option>
+              <option v-for="c in facturesCorrigeables" :key="'ac' + c.id" :value="c.id">
+                {{ c.numero }} du {{ afficherDate(c.date) }} · {{ euros(c.montant) }}{{ c.reste !== null ? ' · reste ' + euros(c.reste) : '' }}
+              </option>
+            </select>
+          </div>
+          <div class="fa-champ" :class="saisie.avoir ? 'fa-large' : 'fa-pleine'">
+            <label>Commentaire</label>
+            <input type="text" class="form-control form-control-sm" v-model="saisie.commentaire" aria-label="Commentaire" :disabled="occupe">
+          </div>
+        </div>
+
+        <!-- Lignes de la facture -->
+        <table class="table dataTable no-footer fa-lignes">
+          <thead>
+            <tr class="t-header"><th>Poste</th><th class="text-right">Montant</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="(l, i) in saisie.lignes" :key="'l' + l.cle">
+              <td>
+                <auto-complete v-model="l.poste" :options="nomsPostesCharge" placeholder="Poste…" :etiquette="'Poste de la ligne ' + (i + 1)"
+                               :invalide="tenteEt('lignePoste' + l.cle)" :desactive="occupe || saisie.validee"
+                               @saisie="surPosteLigne(l)"></auto-complete>
+              </td>
+              <td>
+                <input type="text" inputmode="decimal" class="form-control form-control-sm text-right" v-model="l.montant"
+                       :aria-label="'Montant de la ligne ' + (i + 1)" :class="{ 'ra-invalide': tenteEt('ligneMontant' + l.cle) }"
+                       :disabled="occupe || saisie.validee" @blur="normaliserLigne(l)">
+              </td>
+              <td>
+                <button v-if="saisie.lignes.length > 1 && !saisie.validee" type="button" class="btn btn-sm btn-light" title="Retirer la ligne"
+                        :disabled="occupe" @click="retirerLigne(l)"><i class="mdi mdi-delete"></i></button>
+              </td>
+            </tr>
+            <tr class="fa-total bor-large-top">
+              <td>
+                <button v-if="!saisie.validee" type="button" class="btn btn-sm btn-light" :disabled="occupe" @click="ajouterLigne">
+                  <i class="mdi mdi-plus"></i> Ajouter une ligne
+                </button>
+              </td>
+              <td class="text-right" :class="{ 'text-danger': saisie.avoir }">
+                {{ saisie.avoir ? 'Total de l\'avoir' : 'Total' }} : {{ euros(saisieTotal) }}
+              </td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Règlements passés avant la facture -->
+        <div v-if="!saisie.avoir && saisieNonLettres.length" class="fa-section">
+          <div class="fa-titre-section">Règlements déjà passés sans facture</div>
+          <label v-for="n in saisieNonLettres" :key="'snl' + n.id" class="fa-coche-ligne">
+            <input type="checkbox" :value="n.id" v-model="saisie.lettrer" :disabled="occupe" @change="surLettrage">
+            {{ afficherDate(n.date) || n.dateBrute }} · {{ n.commentaire || n.poste }} · {{ euros(-n.montant) }}
+          </label>
+          <div class="fa-aide">Les règlements cochés sont rattachés à cette facture.
+            <template v-if="saisie.lettrer.length"> Reste à payer ensuite : {{ euros(resteApresLettrage) }}.</template>
+          </div>
+        </div>
+
+        <!-- Règlement créé à la validation -->
+        <div v-if="peutCreerReglement" class="fa-section">
+          <label class="fa-coche-ligne">
+            <input type="checkbox" v-model="saisie.reglementCree" :disabled="occupe" @change="saisie.reglementTouche = true">
+            À la validation, créer le règlement en attente ({{ libelleMode(saisieMode).toLowerCase() }})
+          </label>
+          <div v-if="saisie.reglementCree" class="fa-ligne" style="margin-left:22px">
+            <span>le</span>
+            <input type="date" class="form-control form-control-sm" v-model="saisie.reglementDate" aria-label="Date du règlement"
+                   :class="{ 'ra-invalide': tenteEt('reglementDate') }" :disabled="occupe" @change="saisie.reglementDateTouchee = true">
+            <span>pour {{ euros(resteApresLettrage) }}</span>
+          </div>
+          <div class="fa-aide">
+            <template v-if="saisie.reglementCree">Le rapprochement le validera quand l'opération passera sur le relevé.</template>
+            <template v-else>Sinon, « Payer » une fois la facture validée.</template>
+          </div>
+        </div>
+
+        <!-- Règlements de la facture -->
+        <div v-if="saisie.id && saisie.reglements.length" class="fa-section">
+          <div class="fa-titre-section">Règlements de cette facture</div>
+          <table class="table dataTable no-footer">
+            <tbody>
+              <tr v-for="r in saisie.reglements" :key="r.cle">
+                <td>{{ afficherDate(r.date) || r.dateBrute }}</td>
+                <td>{{ r.commentaire || r.poste }}</td>
+                <td class="text-right">{{ euros(-r.montant) }}</td>
+                <td>
+                  <span class="badge" :class="r.type === 'temp' ? 'badge-warning' : (r.pointe ? 'badge-success' : 'badge-light')">
+                    {{ r.type === 'temp' ? 'En attente' : (r.pointe ? 'Pointé' : 'Validé') }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pièce jointe -->
+        <div class="fa-section">
+          <div v-if="saisie.pieces.length" class="fa-pieces">
+            <div v-for="d in saisie.pieces" :key="'doc' + d.cle" :id="'docid_' + d.id" class="attach-pill" :class="{ unread: !d.read }">
+              <a :href="d.url" target="_blank" rel="noopener" @click="d.read = true"><i class="mdi" :class="iconeDoc(d)" :style="{ color: d.color }"></i>{{ d.name }}</a>
+              <div v-if="d.id" class="link-delete" role="button" tabindex="0" :title="'Supprimer ' + d.name"
+                   @click="supprimerPiece(d)" @keydown.enter="supprimerPiece(d)"><i class="mdi mdi-close"></i></div>
+            </div>
+          </div>
+          <div v-if="peutAjouterPiece" class="file-input-wrapper">
+            <input type="file" id="fa-fichier" class="fa-fichier" accept="application/pdf,image/*" :disabled="occupe" @change="choisirFichier">
+            <label for="fa-fichier" class="file-input-label"><i class="mdi mdi-paperclip"></i> Pièce jointe</label>
+            <span class="file-input-name">{{ saisie.fichierNom || 'Aucun fichier (facultatif)' }}</span>
+          </div>
+        </div>
+
+        <div v-if="saisie.tente && erreursSaisieListe.length" class="alert alert-danger" style="margin-top:12px">
+          <div v-for="(e, i) in erreursSaisieListe" :key="'es' + i">{{ e }}</div>
+        </div>
+        <div v-if="saisie.erreurApi" class="alert alert-danger" style="margin-top:12px">{{ saisie.erreurApi }}</div>
+      </div>
+
+      <div class="modal-footer">
+        <button v-if="saisieSupprimable" type="button" class="btn btn-danger fa-gauche" :disabled="occupe"
+                @click="supprimerFacture"><i class="mdi mdi-delete"></i> Supprimer</button>
+        <template v-if="!saisie.validee">
+          <button type="button" class="btn btn-outline-primary" :disabled="occupe" @click="enregistrerFacture">
+            <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> Enregistrer
+          </button>
+          <button type="button" class="btn btn-primary" :disabled="occupe" title="Enregistre si besoin, puis valide le mouvement de la facture"
+                  @click="validerFacture">Valider</button>
+        </template>
+        <button v-else type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrerFacture">
+          <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> Enregistrer
+        </button>
+        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerSaisie">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal paiement -->
+  <div v-if="paiement" class="fa-voile" @click.self="fermerPaiement">
+    <div class="modal-content fa-modal fa-modal-etroit" role="dialog" aria-modal="true" aria-label="Payer">
+      <div class="modal-header">
+        <span class="modal-title">Payer · {{ paiement.fournisseurNom }}</span>
+        <button type="button" class="close" aria-label="Fermer" @click="fermerPaiement">&times;</button>
+      </div>
+
+      <div class="modal-body" @input="paiement.modifie = true">
+        <table class="table dataTable no-footer fa-paiement">
+          <thead>
+            <tr class="t-header"><th>Facture</th><th>Date</th><th class="text-right">À régler</th><th class="text-right">Montant payé</th></tr>
+          </thead>
+          <tbody>
+            <tr v-for="l in paiement.lignes" :key="'pl' + l.id">
+              <td>{{ l.numero }}</td>
+              <td>{{ afficherDate(l.date) }}</td>
+              <td class="text-right">{{ euros(l.aRegler) }}</td>
+              <td>
+                <input type="text" inputmode="decimal" class="form-control form-control-sm text-right" v-model="l.montant"
+                       :aria-label="'Montant payé pour ' + l.numero" :disabled="occupe"
+                       :class="{ 'ra-invalide': paiement.tente && erreursPaiement['ligne' + l.id] }"
+                       @input="majLibellePaiement" @blur="normaliserLigne(l)">
+              </td>
+            </tr>
+            <tr class="fa-total bor-large-top">
+              <td colspan="3">Total payé</td>
+              <td class="text-right">{{ euros(totalPaiement) }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="fa-aide">Un montant inférieur au reste enregistre un paiement partiel ; 0 retire la facture du paiement.</div>
+
+        <div class="fa-section fa-copie">
+          <div class="fa-titre-section">À reporter dans le virement</div>
+          <div class="fa-beneficiaire">
+            <i class="mdi mdi-bank"></i> Bénéficiaire : <strong>{{ paiement.fournisseurNom }}</strong>, à choisir parmi les bénéficiaires
+            de la banque en ligne. Au premier paiement, l'y ajouter avec le RIB reçu, vérifié auprès du fournisseur à son numéro habituel.
+          </div>
+          <div class="fa-grille fa-grille-2">
+            <div class="fa-champ">
+              <label>Montant</label>
+              <div class="fa-ligne">
+                <input type="text" readonly class="form-control form-control-sm text-right" :value="enSaisie(totalPaiement)" aria-label="Montant à virer"
+                       @focus="$event.target.select()">
+                <button type="button" class="btn btn-sm btn-light" title="Copier le montant" @click="copier(enSaisie(totalPaiement), 'montant')">
+                  <i class="mdi" :class="paiement.copie === 'montant' ? 'mdi-check' : 'mdi-content-copy'"></i></button>
+              </div>
+            </div>
+            <div class="fa-champ">
+              <label>Date du paiement *</label>
+              <input type="date" class="form-control form-control-sm" v-model="paiement.date" aria-label="Date du paiement"
+                     :class="{ 'ra-invalide': paiement.tente && erreursPaiement.date }" :disabled="occupe">
+            </div>
+            <div class="fa-champ fa-pleine">
+              <label>Libellé du virement</label>
+              <div class="fa-ligne">
+                <input type="text" class="form-control form-control-sm" v-model="paiement.libelle" aria-label="Libellé du virement"
+                       :class="{ 'ra-invalide': paiement.tente && erreursPaiement.libelle }" :disabled="occupe"
+                       @input="paiement.libelleTouche = true">
+                <button type="button" class="btn btn-sm btn-light" title="Copier le libellé" @click="copier(paiement.libelle, 'libelle')">
+                  <i class="mdi" :class="paiement.copie === 'libelle' ? 'mdi-check' : 'mdi-content-copy'"></i></button>
+              </div>
+              <div class="fa-aide">
+                {{ paiement.libelle.length }} caractères. Repris tel quel dans le mouvement : le rapprochement le retrouvera dans le relevé.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="paiement.tente && erreursPaiementListe.length" class="alert alert-danger" style="margin-top:10px">
+          <div v-for="(e, i) in erreursPaiementListe" :key="'ep' + i">{{ e }}</div>
+        </div>
+        <div v-if="paiement.erreurApi" class="alert alert-danger" style="margin-top:10px">{{ paiement.erreurApi }}</div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrerPaiement">
+          <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> Paiement effectué
+        </button>
+        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerPaiement">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal fiche fournisseur (peut s'ouvrir par-dessus la facture) -->
+  <div v-if="fiche" class="fa-voile fa-niveau-2" @click.self="fermerFiche">
+    <div class="modal-content fa-modal fa-modal-etroit" role="dialog" aria-modal="true" :aria-label="fiche.idcpt ? 'Fiche fournisseur' : 'Créer fournisseur'">
+      <div class="modal-header">
+        <span class="modal-title">{{ fiche.idcpt ? 'Fiche fournisseur' : 'Créer fournisseur' }}</span>
+        <button type="button" class="close" aria-label="Fermer" @click="fermerFiche">&times;</button>
+      </div>
+      <div class="modal-body" @input="fiche.modifie = true" @change="fiche.modifie = true">
+        <div class="fa-grille fa-grille-2">
+          <div class="fa-champ fa-pleine">
+            <label>Nom (raison sociale) *</label>
+            <input type="text" class="form-control form-control-sm" v-model.trim="fiche.nom" aria-label="Nom du fournisseur"
+                   :class="{ 'ra-invalide': fiche.tente && erreursFiche.nom }" :disabled="occupe">
+          </div>
+          <div class="fa-champ fa-pleine">
+            <label>Poste par défaut *</label>
+            <auto-complete v-model="fiche.poste" :options="nomsPostesCharge" placeholder="Poste de charge…" etiquette="Poste par défaut"
+                           :invalide="fiche.tente && !!erreursFiche.poste" :desactive="occupe"></auto-complete>
+          </div>
+          <div class="fa-champ">
+            <label>Mode de règlement</label>
+            <select class="form-control form-control-sm" v-model="fiche.mode" aria-label="Mode de règlement" :disabled="occupe">
+              <option v-for="(texte, code) in modes" :key="'fm' + code" :value="code">{{ texte }}</option>
+            </select>
+          </div>
+          <div class="fa-champ">
+            <label>Délai de paiement (jours)</label>
+            <input type="text" inputmode="numeric" class="form-control form-control-sm" v-model.trim="fiche.delai" aria-label="Délai de paiement en jours"
+                   :class="{ 'ra-invalide': fiche.tente && erreursFiche.delai }" :disabled="occupe">
+          </div>
+          <div class="fa-champ">
+            <label>Téléphone</label>
+            <input type="tel" class="form-control form-control-sm" v-model.trim="fiche.telephone" aria-label="Téléphone" :disabled="occupe">
+          </div>
+          <div class="fa-champ">
+            <label>E-mail</label>
+            <input type="email" class="form-control form-control-sm" v-model.trim="fiche.email" aria-label="E-mail"
+                   :class="{ 'ra-invalide': fiche.tente && erreursFiche.email }" :disabled="occupe">
+          </div>
+          <div class="fa-champ fa-pleine">
+            <label>Adresse</label>
+            <input type="text" class="form-control form-control-sm" v-model.trim="fiche.adresse" aria-label="Adresse" :disabled="occupe">
+          </div>
+          <div class="fa-pleine fa-cp-ville">
+            <div class="fa-champ">
+              <label>Code postal</label>
+              <input type="text" class="form-control form-control-sm" v-model.trim="fiche.code_postal" aria-label="Code postal" :disabled="occupe">
+            </div>
+            <div class="fa-champ">
+              <label>Ville</label>
+              <input type="text" class="form-control form-control-sm" v-model.trim="fiche.ville" aria-label="Ville" :disabled="occupe">
+            </div>
+          </div>
+        </div>
+        <div class="fa-aide">Le mode de règlement décide si le règlement est créé à la validation de la facture (prélèvement, carte)
+          ou plus tard avec « Payer » (virement, chèque).</div>
+        <div v-if="fiche.idcpt" class="fa-aide">Seuls les champs modifiés sont envoyés.</div>
+        <div v-if="fiche.tente && erreursFicheListe.length" class="alert alert-danger" style="margin-top:10px">
+          <div v-for="(e, i) in erreursFicheListe" :key="'ef' + i">{{ e }}</div>
+        </div>
+        <div v-if="fiche.erreurApi" class="alert alert-danger" style="margin-top:10px">{{ fiche.erreurApi }}</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrerFiche">
+          <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> {{ fiche.idcpt ? 'Enregistrer' : 'Créer' }}
+        </button>
+        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerFiche">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmations -->
+  <div v-if="dialogue" class="fa-voile fa-niveau-3" @click.self="fermerDialogue">
+    <div class="modal-content fa-dialogue" role="dialog" aria-modal="true" :aria-label="dialogue.titre">
+      <div class="modal-header"><span class="modal-title">{{ dialogue.titre }}</span></div>
+      <div class="modal-body">
+        <p v-for="(d, i) in dialogue.lignes" :key="'dl' + i" :class="'text-' + d.type">{{ d.texte }}</p>
+      </div>
+      <div class="modal-footer">
+        <template v-if="dialogue.boutons">
+          <button v-for="b in dialogue.boutons" :key="b.valeur" type="button" class="btn" :class="b.classe"
+                  @click="repondre(b.valeur)">{{ b.texte }}</button>
+        </template>
+        <template v-else>
+          <button type="button" class="btn" :class="dialogue.classeBouton" @click="repondre(true)">{{ dialogue.bouton }}</button>
+          <button type="button" class="btn btn-light" @click="repondre(false)">Retour</button>
+        </template>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const banque_id = '{%banque_id%}';   // compte (idcpt) de la banque, posé par le PHP
+  const club_id = '{%club_id%}';       // compte (idcpt) du club, posé par le PHP
+  const poste_id = '{%poste_id%}';     // poste « Règlement fournisseur », posé par le PHP
+
+  const { createApp, ref, computed, onMounted, onBeforeUnmount, nextTick } = Vue;
+
+  // ---- Liste de suggestions (postes, membres) ----
+  // Reprend les classes jQuery UI de default.css (ui-autocomplete, ui-menu-item…), sans jQuery.
+  // La liste est en position fixe : elle n'est pas coupée par le défilement du tableau.
+  const AutoComplete = {
+    props: {
+      modelValue: { type: String, default: '' },
+      options:    { type: Array, default: () => [] },
+      placeholder: { type: String, default: '' },
+      etiquette:  { type: String, default: '' },
+      invalide:   { type: Boolean, default: false },
+      desactive:  { type: Boolean, default: false }
+    },
+    emits: ['update:modelValue', 'saisie'],
+    setup(props, { emit }) {
+      const MAX_SUGGESTIONS = 100;
+      const uid = 'ra-ac-' + Math.random().toString(36).slice(2, 9);
+      const champ = ref(null);
+      const liste = ref(null);
+      const ouvert = ref(false);
+      const filtre = ref(false);       // vrai après une frappe : la liste suit le texte saisi
+      const actif = ref(-1);
+      const position = ref({});
+
+      const cle = (v) => String(v === null || v === undefined ? '' : v)
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+      // Tous les mots saisis doivent apparaître, dans n'importe quel ordre ; les noms qui
+      // commencent par le texte saisi (ou dont un mot commence par lui) passent en premier.
+      const suggestions = computed(() => {
+        const q = filtre.value ? cle(props.modelValue) : '';
+        if (!q) return props.options;
+        const mots = q.split(' ');
+        const debut = [];
+        const ailleurs = [];
+        props.options.forEach((o) => {
+          const k = cle(o);
+          if (!mots.every((m) => k.includes(m))) return;
+          (k.startsWith(q) || k.split(/[\s/()-]+/).some((w) => w.startsWith(mots[0])) ? debut : ailleurs).push(o);
+        });
+        return debut.concat(ailleurs).slice(0, MAX_SUGGESTIONS);
+      });
+
+      function placer() {
+        if (!champ.value) return;
+        const r = champ.value.getBoundingClientRect();
+        position.value = { position: 'fixed', top: r.bottom + 'px', left: r.left + 'px', width: Math.max(r.width, 220) + 'px' };
+      }
+      function ecouter(oui) {
+        const f = oui ? 'addEventListener' : 'removeEventListener';
+        window[f]('scroll', placer, true);
+        window[f]('resize', placer);
+      }
+      function ouvrir() {
+        if (props.desactive) return;
+        placer();
+        if (!ouvert.value) ecouter(true);
+        ouvert.value = true;
+      }
+      function fermer() {
+        if (ouvert.value) ecouter(false);
+        ouvert.value = false;
+        filtre.value = false;
+        actif.value = -1;
+      }
+      function defiler() {
+        nextTick(() => {
+          const el = liste.value && liste.value.children[actif.value];
+          if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+        });
+      }
+      function choisir(o) {
+        emit('update:modelValue', o);
+        emit('saisie');
+        fermer();
+      }
+      function surFocus() {
+        filtre.value = false;
+        ouvrir();
+        actif.value = props.options.findIndex((o) => cle(o) === cle(props.modelValue));
+        defiler();
+      }
+      function surSaisie(e) {
+        emit('update:modelValue', e.target.value);
+        emit('saisie');
+        filtre.value = true;
+        actif.value = 0;
+        ouvrir();
+      }
+      function surBlur() {
+        // « isorez matthieu » ou « matthieu isorez » tapé en entier : on garde l'écriture de la liste
+        const exact = props.options.find((o) => cle(o) === cle(props.modelValue));
+        if (exact !== undefined && exact !== props.modelValue) emit('update:modelValue', exact);
+        fermer();
+      }
+      function surTouche(e) {
+        const n = suggestions.value.length;
+        const choix = actif.value >= 0 && actif.value < n ? suggestions.value[actif.value] : null;
+        switch (e.key) {
+          case 'ArrowDown':
+            e.preventDefault();
+            if (!ouvert.value) ouvrir();
+            if (n) { actif.value = (actif.value + 1) % n; defiler(); }
+            break;
+          case 'ArrowUp':
+            e.preventDefault();
+            if (n) { actif.value = actif.value <= 0 ? n - 1 : actif.value - 1; defiler(); }
+            break;
+          case 'Enter':
+            if (ouvert.value && choix !== null) { e.preventDefault(); choisir(choix); }
+            break;
+          case 'Tab':
+            if (ouvert.value && filtre.value && choix !== null) choisir(choix);
+            break;
+          case 'Escape':
+            if (ouvert.value) { e.preventDefault(); e.stopPropagation(); fermer(); }
+            break;
+        }
+      }
+      onBeforeUnmount(() => { if (ouvert.value) ecouter(false); });
+
+      return { uid, champ, liste, ouvert, actif, position, suggestions, choisir, surFocus, surSaisie, surBlur, surTouche };
+    },
+    template: `
+      <div class="ra-ac">
+        <input ref="champ" type="text" class="form-control form-control-sm" :class="{ 'ra-invalide': invalide }"
+               :value="modelValue" :placeholder="placeholder" :aria-label="etiquette" :disabled="desactive"
+               autocomplete="off" role="combobox" aria-autocomplete="list"
+               :aria-expanded="ouvert ? 'true' : 'false'" :aria-controls="uid"
+               :aria-activedescendant="ouvert && actif >= 0 ? uid + '-' + actif : null"
+               @input="surSaisie" @focus="surFocus" @blur="surBlur" @keydown="surTouche">
+        <ul v-if="ouvert && suggestions.length" ref="liste" :id="uid" class="ui-autocomplete ui-menu" role="listbox"
+            :style="position" @mousedown.prevent>
+          <li v-for="(o, i) in suggestions" :key="o" :id="uid + '-' + i" class="ui-menu-item" role="option"
+              :aria-selected="i === actif ? 'true' : 'false'" @mousedown.prevent="choisir(o)" @mousemove="actif = i">
+            <div class="ui-menu-item-wrapper" :class="{ 'ui-state-active': i === actif }">{{ o }}</div>
+          </li>
+        </ul>
+      </div>`
+  };
+
+  createApp({
+    components: { AutoComplete },
+    setup() {
+      // ---- Réglages ----
+      const CONFIG = {
+        api: {
+          factures: '/api/v1/comptabilite/facture',
+          fournisseur: '/api/v1/comptabilite/fournisseur',
+          membres: '/api/v1/membres/liste?type=virtuel',
+          postes: '/api/v1/comptabilite/poste',
+          mouvement: '/api/v1/comptabilite/mouvement'
+        },
+        // Champs lus dans /membres/liste. Un fournisseur a fournisseur = « oui ».
+        // id : compte (idcpt, pour les mouvements) ; membre : id de l'utilisateur, envoyé pour modifier la fiche
+        champsMembres: { id: 'idcpt', membre: 'id', nom: 'name', fournisseur: 'virtuel', poste: 'poste_id', mode: 'mode_reglement', delai: 'delai_paiement' },
+        // Champs de la fiche fournisseur : nom dans la page → nom dans /membres/liste et dans le POST
+        champsFiche: { telephone: 'telephone', email: 'email', adresse: 'adresse', code_postal: 'code_postal', ville: 'ville' },
+        // id : numéro de la présaisie dans la réponse de ?fonc=presaisi
+        champsPresaisie: { id: 'mouvement_id', lignes: 'lines', date: 'date_valeur', debiteur: 'debiteur', deb: 'deb', crediteur: 'crediteur', cre: 'cre' },
+        // Champs posés sur le mouvement (table mouvement) : facture = mouvement d'une facture, paiement = paiement d'une facture
+        champsMouvement: { facture: 'facture', paiement: 'paiement' },
+        posteReglement: poste_id,        // nom (ou id) du poste des règlements
+        reglementAvecFacture: ['prelevement', 'carte'],  // modes pour lesquels le règlement est créé avec la facture
+        modes: { virement: 'Virement', prelevement: 'Prélèvement', cheque: 'Chèque', carte: 'Carte' },
+        modeParDefaut: 'virement',
+        delaiParDefaut: 30,
+        piecesMax: 1,                // pièces jointes par facture (0 = sans limite) : l'envoi se cache à la limite
+        anneesAffichees: 5,          // année suivante comprise
+        nomBanque: 'BANQUE',
+        nomClub: 'CLUB',
+        statutValider: 'debite',
+        statutAnnuler: 'annule'
+      };
+
+      // ---- Helpers API ----
+      async function getApi(path, options = {}) {
+        const multipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
+        let res;
+        try {
+          res = await fetch(path, {
+            credentials: 'same-origin',
+            ...options,
+            headers: {
+              Accept: 'application/json',
+              ...(multipart ? {} : { 'Content-Type': 'application/json' }),   // le navigateur pose lui-même celui du multipart
+              ...(options.headers || {})
+            }
+          });
+        } catch (e) {
+          throw new Error('API ' + path + ' : serveur injoignable');
+        }
+        let json = null;
+        try { json = await res.json(); } catch (e) { /* réponse vide ou non JSON */ }
+        const statut = json && json.status !== undefined && json.status !== null ? Number(json.status) : res.status;
+        if (!res.ok || statut >= 400) {
+          throw new Error((json && (json.message || json.error)) || 'API ' + path + ' : ' + res.status);
+        }
+        return json || {};
+      }
+      const postApi = (path, corps) => getApi(path, { method: 'POST', body: JSON.stringify(corps) });
+      function avecParams(path, params) {
+        const q = Object.keys(params)
+          .filter((k) => params[k] !== null && params[k] !== undefined && params[k] !== '')
+          .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
+          .join('&');
+        return q ? path + (path.includes('?') ? '&' : '?') + q : path;
+      }
+      const premier = (d) => (Array.isArray(d) ? d[0] || {} : d || {});
+
+      // ---- Outils ----
+      // Montants en centimes. lireMontant : saisie de l'utilisateur (null si vide, NaN si illisible).
+      function lireMontant(v) {
+        if (v === null || v === undefined) return null;
+        if (typeof v === 'number') return Number.isFinite(v) ? Math.round(v * 100) : NaN;
+        const t = String(v).replace(/[\s\u00a0€]/g, '').replace(',', '.');
+        if (t === '') return null;
+        if (!/^[-+]?(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(t)) return NaN;
+        return Math.round(Number(t) * 100);
+      }
+      // centimes : valeur reçue de l'API (0 si absente ou illisible)
+      function centimes(v) {
+        if (v === null || v === undefined || v === '') return 0;
+        const n = typeof v === 'number' ? v : Number(String(v).replace(/[\s\u00a0]/g, '').replace(',', '.'));
+        return Number.isFinite(n) ? Math.round(n * 100) : 0;
+      }
+      const versApi = (c) => (c / 100).toFixed(2);
+      const versNombre = (c) => Number((c / 100).toFixed(2));
+      const enSaisie = (c) => (c / 100).toFixed(2).replace('.', ',');
+      const euros = (c) => (c === null || c === undefined || Number.isNaN(c) ? '' : enSaisie(c) + ' €');
+
+      // Dates gardées en AAAA-MM-JJ, échangées en JJ/MM/AAAA
+      const deux = (n) => String(n).padStart(2, '0');
+      const isoDe = (d) => d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate());
+      const aujourdhui = () => isoDe(new Date());
+      function dateValide(a, m, j) {
+        const d = new Date(a, m - 1, j);
+        return d.getFullYear() === a && d.getMonth() === m - 1 && d.getDate() === j ? isoDe(d) : null;
+      }
+      function lireDate(v) {
+        if (v === null || v === undefined || v === '') return null;
+        if (typeof v === 'object') return v.date ? lireDate(v.date) : null;      // DateTime PHP sérialisé
+        if (typeof v === 'number') return isoDe(new Date(v < 1e12 ? v * 1000 : v));
+        const t = String(v).trim();
+        let m = t.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/);
+        if (m) return dateValide(+m[3], +m[2], +m[1]);
+        m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        if (m) return dateValide(+m[1], +m[2], +m[3]);
+        m = t.match(/^(\d{4})(\d{2})(\d{2})$/);
+        if (m) return dateValide(+m[1], +m[2], +m[3]);
+        if (/^\d{9,13}$/.test(t)) return lireDate(Number(t));
+        return null;
+      }
+      function afficherDate(iso) {
+        if (!iso) return '';
+        const p = String(iso).split('-');
+        return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(iso);
+      }
+      const versApiDate = afficherDate;
+      function ajouterJours(iso, n) {
+        if (!iso) return '';
+        const p = iso.split('-').map(Number);
+        return isoDe(new Date(p[0], p[1] - 1, p[2] + Number(n || 0)));
+      }
+
+      // Textes
+      const cle = (v) => String(v === null || v === undefined ? '' : v)
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+      const texte = (v) => (v === null || v === undefined ? '' : String(v));
+      // Libellé repris dans le virement et dans le mouvement : « NOM FACT numéro numéro… »
+      const libelleFactures = (nom, numeros, avoir) => nom + (avoir ? ' AVOIR ' : ' FACT ') + numeros.join(' ');
+
+      // ---- État global ----
+      const loading = ref(true);
+      const loadingMessage = ref('Chargement…');
+      const messages = ref([]);
+      const occupe = ref(false);
+      const rechargement = ref(false);
+
+      const postes = ref([]);        // { id, nom, affiche, debiteur, crediteur }
+      const membres = ref([]);       // comptes virtuels : { id, nom, fournisseur, posteId, mode, delai, brut }
+      const factures = ref([]);
+      const nonLettres = ref([]);    // écritures fournisseur sans facture (règlements arrivés avant la facture)
+      const filtre = ref({ fournisseur: '', annee: '', ouvertes: true });
+      const selection = ref([]);     // ids des factures cochées
+
+      const saisie = ref(null);      // modal facture
+      const paiement = ref(null);    // modal paiement
+      const fiche = ref(null);       // modal fiche fournisseur
+      const dialogue = ref(null);
+
+      const modes = CONFIG.modes;
+      const nomClub = computed(() => nomCompte(club_id));
+
+      // ---- Référentiels ----
+      // Deux entrées de même nom : « Nom (identifiant) ».
+      function distinguer(liste) {
+        const compte = {};
+        liste.forEach((e) => { compte[cle(e.nom)] = (compte[cle(e.nom)] || 0) + 1; });
+        liste.forEach((e) => { e.affiche = compte[cle(e.nom)] > 1 ? e.nom + ' (' + e.id + ')' : e.nom; });
+        return liste;
+      }
+      function lirePostes(liste) {
+        const vus = new Set();
+        const res = [];
+        (liste || []).forEach((p) => {
+          const id = texte(p.id);
+          if (!id || id === '0' || vus.has(id)) return;
+          vus.add(id);
+          res.push({ id, nom: texte(p.name).trim() || 'Poste ' + id, affiche: '', debiteur: texte(p.debiteur), crediteur: texte(p.crediteur) });
+        });
+        res.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+        return distinguer(res);
+      }
+      function lireMembres(liste) {
+        const C = CONFIG.champsMembres;
+        const vus = new Set();
+        const res = [];
+        (liste || []).forEach((m) => {
+          const id = texte(m[C.id]);
+          if (!id || id === '0' || vus.has(id)) return;
+          vus.add(id);
+          const delai = m[C.delai] === null || m[C.delai] === undefined || m[C.delai] === '' ? null : Number(m[C.delai]);
+          res.push({
+            id, membreId: texte(m[C.membre]), nom: texte(m[C.nom]).trim() || 'Compte ' + id, affiche: '',
+            fournisseur: cle(m[C.fournisseur]) === 'oui',
+            posteId: texte(m[C.poste]), mode: texte(m[C.mode]),
+            delai: Number.isFinite(delai) ? delai : null, brut: m
+          });
+        });
+        res.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+        return res;
+      }
+
+      // Fournisseurs : comptes virtuels, sauf le club et la banque
+      const fournisseurs = computed(() => distinguer(membres.value
+        .filter((m) => m.fournisseur && m.id !== texte(club_id) && m.id !== texte(banque_id))
+        .map((m) => ({ ...m }))));
+      const nomsFournisseurs = computed(() => fournisseurs.value.map((f) => f.affiche));
+      const postesCharge = computed(() => postes.value.filter((p) => p.debiteur === 'C'));
+      const nomsPostesCharge = computed(() => postesCharge.value.map((p) => p.affiche));
+      const posteReglement = computed(() => {
+        const r = cle(CONFIG.posteReglement);
+        return postes.value.find((p) => p.id === texte(CONFIG.posteReglement)) || postes.value.find((p) => cle(p.nom) === r) || null;
+      });
+
+      const compteParId = (id) => membres.value.find((m) => m.id === texte(id)) || null;
+      const fournisseurParId = (id) => fournisseurs.value.find((f) => f.id === texte(id)) || null;
+      const fournisseurParNom = (nom) => fournisseurs.value.find((f) => cle(f.affiche) === cle(nom)) || null;
+      const posteParId = (id) => postes.value.find((p) => p.id === texte(id)) || null;
+      const posteChargeParNom = (nom) => postesCharge.value.find((p) => cle(p.affiche) === cle(nom)) || null;
+      function nomCompte(id) {
+        const t = texte(id);
+        if (!t) return '';
+        if (t === texte(banque_id)) return CONFIG.nomBanque;
+        const m = compteParId(t);
+        if (m) return m.nom;
+        if (t === texte(club_id)) return CONFIG.nomClub;
+        return 'Compte ' + t;
+      }
+      const libelleMode = (code) => CONFIG.modes[code] || code || CONFIG.modes[CONFIG.modeParDefaut];
+
+      // ---- Factures ----
+      function lireFacture(f) {
+        const reste = f.reste_a_payer === null || f.reste_a_payer === undefined || f.reste_a_payer === '' ? null : centimes(f.reste_a_payer);
+        return {
+          id: texte(f.id),
+          fournisseur: texte(f.fournisseur),
+          fournisseurNom: texte(f.fournisseur_nom) || nomCompte(f.fournisseur),
+          numero: texte(f.numero),
+          date: lireDate(f.date_facture), dateBrute: texte(f.date_facture),
+          echeance: lireDate(f.date_echeance), echeanceBrute: texte(f.date_echeance),
+          poste: texte(f.poste) || (posteParId(f.poste_id) || {}).nom || '', posteId: texte(f.poste_id),
+          commentaire: texte(f.commentaire),
+          montant: centimes(f.montant),
+          avoirDe: f.avoir_de ? texte(f.avoir_de) : '',
+          reste, enAttente: centimes(f.en_attente),
+          statut: texte(f.statut),
+          mouvementId: f.mouvement_id && texte(f.mouvement_id) !== '0' ? texte(f.mouvement_id) : '',
+          pieces: lirePieces(f.piece_jointe)
+        };
+      }
+      function lireEcritureFournisseur(e, i) {
+        return {
+          cle: 'e' + texte(e.id || e.mouvement_id) + '-' + i,
+          id: texte(e.id), fournisseur: texte(e.fournisseur),
+          date: lireDate(e.date_mouvement), dateBrute: texte(e.date_mouvement),
+          poste: texte(e.poste), commentaire: texte(e.commentaire),
+          montant: centimes(e.montant), pointe: e.pointe || null,
+          type: ['temp', 'presaisi', 'brouillon'].includes(cle(e.type)) ? 'temp' : 'mouvement'     // temp : règlement en présaisie
+        };
+      }
+
+      // Pièces jointes, au format du module document : { id, url, name, read, icon, color }.
+      // Une simple URL (ancien format) est aussi lue. Adresse et couleur sont contrôlées avant l'affichage.
+      let prochainDoc = 1;
+      const urlSure = (u) => (/^\s*(javascript|data|vbscript):/i.test(texte(u)) ? '#' : texte(u) || '#');
+      const couleurSure = (c) => (/^(#[0-9a-f]{3,8}|[a-z]{3,20})$/i.test(texte(c)) ? texte(c) : '');
+      function lirePieces(v) {
+        const liste = Array.isArray(v) ? v : (v && typeof v === 'object' ? [v] : (texte(v) ? [{ url: v }] : []));
+        return liste.filter((d) => d && (d.url || d.id)).map((d) => ({
+          cle: prochainDoc++, id: texte(d.id), url: urlSure(d.url), name: texte(d.name) || 'Pièce jointe',
+          read: d.read === undefined || d.read === true || ['true', '1'].includes(texte(d.read)),
+          icon: texte(d.icon).replace(/[^\w-]/g, ''), color: couleurSure(d.color)
+        }));
+      }
+      const iconeDoc = (d) => (d.icon ? 'mdi-file-' + d.icon : 'mdi-file');
+      const STATUTS = {
+        brouillon: { texte: 'À valider', classe: 'fa-badge-avalider' },
+        a_payer: { texte: 'À payer', classe: 'badge-warning' },
+        partielle: { texte: 'Partielle', classe: 'badge-info' },
+        attente: { texte: 'Paiement en attente', classe: 'fa-badge-attente' },
+        payee: { texte: 'Payée', classe: 'badge-success' },
+        trop_paye: { texte: 'Trop payé', classe: 'fa-badge-danger' },
+        avoir: { texte: 'Avoir', classe: 'badge-secondary' }
+      };
+      const statut = (f) => STATUTS[f.statut] || { texte: f.statut || '?', classe: 'badge-light' };
+      const aRegler = (f) => (f.reste === null ? 0 : f.reste - f.enAttente);     // reste, moins les règlements en attente
+      const payable = (f) => f.statut !== 'brouillon' && f.montant > 0 && aRegler(f) > 0;
+      const enRetard = (f) => !!f.echeance && f.echeance < aujourdhui() && f.reste !== null && f.reste > 0;
+      function numeroFacture(id) {
+        const f = factures.value.find((x) => x.id === texte(id))
+          || (saisie.value ? saisie.value.facturesFournisseur.find((x) => x.id === texte(id)) : null);
+        return f ? f.numero : 'facture ' + id;
+      }
+
+      // ---- Calculs ----
+      const annees = computed(() => {
+        const a = new Date().getFullYear() + 1;
+        return Array.from({ length: CONFIG.anneesAffichees }, (x, i) => String(a - i));
+      });
+      // Tri : clic sur un en-tête (une fois croissant, une seconde fois décroissant). Sans choix : non soldées par échéance,
+      // toutes par date décroissante.
+      const colonnes = [
+        { cle: 'date', titre: 'Date' }, { cle: 'fournisseur', titre: 'Fournisseur' }, { cle: 'numero', titre: 'N° de facture' },
+        { cle: 'poste', titre: 'Poste' }, { cle: 'montant', titre: 'Montant', classe: 'text-right' },
+        { cle: 'reste', titre: 'Reste à payer', classe: 'text-right' }, { cle: 'echeance', titre: 'Échéance' }, { cle: 'statut', titre: 'Statut' }
+      ];
+      const RANG_STATUT = { brouillon: 0, trop_paye: 1, a_payer: 2, partielle: 3, attente: 4, payee: 5, avoir: 6 };
+      const VALEURS_TRI = {
+        date: (f) => f.date || '', fournisseur: (f) => f.fournisseurNom, numero: (f) => f.numero, poste: (f) => f.poste,
+        montant: (f) => f.montant, reste: (f) => (f.reste === null ? -Infinity : f.reste), echeance: (f) => f.echeance || '',
+        statut: (f) => (f.statut in RANG_STATUT ? RANG_STATUT[f.statut] : 99)
+      };
+      const tri = ref({ colonne: '', sens: 1 });
+      const comparer = (a, b) => (typeof a === 'number' && typeof b === 'number' ? a - b
+        : String(a).localeCompare(String(b), 'fr', { numeric: true, sensitivity: 'base' }));
+      function trier(colonne) {
+        tri.value = { colonne, sens: tri.value.colonne === colonne ? -tri.value.sens : 1 };
+      }
+      const iconeTri = (c) => (tri.value.colonne !== c ? 'mdi-swap-vertical fa-tri-inactif' : (tri.value.sens > 0 ? 'mdi-arrow-up' : 'mdi-arrow-down'));
+      const ariaTri = (c) => (tri.value.colonne !== c ? 'none' : (tri.value.sens > 0 ? 'ascending' : 'descending'));
+      const facturesAffichees = computed(() => {
+        const liste = factures.value.filter((f) => !filtre.value.fournisseur || f.fournisseur === filtre.value.fournisseur);
+        const parDefaut = (a, b) => (filtre.value.ouvertes
+          ? texte(a.echeance || a.date).localeCompare(texte(b.echeance || b.date))
+          : texte(b.date).localeCompare(texte(a.date))) || a.id.localeCompare(b.id, 'fr', { numeric: true });
+        const { colonne, sens } = tri.value;
+        const valeur = VALEURS_TRI[colonne];
+        return liste.slice().sort((a, b) => (valeur ? sens * comparer(valeur(a), valeur(b)) : 0) || parDefaut(a, b));
+      });
+      const totaux = computed(() => facturesAffichees.value.reduce((t, f) => ({
+        montant: t.montant + f.montant,
+        reste: t.reste + (f.reste || 0),
+        enAttente: t.enAttente + f.enAttente
+      }), { montant: 0, reste: 0, enAttente: 0 }));
+      const nonLettresAffiches = computed(() => nonLettres.value
+        .filter((n) => n.montant < 0 && (!filtre.value.fournisseur || n.fournisseur === filtre.value.fournisseur)));
+
+      // Sélection pour « Payer »
+      const payables = computed(() => facturesAffichees.value.filter(payable));
+      const facturesCochees = computed(() => selection.value.map((id) => factures.value.find((f) => f.id === id)).filter(Boolean));
+      const selectionMelangee = computed(() => new Set(facturesCochees.value.map((f) => f.fournisseur)).size > 1);
+      const peutPayer = computed(() => facturesCochees.value.length > 0 && !selectionMelangee.value && facturesCochees.value.every(payable));
+      const toutCoche = computed(() => payables.value.length > 0 && payables.value.every((f) => selection.value.includes(f.id)));
+      const estCochee = (f) => selection.value.includes(f.id);
+      function cocher(f, oui) {
+        const reste = selection.value.filter((id) => id !== f.id);
+        selection.value = oui ? reste.concat(f.id) : reste;
+      }
+      function cocherTout(oui) {
+        selection.value = oui ? payables.value.map((f) => f.id) : [];
+      }
+
+      // ---- Messages et confirmations ----
+      // showToast(titre, message, type) du site ; bandeaux dans la page s'il n'est pas chargé.
+      const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function annoncer(type, titre, texteMessage, details) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(titre, [texteMessage].concat(details || []).map(echapper).join('<br>'), type);
+        } else {
+          messages.value.push({ type: type === 'error' ? 'danger' : type, texte: texteMessage, details: details || [] });
+        }
+      }
+      const demander = (d) => new Promise((resoudre) => {
+        dialogue.value = { classeBouton: 'btn-primary', boutons: null, siFerme: false, ...d, resoudre };
+      });
+      function repondre(valeur) { const d = dialogue.value; dialogue.value = null; if (d) d.resoudre(valeur); }
+      const fermerDialogue = () => { if (dialogue.value) repondre(dialogue.value.siFerme); };
+      const abandonner = (quoi) => demander({
+        titre: 'Abandonner ?', lignes: [{ type: 'warning', texte: 'Les modifications ' + quoi + ' seront perdues.' }],
+        bouton: 'Abandonner', classeBouton: 'btn-danger'
+      });
+      async function copier(valeur, quoi) {
+        const p = paiement.value;
+        try {
+          await navigator.clipboard.writeText(valeur);
+          if (p) {
+            p.copie = quoi;
+            setTimeout(() => { if (paiement.value === p && p.copie === quoi) p.copie = ''; }, 1500);
+          }
+        } catch (e) {
+          annoncer('warning', 'Copie', 'Copie impossible ici : sélectionner le texte et le copier à la main.');
+        }
+      }
+
+      // ---- Mouvements (API des mouvements) ----
+      async function creerPresaisie(corps) {
+        const r = await postApi(avecParams(CONFIG.api.mouvement, { fonc: 'presaisi' }), { data: [corps] });
+        const id = texte(premier(r.data)[CONFIG.champsPresaisie.id]);
+        if (!id || id === '0') throw new Error('Présaisie créée sans numéro renvoyé (' + CONFIG.champsPresaisie.id + ') : la vérifier dans la page Mouvements.');
+        return id;
+      }
+      const statuerMouvement = (id, statutEnvoye) => postApi(CONFIG.api.mouvement, { data: [{ mouvement_id: id, status: statutEnvoye }] });
+      // Règlement : une ligne fournisseur par facture (champ paiement), une seule ligne banque
+      function construireReglement(fournisseurId, parts, dateIso, libelle) {
+        const reg = posteReglement.value;
+        const total = parts.reduce((t, p) => t + p.montant, 0);
+        const ventilation = {};
+        parts.forEach((p, i) => {
+          // chaque ligne fournisseur porte la facture qu'elle règle, dans le champ paiement (comme l'en-tête)
+          const ligne = { uid: fournisseurId, tiers: texte(banque_id), montant: versNombre(-p.montant), poste: reg.id };
+          ligne[CONFIG.champsMouvement.paiement] = p.facture;
+          ventilation[String(i + 1)] = ligne;
+        });
+        ventilation[String(parts.length + 1)] = { uid: texte(banque_id), tiers: fournisseurId, montant: versNombre(total), poste: reg.id };
+        const corps = {
+          date_mouvement: versApiDate(dateIso), poste: reg.nom, poste_id: reg.id, tier: fournisseurId,
+          montant: versApi(total), commentaire: libelle
+        };
+        corps[CONFIG.champsMouvement.paiement] = parts.length === 1 ? parts[0].facture : 0;   // plusieurs factures : 0, le lien est sur chaque ligne
+        corps.ventilation = ventilation;
+        return corps;
+      }
+      // Règlement proposé à la validation : selon le mode du fournisseur, daté de l'échéance (de la facture pour une carte)
+      function reglementPropose(fournisseurId, dateIso, echeanceIso, montant) {
+        const f = fournisseurParId(fournisseurId);
+        const mode = (f && f.mode) || CONFIG.modeParDefaut;
+        if (!CONFIG.reglementAvecFacture.includes(mode) || !(montant > 0)) return null;
+        return { mode, date: mode === 'carte' ? dateIso : (echeanceIso || dateIso), montant };
+      }
+
+      // ---- Chargement ----
+      async function chargerReferentiels() {
+        const [rp, rm] = await Promise.all([getApi(CONFIG.api.postes), getApi(CONFIG.api.membres)]);
+        postes.value = lirePostes(rp.data);
+        membres.value = lireMembres(rm.data);
+      }
+      async function chargerFactures() {
+        rechargement.value = true;
+        try {
+          const r = await getApi(avecParams(CONFIG.api.factures, {
+            ouvert: filtre.value.ouvertes ? 1 : '', annee: filtre.value.annee, fournisseur: filtre.value.fournisseur
+          }));
+          factures.value = (Array.isArray(r.data) ? r.data : []).map(lireFacture);
+          nonLettres.value = (Array.isArray(r.non_lettres) ? r.non_lettres : []).map(lireEcritureFournisseur);
+          selection.value = selection.value.filter((id) => factures.value.some((f) => f.id === id && payable(f)));
+          const illisibles = factures.value.filter((f) => (f.dateBrute && !f.date) || (f.echeanceBrute && !f.echeance));
+          if (illisibles.length) {
+            annoncer('warning', 'Chargement', illisibles.length + ' facture(s) avec une date illisible :',
+              illisibles.map((f) => (f.numero || f.id) + ' : « ' + (f.date ? f.echeanceBrute : f.dateBrute) + ' »'));
+          }
+        } catch (e) {
+          annoncer('error', 'Chargement', 'Les factures n\'ont pas pu être chargées.', [e.message]);
+        } finally {
+          rechargement.value = false;
+        }
+      }
+      const changerFiltre = () => chargerFactures();
+      function changerOuvertes(oui) {
+        if (filtre.value.ouvertes === oui) return;
+        filtre.value.ouvertes = oui;
+        chargerFactures();
+      }
+
+      // ---- Modal facture ----
+      let prochaineCle = 1;
+      const ligneVide = (auto) => ({ cle: prochaineCle++, poste: '', montant: '', auto: !!auto });
+      function saisieVide() {
+        return {
+          id: '', validee: false, mouvementId: '', aUnMouvement: false, signature: '',
+          fournisseurNom: '', fournisseurId: '', numero: '', date: aujourdhui(), echeance: '', echeanceTouchee: false,
+          avoir: false, avoirDe: '', commentaire: '', lignes: [ligneVide(true)],
+          lettrer: [], reglements: [], dejaRegle: 0,
+          reglementCree: false, reglementTouche: false, reglementDate: '', reglementDateTouchee: false,
+          fichier: null, fichierNom: '', pieces: [], facturesFournisseur: [],
+          tente: false, erreurApi: '', modifie: false
+        };
+      }
+      const titreSaisie = computed(() => {
+        const s = saisie.value;
+        if (!s) return '';
+        if (!s.id) return s.avoir ? 'Nouvel avoir' : 'Nouvelle facture';
+        return (s.avoir ? 'Avoir ' : 'Facture ') + s.numero + (s.fournisseurNom ? ' · ' + s.fournisseurNom : '');
+      });
+      const saisieFournisseur = computed(() => (saisie.value ? fournisseurParId(saisie.value.fournisseurId) : null));
+      const saisieMode = computed(() => (saisieFournisseur.value && saisieFournisseur.value.mode) || CONFIG.modeParDefaut);
+      const delaiFournisseur = computed(() => {
+        const f = saisieFournisseur.value;
+        return f && f.delai !== null ? f.delai : CONFIG.delaiParDefaut;
+      });
+      const saisieTotal = computed(() => (saisie.value ? saisie.value.lignes : [])
+        .reduce((t, l) => { const c = lireMontant(l.montant); return t + (c && c > 0 ? c : 0); }, 0));
+      const saisieNonLettres = computed(() => {
+        const s = saisie.value;
+        if (!s || !s.fournisseurId) return [];
+        return nonLettres.value.filter((n) => n.fournisseur === s.fournisseurId && n.montant < 0);
+      });
+      const totalLettre = computed(() => {
+        const s = saisie.value;
+        if (!s) return 0;
+        return saisieNonLettres.value.filter((n) => s.lettrer.includes(n.id)).reduce((t, n) => t - n.montant, 0);
+      });
+      const resteApresLettrage = computed(() => saisieTotal.value - (saisie.value ? saisie.value.dejaRegle : 0) - totalLettre.value);
+      const peutCreerReglement = computed(() => {
+        const s = saisie.value;
+        return !!s && !s.validee && !s.avoir && saisieTotal.value > 0 && resteApresLettrage.value > 0;
+      });
+      const facturesCorrigeables = computed(() => (saisie.value ? saisie.value.facturesFournisseur : [])
+        .filter((f) => f.montant > 0 && f.statut !== 'brouillon' && f.id !== saisie.value.id));
+      const saisieSupprimable = computed(() => !!saisie.value && !!saisie.value.id && !saisie.value.validee && saisie.value.reglements.length === 0);
+
+      const erreursSaisie = computed(() => {
+        const s = saisie.value;
+        const e = {};
+        if (!s) return e;
+        if (!s.fournisseurId) e.fournisseur = s.fournisseurNom ? 'Fournisseur inconnu : « ' + s.fournisseurNom + ' ».' : 'Choisir le fournisseur.';
+        if (!s.numero) e.numero = 'Saisir le numéro de la facture.';
+        if (!s.date) e.date = 'Saisir la date de la facture.';
+        if (s.echeance && s.date && s.echeance < s.date) e.echeance = 'L\'échéance est antérieure à la date de la facture.';
+        if (!s.validee) {
+          s.lignes.forEach((l, i) => {
+            const c = lireMontant(l.montant);
+            if (!l.poste) e['lignePoste' + l.cle] = 'Ligne ' + (i + 1) + ' : choisir le poste.';
+            else if (!posteChargeParNom(l.poste)) e['lignePoste' + l.cle] = 'Ligne ' + (i + 1) + ' : poste inconnu ou qui n\'est pas une charge (« ' + l.poste + ' »).';
+            if (c === null) e['ligneMontant' + l.cle] = 'Ligne ' + (i + 1) + ' : saisir le montant.';
+            else if (Number.isNaN(c) || c <= 0) e['ligneMontant' + l.cle] = 'Ligne ' + (i + 1) + ' : montant illisible ou négatif (« ' + l.montant + ' »).';
+          });
+          if (s.avoir && s.avoirDe) {
+            const c = facturesCorrigeables.value.find((f) => f.id === s.avoirDe);
+            if (c && c.reste !== null && saisieTotal.value > c.reste) e.avoirDe = 'L\'avoir dépasse le reste à payer de la facture ' + c.numero + ' (' + euros(c.reste) + ').';
+          }
+        }
+        if (!s.avoir && resteApresLettrage.value < 0) e.lettrer = 'Les règlements rattachés dépassent le montant de la facture.';
+        if (peutCreerReglement.value && s.reglementCree && !s.reglementDate) e.reglementDate = 'Saisir la date du règlement.';
+        if (!(Number(club_id) > 0)) e.club = 'Compte du club non défini (club_id) : enregistrement impossible.';
+        if (s.id && !s.validee && s.aUnMouvement && !s.mouvementId) {
+          e.mouvement = 'L\'API ne donne pas le numéro du mouvement de cette facture (mouvement_id) : impossible de la modifier ou de la valider sans créer un second mouvement.';
+        }
+        return e;
+      });
+      const erreursSaisieListe = computed(() => Object.values(erreursSaisie.value));
+      const tenteEt = (champ) => !!(saisie.value && saisie.value.tente && erreursSaisie.value[champ]);
+
+      function marquerSaisie() { if (saisie.value) saisie.value.modifie = true; }
+      function echeanceParDefaut(s) { return s.date ? ajouterJours(s.date, delaiFournisseur.value) : ''; }
+      function majReglement(s) {
+        if (s.validee) return;
+        if (!s.reglementTouche) s.reglementCree = CONFIG.reglementAvecFacture.includes(saisieMode.value);
+        if (!s.reglementDateTouchee) s.reglementDate = saisieMode.value === 'carte' ? s.date : (s.echeance || s.date);
+      }
+      async function chargerFacturesFournisseur() {
+        const s = saisie.value;
+        if (!s || !s.fournisseurId) return;
+        const id = s.fournisseurId;
+        try {
+          const r = await getApi(avecParams(CONFIG.api.factures, { fournisseur: id }));
+          if (saisie.value === s && s.fournisseurId === id) s.facturesFournisseur = (Array.isArray(r.data) ? r.data : []).map(lireFacture);
+        } catch (e) {
+          annoncer('error', 'Chargement', 'Les factures du fournisseur n\'ont pas pu être chargées.', [e.message]);
+        }
+      }
+      function surFournisseur() {
+        const s = saisie.value;
+        if (!s) return;
+        s.modifie = true;
+        const f = fournisseurParNom(s.fournisseurNom);
+        const id = f ? f.id : '';
+        if (id === s.fournisseurId) return;
+        s.fournisseurId = id;
+        s.lettrer = [];
+        s.avoirDe = '';
+        s.facturesFournisseur = [];
+        if (!f) return;
+        // Le poste par défaut du fournisseur remplit la première ligne, si elle est vide ou déjà remplie ainsi
+        const p = posteParId(f.posteId);
+        const l = s.lignes[0];
+        if (p && p.debiteur === 'C' && l && (l.auto || !l.poste)) { l.poste = p.affiche; l.auto = true; }
+        if (!s.echeanceTouchee) s.echeance = echeanceParDefaut(s);
+        majReglement(s);
+        if (s.avoir) chargerFacturesFournisseur();
+      }
+      function surPosteLigne(l) { l.auto = false; marquerSaisie(); }
+      function surDate() {
+        const s = saisie.value;
+        if (!s) return;
+        if (!s.echeanceTouchee && s.fournisseurId) s.echeance = echeanceParDefaut(s);
+        majReglement(s);
+      }
+      function surEcheance() {
+        const s = saisie.value;
+        if (!s) return;
+        s.echeanceTouchee = !!s.echeance;
+        if (!s.echeance && s.fournisseurId) s.echeance = echeanceParDefaut(s);
+        majReglement(s);
+      }
+      function normaliserLigne(l) {
+        const c = lireMontant(l.montant);
+        if (c !== null && !Number.isNaN(c)) l.montant = enSaisie(c);
+      }
+      function basculerAvoir(oui) {
+        const s = saisie.value;
+        if (!s || s.avoir === oui) return;
+        s.avoir = oui;
+        s.modifie = true;
+        s.avoirDe = '';
+        s.lettrer = [];
+        s.reglementTouche = false;
+        majReglement(s);
+        if (oui) chargerFacturesFournisseur();
+      }
+      function surLettrage() {
+        const s = saisie.value;
+        if (s && !s.reglementTouche && resteApresLettrage.value <= 0) s.reglementCree = false;
+      }
+      function ajouterLigne() {
+        const s = saisie.value;
+        if (s) { s.lignes.push(ligneVide(false)); s.modifie = true; }
+      }
+      function retirerLigne(l) {
+        const s = saisie.value;
+        if (s && s.lignes.length > 1) { s.lignes = s.lignes.filter((x) => x !== l); s.modifie = true; }
+      }
+      const peutAjouterPiece = computed(() => !!saisie.value && (!CONFIG.piecesMax || saisie.value.pieces.length < CONFIG.piecesMax));
+      // Suppression d'une pièce jointe : DELETE ?doc=, sans id (jamais confondu avec la suppression de la facture)
+      async function supprimerPiece(d) {
+        const s = saisie.value;
+        if (!s || occupe.value || !d.id) return;
+        const ok = await demander({
+          titre: 'Supprimer la pièce jointe', lignes: [{ type: 'warning', texte: d.name + ' sera supprimée.' }],
+          bouton: 'Supprimer', classeBouton: 'btn-danger'
+        });
+        if (!ok) return;
+        occupe.value = true;
+        try {
+          await getApi(avecParams(CONFIG.api.factures, { doc: d.id, facture: s.id }), { method: 'DELETE' });
+          s.pieces = s.pieces.filter((x) => x.id !== d.id);
+          annoncer('success', 'Pièce jointe', d.name + ' supprimée.');
+          chargerFactures();
+        } catch (e) {
+          annoncer('error', 'Pièce jointe', 'La pièce jointe n\'a pas été supprimée.', [e.message]);
+        } finally {
+          occupe.value = false;
+        }
+      }
+      function choisirFichier(e) {
+        const s = saisie.value;
+        const f = e.target.files && e.target.files[0];
+        if (!s) return;
+        s.fichier = f || null;
+        s.fichierNom = f ? f.name : '';
+      }
+
+      function ouvrirNouvelle() {
+        const s = saisieVide();
+        if (filtre.value.fournisseur) {
+          const f = fournisseurParId(filtre.value.fournisseur);
+          if (f) s.fournisseurNom = f.affiche;
+        }
+        saisie.value = s;
+        if (s.fournisseurNom) surFournisseur();
+        saisie.value.modifie = false;
+      }
+
+      // Ce qui part dans le mouvement : s'il n'a pas changé, le mouvement en présaisie est gardé
+      const signatureMouvement = (s) => JSON.stringify([s.fournisseurId, s.date, s.avoir, s.numero, s.commentaire,
+        s.lignes.map((l) => [cle(l.poste), lireMontant(l.montant)])]);
+
+      async function editer(f) {
+        if (occupe.value) return;
+        occupe.value = true;
+        try {
+          const r = await getApi(avecParams(CONFIG.api.factures, { id: f.id }));
+          const d = premier(r.data);
+          if (!d.id) throw new Error('Facture ' + f.id + ' introuvable.');
+          const x = lireFacture(d);
+          const fo = fournisseurParId(x.fournisseur);
+          const s = saisieVide();
+          Object.assign(s, {
+            id: x.id, validee: x.statut !== 'brouillon' && f.statut !== 'brouillon', mouvementId: x.mouvementId || texte(f.mouvementId),
+            fournisseurId: x.fournisseur, fournisseurNom: fo ? fo.affiche : x.fournisseurNom,
+            numero: x.numero, date: x.date || '', echeance: x.echeance || '', echeanceTouchee: true,
+            avoir: x.montant < 0, avoirDe: x.avoirDe, commentaire: x.commentaire, pieces: x.pieces
+          });
+          // Lignes : les écritures du CLUB dans le mouvement de la facture ; à défaut, le poste et le montant de l'en-tête.
+          // « lines » et « reglements » sont lus à côté de data (format des mouvements) ou dans data.
+          const ecritures = [];
+          const parcourir = (l) => { if (Array.isArray(l)) l.forEach(parcourir); else if (l && typeof l === 'object') ecritures.push(l); };
+          parcourir(d[CONFIG.champsPresaisie.lignes] || r[CONFIG.champsPresaisie.lignes] || []);
+          const club = ecritures.filter((e) => texte(e[CONFIG.champsPresaisie.deb]) === texte(club_id));
+          const idEcrit = ecritures.map((e) => texte(e.mouvement_id)).find((v) => v && v !== '0');
+          if (!s.mouvementId && idEcrit) s.mouvementId = idEcrit;
+          s.aUnMouvement = !!s.mouvementId || ecritures.length > 0;
+          // La ligne du poste principal (celui de l'en-tête) passe en premier : il le reste au prochain enregistrement
+          const iPrincipal = club.findIndex((e) => texte(e.poste_id) === x.posteId);
+          if (iPrincipal > 0) club.unshift(club.splice(iPrincipal, 1)[0]);
+          s.lignes = (club.length ? club.map((e) => ({ poste: e.poste_id, nom: e.poste, montant: e.montant })) : [{ poste: x.posteId, nom: x.poste, montant: x.montant / 100 }])
+            .map((e) => ({ cle: prochaineCle++, poste: (posteParId(e.poste) || {}).affiche || texte(e.nom), montant: enSaisie(Math.abs(centimes(e.montant))), auto: false }));
+          const reglements = d.reglements || r.reglements;
+          s.reglements = (Array.isArray(reglements) ? reglements : []).map(lireEcritureFournisseur);
+          s.dejaRegle = s.reglements.filter((g) => g.type !== 'temp').reduce((t, g) => t - g.montant, 0);
+          s.signature = s.mouvementId ? signatureMouvement(s) : '';
+          saisie.value = s;
+          majReglement(saisie.value);
+          if (s.avoir) chargerFacturesFournisseur();
+        } catch (e) {
+          annoncer('error', 'Chargement', 'La facture n\'a pas pu être ouverte.', [e.message]);
+        } finally {
+          occupe.value = false;
+        }
+      }
+
+      // Appel 1 : la facture (en-tête)
+      function construireEntete(s) {
+        const principal = posteChargeParNom(s.lignes[0].poste) || posteParId((factures.value.find((f) => f.id === s.id) || {}).posteId) || {};
+        const entete = {
+          fournisseur: s.fournisseurId, numero: s.numero,
+          date_facture: versApiDate(s.date), date_echeance: versApiDate(s.echeance),
+          poste: principal.nom || '', poste_id: principal.id || '',
+          montant: versApi((s.avoir ? -1 : 1) * saisieTotal.value),
+          avoir_de: s.avoir && s.avoirDe ? s.avoirDe : null,
+          commentaire: s.commentaire
+        };
+        if (s.id) entete.id = s.id;
+        return entete;
+      }
+      // Appel 2 : le mouvement CLUB → fournisseur, en présaisie. Une écriture CLUB par ligne, une seule écriture fournisseur
+      // pour le total, lettrée sur la facture, sur le poste de la première ligne. « facture » au niveau du mouvement :
+      // c'est le mouvement de cette facture (l'API y retrouve ses lignes et son état).
+      function construireMouvement(s) {
+        const signe = s.avoir ? -1 : 1;
+        const lignes = s.lignes.map((l) => ({ poste: posteChargeParNom(l.poste), montant: lireMontant(l.montant) }));
+        const principal = lignes[0].poste;
+        const total = saisieTotal.value;
+        const ventilation = {};
+        lignes.forEach((l, i) => {
+          ventilation[String(i + 1)] = { uid: texte(club_id), tiers: s.fournisseurId, montant: versNombre(-signe * l.montant), poste: l.poste.id };
+        });
+        ventilation[String(lignes.length + 1)] = { uid: s.fournisseurId, tiers: texte(club_id), montant: versNombre(signe * total), poste: principal.id, facture: s.id };
+        const nom = saisieFournisseur.value ? saisieFournisseur.value.nom : s.fournisseurNom;
+        const corps = {
+          date_mouvement: versApiDate(s.date), poste: principal.nom, poste_id: principal.id, tier: s.fournisseurId,
+          montant: versApi(signe * total),
+          commentaire: libelleFactures(nom, [s.numero], s.avoir) + (s.commentaire ? ' - ' + s.commentaire : '')
+        };
+        corps[CONFIG.champsMouvement.facture] = s.id;
+        corps.ventilation = ventilation;
+        return corps;
+      }
+
+      const enregistrerFacture = () => sauvegarder(false);
+      const validerFacture = () => sauvegarder(true);
+      const MESSAGES_ETAPE = {
+        facture: 'La facture n\'a pas été enregistrée.',
+        mouvement: 'La facture est enregistrée, mais pas son mouvement : cliquer à nouveau sur « Enregistrer ».',
+        lettrage: 'La facture est enregistrée, mais les règlements cochés n\'y ont pas été rattachés.',
+        validation: 'La facture est enregistrée, mais pas validée.'
+      };
+      async function sauvegarder(valider) {
+        const s = saisie.value;
+        if (!s || occupe.value) return;
+        s.tente = true;
+        s.erreurApi = '';
+        if (erreursSaisieListe.value.length) return;
+        const nom = saisieFournisseur.value ? saisieFournisseur.value.nom : s.fournisseurNom;
+        const reglement = valider && peutCreerReglement.value && s.reglementCree
+          ? { date: s.reglementDate, montant: resteApresLettrage.value } : null;
+        if (valider) {
+          const lignes = [{ type: 'warning', texte: 'Une fois validée, ' + (s.avoir ? 'l\'avoir' : 'la facture') + ' ne sera plus modifiable : une correction passera par un avoir.' }];
+          if (reglement) lignes.push({ type: 'info', texte: 'Le règlement en attente de ' + euros(reglement.montant) + ' le ' + afficherDate(reglement.date) + ' sera créé.' });
+          const ok = await demander({ titre: 'Valider ' + (s.avoir ? 'l\'avoir ' : 'la facture ') + s.numero, lignes, bouton: 'Valider' });
+          if (!ok) return;
+        }
+        occupe.value = true;
+        const details = [];
+        let etape = 'facture';
+        try {
+          const r = await postApi(CONFIG.api.factures, { data: [construireEntete(s)] });
+          if (!s.id) s.id = texte(premier(r.data).id);
+          if (!s.id) throw new Error('L\'API n\'a pas renvoyé l\'identifiant de la facture.');
+          if (!s.validee) {
+            const signature = signatureMouvement(s);
+            if (!s.mouvementId || signature !== s.signature) {
+              etape = 'mouvement';
+              if (s.mouvementId) {
+                await statuerMouvement(s.mouvementId, CONFIG.statutAnnuler);
+                s.mouvementId = '';
+                s.aUnMouvement = false;
+              }
+              s.mouvementId = await creerPresaisie(construireMouvement(s));
+              s.aUnMouvement = true;
+              s.signature = signature;
+            }
+          }
+          if (s.lettrer.length) {
+            etape = 'lettrage';
+            const lettre = totalLettre.value;
+            await postApi(avecParams(CONFIG.api.factures, { fonc: 'lettrer' }), { data: s.lettrer.map((id) => ({ ecriture_id: id, facture: s.id })) });
+            details.push(s.lettrer.length + ' règlement(s) rattaché(s).');
+            s.dejaRegle += lettre;
+            s.lettrer = [];
+          }
+          if (valider) {
+            etape = 'validation';
+            await statuerMouvement(s.mouvementId, CONFIG.statutValider);
+            s.validee = true;
+          }
+        } catch (e) {
+          occupe.value = false;
+          s.erreurApi = MESSAGES_ETAPE[etape] + ' ' + e.message;
+          annoncer('error', 'Enregistrement', MESSAGES_ETAPE[etape], [e.message]);
+          if (s.id) chargerFactures();
+          return;
+        }
+        // Suites qui ne bloquent pas : pièce jointe, règlement en attente
+        if (s.fichier) {
+          try {
+            const fd = new FormData();
+            fd.append('fichier', s.fichier);
+            await getApi(avecParams(CONFIG.api.factures, { id: s.id }), { method: 'POST', body: fd });
+            details.push('Pièce jointe enregistrée.');
+          } catch (e) {
+            annoncer('warning', 'Pièce jointe', 'La facture est enregistrée, mais pas sa pièce jointe.', [e.message]);
+          }
+        }
+        if (reglement) {
+          try {
+            await creerPresaisie(construireReglement(s.fournisseurId, [{ facture: s.id, montant: reglement.montant }], reglement.date, libelleFactures(nom, [s.numero])));
+            details.push('Règlement en attente de ' + euros(reglement.montant) + ' le ' + afficherDate(reglement.date) + '.');
+          } catch (e) {
+            annoncer('warning', 'Règlement', 'La facture est validée, mais son règlement en attente n\'a pas été créé : utiliser « Payer ».', [e.message]);
+          }
+        }
+        const quoi = (s.avoir ? 'Avoir ' : 'Facture ') + s.numero;
+        annoncer('success', valider ? 'Validation' : 'Enregistrement', quoi + (valider ? ' validé(e).' : (s.validee ? ' enregistré(e).' : ' enregistré(e), à valider.')), details);
+        saisie.value = null;
+        occupe.value = false;
+        await chargerFactures();
+      }
+
+      async function validerDepuisListe(f) {
+        if (occupe.value) return;
+        if (!f.mouvementId) {
+          annoncer('warning', 'Validation', 'La facture ' + f.numero + ' n\'a pas de mouvement : l\'ouvrir et l\'enregistrer.');
+          return;
+        }
+        const fo = fournisseurParId(f.fournisseur);
+        const reglement = f.montant > 0 ? reglementPropose(f.fournisseur, f.date, f.echeance, aRegler(f)) : null;
+        const lignes = [{ type: 'warning', texte: 'Une fois validée, la facture ne sera plus modifiable : une correction passera par un avoir.' }];
+        if (reglement) lignes.push({ type: 'info', texte: 'Le règlement en attente (' + libelleMode(reglement.mode).toLowerCase() + ') de ' + euros(reglement.montant) + ' le ' + afficherDate(reglement.date) + ' sera créé.' });
+        if (!(await demander({ titre: 'Valider ' + (f.montant < 0 ? 'l\'avoir ' : 'la facture ') + f.numero, lignes, bouton: 'Valider' }))) return;
+        occupe.value = true;
+        try {
+          await statuerMouvement(f.mouvementId, CONFIG.statutValider);
+        } catch (e) {
+          annoncer('error', 'Validation', 'La facture ' + f.numero + ' n\'a pas été validée.', [e.message]);
+          occupe.value = false;
+          return;
+        }
+        const details = [];
+        if (reglement) {
+          try {
+            await creerPresaisie(construireReglement(f.fournisseur, [{ facture: f.id, montant: reglement.montant }], reglement.date,
+              libelleFactures(fo ? fo.nom : f.fournisseurNom, [f.numero])));
+            details.push('Règlement en attente de ' + euros(reglement.montant) + ' le ' + afficherDate(reglement.date) + '.');
+          } catch (e) {
+            annoncer('warning', 'Règlement', 'La facture est validée, mais son règlement en attente n\'a pas été créé : utiliser « Payer ».', [e.message]);
+          }
+        }
+        annoncer('success', 'Validation', (f.montant < 0 ? 'Avoir ' : 'Facture ') + f.numero + ' validé(e).', details);
+        occupe.value = false;
+        await chargerFactures();
+      }
+
+      async function supprimerFacture() {
+        const s = saisie.value;
+        if (!s || occupe.value || !saisieSupprimable.value) return;
+        const ok = await demander({
+          titre: 'Supprimer ' + (s.avoir ? 'l\'avoir' : 'la facture') + ' ' + s.numero,
+          lignes: [{ type: 'warning', texte: 'La facture et son mouvement en présaisie seront supprimés.' }],
+          bouton: 'Supprimer', classeBouton: 'btn-danger'
+        });
+        if (!ok) return;
+        occupe.value = true;
+        try {
+          if (s.mouvementId) {
+            await statuerMouvement(s.mouvementId, CONFIG.statutAnnuler);
+            s.mouvementId = '';
+            s.aUnMouvement = false;
+            s.signature = '';
+          }
+          await getApi(avecParams(CONFIG.api.factures, { id: s.id }), { method: 'DELETE' });
+        } catch (e) {
+          s.erreurApi = 'La facture n\'a pas été supprimée. ' + e.message;
+          annoncer('error', 'Suppression', 'La facture n\'a pas été supprimée.', [e.message]);
+          occupe.value = false;
+          return;
+        }
+        annoncer('success', 'Suppression', (s.avoir ? 'Avoir ' : 'Facture ') + s.numero + ' supprimé(e).');
+        saisie.value = null;
+        occupe.value = false;
+        await chargerFactures();
+      }
+      async function fermerSaisie() {
+        const s = saisie.value;
+        if (!s || occupe.value || fiche.value) return;
+        if (s.modifie && !(await abandonner('de la facture'))) return;
+        saisie.value = null;
+      }
+
+      // ---- Modal paiement ----
+      function ouvrirPaiementSelection() {
+        if (peutPayer.value) ouvrirPaiement(facturesCochees.value);
+      }
+      function ouvrirPaiement(liste) {
+        if (!liste.length || occupe.value) return;
+        const f0 = liste[0];
+        const fo = fournisseurParId(f0.fournisseur);
+        const tri = liste.slice().sort((a, b) => texte(a.date).localeCompare(texte(b.date)));
+        paiement.value = {
+          fournisseurId: f0.fournisseur, fournisseurNom: fo ? fo.nom : f0.fournisseurNom,
+          date: aujourdhui(), libelle: '', libelleTouche: false, copie: '',
+          lignes: tri.map((f) => ({ id: f.id, numero: f.numero, date: f.date, aRegler: aRegler(f), montant: enSaisie(aRegler(f)) })),
+          tente: false, erreurApi: '', modifie: false
+        };
+        majLibellePaiement();
+      }
+      function majLibellePaiement() {
+        const p = paiement.value;
+        if (!p || p.libelleTouche) return;
+        const numeros = p.lignes.filter((l) => (lireMontant(l.montant) || 0) > 0).map((l) => l.numero);
+        p.libelle = libelleFactures(p.fournisseurNom, numeros);
+      }
+      const totalPaiement = computed(() => (paiement.value ? paiement.value.lignes : [])
+        .reduce((t, l) => { const c = lireMontant(l.montant); return t + (c && c > 0 ? c : 0); }, 0));
+      const erreursPaiement = computed(() => {
+        const p = paiement.value;
+        const e = {};
+        if (!p) return e;
+        if (!p.date) e.date = 'Saisir la date du paiement.';
+        p.lignes.forEach((l) => {
+          const c = lireMontant(l.montant);
+          if (c === null || Number.isNaN(c) || c < 0) e['ligne' + l.id] = l.numero + ' : montant illisible.';
+          else if (c > l.aRegler) e['ligne' + l.id] = l.numero + ' : ' + euros(c) + ' dépasse ce qui reste à régler (' + euros(l.aRegler) + ').';
+        });
+        if (totalPaiement.value <= 0) e.total = 'Saisir au moins un montant payé.';
+        if (!p.libelle.trim()) e.libelle = 'Saisir le libellé du virement.';
+        if (!posteReglement.value) e.poste = 'Poste des règlements (' + CONFIG.posteReglement + ') introuvable dans la liste des postes.';
+        if (!(Number(banque_id) > 0)) e.banque = 'Compte de la banque non défini (banque_id) : enregistrement impossible.';
+        return e;
+      });
+      const erreursPaiementListe = computed(() => Object.values(erreursPaiement.value));
+
+      async function enregistrerPaiement() {
+        const p = paiement.value;
+        if (!p || occupe.value) return;
+        p.tente = true;
+        p.erreurApi = '';
+        if (erreursPaiementListe.value.length) return;
+        const parts = p.lignes.map((l) => ({ facture: l.id, montant: lireMontant(l.montant) })).filter((x) => x.montant > 0);
+        occupe.value = true;
+        try {
+          await creerPresaisie(construireReglement(p.fournisseurId, parts, p.date, p.libelle.trim()));
+        } catch (e) {
+          p.erreurApi = e.message;
+          annoncer('error', 'Paiement', 'Le paiement n\'a pas été enregistré.', [e.message]);
+          occupe.value = false;
+          return;
+        }
+        annoncer('success', 'Paiement', 'Paiement de ' + euros(totalPaiement.value) + ' enregistré en attente : le rapprochement le validera quand il passera sur le relevé.', [p.libelle]);
+        paiement.value = null;
+        selection.value = [];
+        occupe.value = false;
+        await chargerFactures();
+      }
+      async function fermerPaiement() {
+        const p = paiement.value;
+        if (!p || occupe.value || fiche.value) return;
+        if (p.modifie && !(await abandonner('du paiement'))) return;
+        paiement.value = null;
+      }
+
+      // ---- Modal fiche fournisseur ----
+      function ouvrirFiche(idcpt, depuisSaisie) {
+        if (occupe.value) return;
+        const m = idcpt ? fournisseurParId(idcpt) : null;
+        const b = m ? m.brut : {};
+        const p = m ? posteParId(m.posteId) : null;
+        const valeurs = {
+          nom: m ? m.nom : '',
+          poste: p ? p.affiche : '',
+          mode: m && CONFIG.modes[m.mode] ? m.mode : CONFIG.modeParDefaut,
+          delai: m && m.delai !== null ? String(m.delai) : String(CONFIG.delaiParDefaut)
+        };
+        Object.keys(CONFIG.champsFiche).forEach((k) => { valeurs[k] = texte(b[CONFIG.champsFiche[k]]); });
+        fiche.value = { idcpt: m ? m.id : null, membreId: m ? m.membreId : '', ...valeurs, initial: { ...valeurs }, depuisSaisie: !!depuisSaisie, tente: false, erreurApi: '', modifie: false };
+      }
+      const erreursFiche = computed(() => {
+        const f = fiche.value;
+        const e = {};
+        if (!f) return e;
+        if (!f.nom) e.nom = 'Saisir le nom du fournisseur.';
+        else {
+          const autre = membres.value.find((x) => cle(x.nom) === cle(f.nom) && x.id !== f.idcpt);
+          if (autre) e.nom = 'Un compte porte déjà ce nom.';
+        }
+        if (!f.poste) e.poste = 'Choisir le poste par défaut.';
+        else if (!posteChargeParNom(f.poste)) e.poste = 'Poste inconnu ou qui n\'est pas une charge : « ' + f.poste + ' ».';
+        if (f.delai !== '' && !/^\d{1,3}$/.test(f.delai)) e.delai = 'Délai de paiement : un nombre de jours.';
+        if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) e.email = 'Adresse e-mail illisible.';
+        return e;
+      });
+      const erreursFicheListe = computed(() => Object.values(erreursFiche.value));
+
+      async function enregistrerFiche() {
+        const f = fiche.value;
+        if (!f || occupe.value) return;
+        f.tente = true;
+        f.erreurApi = '';
+        if (erreursFicheListe.value.length) return;
+        const poste = posteChargeParNom(f.poste);
+        const vide = (v) => (v === '' ? null : v);
+        const champs = {
+          nom: f.nom, poste_id: poste.id, mode_reglement: f.mode,
+          delai_paiement: f.delai === '' ? null : String(Number(f.delai))
+        };
+        Object.keys(CONFIG.champsFiche).forEach((k) => {
+          champs[CONFIG.champsFiche[k]] = vide(f[k]);
+        });
+        let corps;
+        if (!f.idcpt) {
+          corps = { id: null, ...champs };
+        } else if (!f.membreId) {
+          f.erreurApi = 'La liste des comptes ne donne pas l\'id de ce fournisseur (champ ' + CONFIG.champsMembres.membre + ') : modification impossible.';
+          return;
+        } else {
+          // Modification : seuls les champs changés partent (un champ absent reste inchangé)
+          const ini = f.initial;
+          const change = { nom: f.nom !== ini.nom, poste_id: f.poste !== ini.poste, mode_reglement: f.mode !== ini.mode, delai_paiement: f.delai !== ini.delai };
+          Object.keys(CONFIG.champsFiche).forEach((k) => { change[CONFIG.champsFiche[k]] = f[k] !== ini[k]; });
+          corps = { id: f.membreId };
+          Object.keys(champs).forEach((k) => { if (change[k]) corps[k] = champs[k]; });
+          if (Object.keys(corps).length === 1) { fiche.value = null; return; }
+        }
+        occupe.value = true;
+        let idcpt = f.idcpt;
+        let membreId = f.membreId;
+        try {
+          const r = await postApi(CONFIG.api.fournisseur, { data: [corps] });
+          const d = premier(r.data);
+          idcpt = texte(d.idcpt) || f.idcpt;
+          membreId = texte(d.id) || f.membreId;
+        } catch (e) {
+          f.erreurApi = e.message;
+          annoncer('error', 'Fournisseur', f.idcpt ? 'La fiche n\'a pas été enregistrée.' : 'Le fournisseur n\'a pas été créé.', [e.message]);
+          occupe.value = false;
+          return;
+        }
+        // Liste des comptes rechargée ; à défaut, le fournisseur est ajouté dans la page
+        try {
+          const rm = await getApi(CONFIG.api.membres);
+          membres.value = lireMembres(rm.data);
+        } catch (e) { /* ajout local ci-dessous */ }
+        if (!idcpt && membreId) {
+          const m = membres.value.find((x) => x.membreId === membreId);
+          if (m) idcpt = m.id;
+        }
+        if (idcpt && !fournisseurParId(idcpt)) {
+          const C = CONFIG.champsMembres;
+          const brut = { ...champs, [C.id]: idcpt, [C.membre]: membreId, [C.nom]: f.nom, [C.fournisseur]: 'oui', [C.poste]: poste.id, [C.mode]: f.mode, [C.delai]: champs.delai_paiement };
+          membres.value = lireMembres(membres.value.filter((m) => m.id !== idcpt).map((m) => m.brut).concat(brut));
+        }
+        occupe.value = false;
+        annoncer('success', 'Fournisseur', f.idcpt ? 'Fiche de ' + f.nom + ' enregistrée.' : 'Fournisseur ' + f.nom + ' créé.');
+        fiche.value = null;
+        if (f.depuisSaisie && saisie.value && idcpt) {
+          const nouveau = fournisseurParId(idcpt);
+          saisie.value.fournisseurNom = nouveau ? nouveau.affiche : f.nom;
+          saisie.value.fournisseurId = '';
+          surFournisseur();
+        } else if (f.idcpt) {
+          await chargerFactures();
+        }
+      }
+      async function fermerFiche() {
+        const f = fiche.value;
+        if (!f || occupe.value) return;
+        if (f.modifie && !(await abandonner('de la fiche'))) return;
+        fiche.value = null;
+      }
+
+      // ---- Clavier et sortie de page ----
+      function surToucheGlobale(e) {
+        if (e.key !== 'Escape' || e.defaultPrevented) return;
+        if (dialogue.value) fermerDialogue();
+        else if (fiche.value) fermerFiche();
+        else if (paiement.value) fermerPaiement();
+        else if (saisie.value) fermerSaisie();
+      }
+      function avantDepart(e) {
+        const enCours = (saisie.value && saisie.value.modifie) || (paiement.value && paiement.value.modifie) || (fiche.value && fiche.value.modifie);
+        if (enCours) { e.preventDefault(); e.returnValue = ''; }
+      }
+
+      // ---- Initialisation ----
+      onMounted(async () => {
+        document.addEventListener('keydown', surToucheGlobale);
+        window.addEventListener('beforeunload', avantDepart);
+        try {
+          loadingMessage.value = 'Chargement des postes et des fournisseurs…';
+          await chargerReferentiels();
+          loadingMessage.value = 'Chargement des factures…';
+          await chargerFactures();
+          if (!fournisseurs.value.length) {
+            annoncer('info', 'Fournisseurs', 'Aucun fournisseur dans la liste des comptes : en créer un avec « Créer fournisseur ».');
+          }
+          if (!posteReglement.value) {
+            annoncer('warning', 'Postes', 'Poste des règlements (' + CONFIG.posteReglement + ') introuvable : « Payer » ne pourra pas être enregistré.');
+          }
+        } catch (e) {
+          annoncer('error', 'Chargement', 'La page n\'a pas pu être chargée.', [e.message]);
+        } finally {
+          loading.value = false;
+        }
+      });
+      onBeforeUnmount(() => {
+        document.removeEventListener('keydown', surToucheGlobale);
+        window.removeEventListener('beforeunload', avantDepart);
+      });
+
+      return {
+        loading, loadingMessage, messages, occupe, rechargement, modes, nomClub,
+        filtre, annees, fournisseurs, nomsFournisseurs, nomsPostesCharge,
+        facturesAffichees, colonnes, trier, iconeTri, ariaTri, tri, totaux, nonLettresAffiches, selection, payables, peutPayer, toutCoche, selectionMelangee,
+        estCochee, cocher, cocherTout, payable, enRetard, statut, numeroFacture, nomCompte, libelleMode,
+        euros, enSaisie, afficherDate, changerFiltre, changerOuvertes,
+        saisie, titreSaisie, saisieFournisseur, saisieMode, delaiFournisseur, saisieTotal,
+        saisieNonLettres, resteApresLettrage, peutCreerReglement, facturesCorrigeables, saisieSupprimable,
+        erreursSaisieListe, tenteEt, marquerSaisie,
+        ouvrirNouvelle, editer, surFournisseur, surPosteLigne, surDate, surEcheance,
+        normaliserLigne, basculerAvoir, surLettrage, ajouterLigne, retirerLigne, choisirFichier,
+        iconeDoc, peutAjouterPiece, supprimerPiece,
+        enregistrerFacture, validerFacture, validerDepuisListe, supprimerFacture, fermerSaisie,
+        paiement, totalPaiement, erreursPaiement, erreursPaiementListe,
+        ouvrirPaiement, ouvrirPaiementSelection, majLibellePaiement, copier, enregistrerPaiement, fermerPaiement,
+        fiche, erreursFiche, erreursFicheListe, ouvrirFiche, enregistrerFiche, fermerFiche,
+        dialogue, repondre, fermerDialogue
+      };
+    }
+  }).mount('#app');
+</script>
+<!-- END: corps -->

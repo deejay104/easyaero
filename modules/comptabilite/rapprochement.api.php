@@ -29,7 +29,7 @@
 		}
 	}
 
-// ---- Liste des mouvements
+// ---- Liste des postes
 	$tabMvt=array();
 	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
@@ -100,32 +100,48 @@
 
 	foreach($tabCompte as $id=>$d)
 	{
-        $line=array();
-		$line["id"]=0;
-		$line["mouvement_id"]=$d["id"];
-		$line["date_mouvement"]=$d["date_valeur"];
-		$line["poste"]=$tabMvt[$d["poste"]]["description"];
-		$line["fitid"]=$d["fitid"];
-		$line["commentaire"]=$d["commentaire"];
-		$line["type"]="temp";
+        if (($d["deb"]!=$MyOpt["uid_banque"]) && ($d["cre"]!=$MyOpt["uid_banque"]))
+        {
+            continue;
+        }
 
-		$tier = new user_class($d["cre"],$sql,false);
-		$line["tiers"]=$tier->val("fullname");
+        $v=json_decode($d["ventilation"],true);
 
-		if ($d["montant"]<=0)
-		{
-			$line["credit"]=$d["montant"];
-			$line["debit"]="";
-		}
-		else
-		{
-			$line["credit"]="";
-			$line["debit"]=$d["montant"];
-		}
-        $line["montant"]=$d["montant"];
-        $line["pointe"]="";
+        foreach($v as $l)
+        {
+            if ($l["uid"]==$MyOpt["uid_banque"])
+            {
 
-        $liste["data"][]=$line;
+                $line=array();
+                $line["id"]=0;
+                $line["mouvement_id"]=$d["id"];
+                $line["date_mouvement"]=$d["date_valeur"];
+                $line["poste"]=$tabMvt[$d["poste"]]["description"];
+                $line["fitid"]=$d["fitid"];
+                $line["commentaire"]=$d["commentaire"];
+                $line["type"]="temp";
+
+                $tier = new user_class($l["uid"],$sql,false);
+                $line["tiers"]=$tier->val("fullname");
+
+                if ($l["montant"]<=0)
+                {
+                    $line["debit"]=$l["montant"];
+                    $line["credit"]="";
+                }
+                else
+                {
+                    $line["debit"]="";
+                    $line["credit"]=$l["montant"];
+                }
+                $line["montant"]=-$l["montant"];
+                $line["pointe"]="";
+
+                $liste["data"][]=$line;
+
+            }
+        }
+
     }
 
 // ---- Rapprochement

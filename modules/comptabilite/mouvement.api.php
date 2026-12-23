@@ -93,7 +93,7 @@
         foreach($data as $i=>$d)
         {
             $status=$d["status"] ?? "";
-            $mouvement_id=$d["id"] ?? 0;
+            $mouvement_id=$d["mouvement_id"] ?? 0;
 
             $mvt = new mouvement_class($mouvement_id ?? 0,$sql);
 
@@ -118,7 +118,9 @@
                             $ventilations["lines"][$ii]["uid"]=$ventil["uid"];
                             $ventilations["lines"][$ii]["tiers"]=$ventil["tiers"];
                             $ventilations["lines"][$ii]["poste"]=$ventil["poste"];
-                            $ventilations["lines"][$ii]["montant"]=$ventil["montant"];;                            
+                            $ventilations["lines"][$ii]["montant"]=$ventil["montant"];
+                            $ventilations["lines"][$ii]["facture"]=$ventil["facture"] ?? "NOFAC";                            
+                            $ventilations["lines"][$ii]["rembfact"]=$ventil["paiement"] ?? "";                            
                         }
                     }
 
@@ -131,7 +133,7 @@
                         $montant=$d["montant"];
                     }
 
-                    $mvt->Generate($d["tier"] ?? 0,$d["poste_id"],$d["commentaire"],date2sql($d["date_mouvement"]),$montant,$ventilations,"NOFAC","",$d["fitid"] ?? '');        
+                    $mvt->Generate($d["tier"] ?? 0,$d["poste_id"],$d["commentaire"],date2sql($d["date_mouvement"]),$montant,$ventilations,$d["facture"] ?? "NOFAC",$d["paiement"] ?? "",$d["fitid"] ?? '');        
                     $mvt->Save();
                     $result["count"]["temp"]+=1;
                 }

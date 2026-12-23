@@ -1,6 +1,6 @@
 <?php
 
-$myrev = 659;
-$version = "4.2 build ".$myrev;
+$myrev = 660;
+$version = "4.3 build ".$myrev;
 
 ?>

@@ -84,17 +84,7 @@ $tabCustom=Array
 		"uid_maj" => Array("Type" => "int(10) unsigned", "Default" => 0, ),
 		"dte_maj" => Array("Type" => "datetime", "Default" => "0000-00-00 00:00:00"),
 	),
-	"factures" => Array
-	(
-		"id" => Array("Type" => "varchar(10)", "Index" => 1,"Default"=>"NULL" ),
-		"uid" => Array("Type" => "int(10) unsigned", "Index" => "1", ),
-		"dteid" => Array("Type" => "varchar(6)", "Index" => "1", ),
-		"dte" => Array("Type" => "date", ),
-		"total" => Array("Type" => "decimal(10,2)", "Default" => "0.00", ),
-		"paid" => Array("Type" => "varchar(1)", ),
-		"email" => Array("Type" => "char(1)", "Default" => "N", ),
-		"comment" => Array("Type" => "varchar(200)", ),
-	),
+
 	"lache" => Array
 	(
 		"id" => Array("Type" => "int(10) unsigned", "Index" => "PRIMARY", ),
@@ -284,15 +274,12 @@ $tabCustom=Array
 	$obj->genSqlTab($tabCustom);
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
-
 	$obj=new formation_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	$obj=new livret_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
-
 	$obj=new synthese_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
-
 	$obj=new exercice_conf_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
 	$obj=new exercice_prog_class(0,$sql);
@@ -303,4 +290,10 @@ $tabCustom=Array
 	$obj->genSqlTab($tabCustom);
 	$obj=new refenac_class(0,$sql);
 	$obj->genSqlTab($tabCustom);
+
+
+	require_once (APP_ROOT."/class/facture.inc.php");
+	$obj=new facture_class(0,$sql);
+	$obj->genSqlTab($tabCustom);
+
 ?>

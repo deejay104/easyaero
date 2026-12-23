@@ -57,6 +57,7 @@
 			$result["data"][$k]["name"]=$usr->val("nom");
 			$result["data"][$k]["phone"]=$usr->AffTel();
 			$result["data"][$k]["mail"]=$usr->val("mail");
+			$result["data"][$k]["poste_id"]=$usr->val("poste_id");
 			$result["data"][$k]["actif"]=$usr->actif;
 			$result["data"][$k]["virtuel"]=$usr->virtuel;
 			$lstdoc=ListDocument($sql,$d,"avatar");

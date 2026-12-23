@@ -194,8 +194,8 @@ class mouvement_class{
 						$this->mvt[$i]["tiers"]=($ventilation["ventilation"]=="debiteur") ? $deb : $cre;
 						$this->mvt[$i]["montant"]=$m;
 						$this->mvt[$i]["poste"]=$v["poste"];
-						$this->mvt[$i]["facture"]=$facture;
-						$this->mvt[$i]["rembfact"]=$rembfact;
+						$this->mvt[$i]["facture"]=$v["facture"] ?? "NOFAC";
+						$this->mvt[$i]["rembfact"]=$v["rembfact"] ?? "";
 						$i=$i+1;
 						$tot=round($tot+$m,2);
 					}
@@ -211,8 +211,8 @@ class mouvement_class{
 						$this->mvt[$i]["tiers"]=$v["tiers"];
 						$this->mvt[$i]["montant"]=$m;
 						$this->mvt[$i]["poste"]=$v["poste"];
-						$this->mvt[$i]["facture"]=$facture ?? "NOFAC";
-						$this->mvt[$i]["rembfact"]=$rembfact ?? "";
+						$this->mvt[$i]["facture"]=$v["facture"] ?? "NOFAC";
+						$this->mvt[$i]["rembfact"]=$v["rembfact"] ?? "";
 						$i=$i+1;
 
 						$tot=round($tot+$m,2);
@@ -243,19 +243,6 @@ class mouvement_class{
 					
 				}
 			}
-/*
-			if (round($tot["crediteur"],2)<>0)
-			{
-				$this->mvt[$i]["uid"]=$cre;
-				$this->mvt[$i]["tiers"]=$deb;
-				$this->mvt[$i]["montant"]=round($tot["crediteur"],2);
-				$this->mvt[$i]["poste"]=$poste;
-				$this->mvt[$i]["facture"]=$facture;
-				$this->mvt[$i]["rembfact"]=$rembfact;
-				$i=$i+1;
-			}
-*/
-
 		}
 
 		
@@ -264,6 +251,8 @@ class mouvement_class{
 		$this->compte=$compte;
 		$this->montant=$montant;
 		$this->date_valeur=$dte;
+		$this->facture=$facture;
+		$this->rembfact=$rembfact;
 		$this->dte=date("Ym",strtotime($dte));
 		$this->ventilation=json_encode($this->mvt);
 	}
@@ -443,6 +432,8 @@ class mouvement_class{
 				"montant"=>$d["montant"],
 				"poste"=>$res["description"],
 				"poste_id"=>$d["poste"],
+				"facture"=>$d["facture"],
+				"paiement"=>$d["rembfact"],
 			);
 		}
 
