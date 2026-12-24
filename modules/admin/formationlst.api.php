@@ -1,11 +1,13 @@
 <?php
-
 // ---- Refuse l'accès en direct
-    if ((!isset($token)) || ($token==""))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+	if ((!isset($token)) || ($token==""))
+    { ApiUnauthorized(); }
 
-    if (!GetDroit("ModifFormation"))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+// ---- Permissions d'accès
+    if (!GetDroit("ModifFormation")) 
+    { ApiForbiden("Forbidden access","ModifFormation");  }
+
+// ---- Charge les librairies
 
     require_once (APP_ROOT."/class/synthese.inc.php");
 

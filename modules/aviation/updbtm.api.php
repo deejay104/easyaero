@@ -14,15 +14,11 @@
 // ── Authentification ──────────────────────────────────────────────────────
 	$apiKey = $_SERVER['HTTP_X_API_KEY'] ?? '';
 	if ($apiKey !== $apiSharedSecret) {
-		http_response_code(401);
-		echo json_encode(['status'=>401,'error' => 'Non autorisé']);
-		exit();
+		ApiUnauthorized("","Bad API key");
 	}
 
 	if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-		http_response_code(405);
-		echo json_encode(['status'=>405,'error' => 'Méthode non autorisée']);
-		exit();
+    	ApiError(405,"Unauthorized method","","");
 	}
 
 // ── Lecture du body ───────────────────────────────────────────────────────
@@ -46,9 +42,7 @@ $commentaire = trim($body['commentaire'] ?? '');
 
 	if (!isset($prestationsBapteme[$ref]["tarif"]))
 	{
-		http_response_code(404);
-		echo json_encode(['status'=>404,'ref'=>$ref,'error' => 'Unknown reference']);
-		exit();
+		ApiError(404,"Not found","Flight not found","");
 	}
 
 	$nom=checkVar("nom","varchar",50);
@@ -116,9 +110,7 @@ $commentaire = trim($body['commentaire'] ?? '');
 		$btm->Valid("status",6);
 		$btm->Save();
 
-		http_response_code(502);
-		echo json_encode(['status'=>502,'error' => 'Erreur Stripe : ' . $e->getMessage()]);
-		exit();
+		ApiError(502,"Stripe error","", $e->getMessage());
 	}
 
 // ── Réponse au site public ────────────────────────────────────────────────

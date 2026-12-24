@@ -1,10 +1,10 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 	if ( (!GetDroit("AccesDisponibilites")) && (!GetMyId($id)) )
-	  { apiError(401,"Accès non autorisé (AccesDisponibilites)"); }
+	{ ApiForbiden("Forbidden access","AccesDisponibilites"); }
 
 // ---- Vérifie les paramètres
 
@@ -36,7 +36,7 @@
 	$t["dte_maj"]=now();
 
 	
-	$id=$sql->Edit("disponibilite",$MyOpt["tbl"]."_disponibilite",$id,$t);
+	$id=$sql->EditPrep("disponibilite",$MyOpt["tbl"]."_disponibilite",$id,$t);
 
 	$r=array();
 	$r["status"]=200;

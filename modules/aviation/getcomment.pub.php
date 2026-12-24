@@ -10,17 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
-/*
-if ($apiKey !== API_SHARED_SECRET) {
-    http_response_code(401);
-    echo json_encode(['status'=>401,'error' => 'Bad token']);
-    exit();
-}
-*/
+
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-    http_response_code(405);
-    echo json_encode(['status'=>405,'error' => 'Unauthorized method']);
-    exit();
+    ApiError(405,"Unauthorized method","","");
 }
 
 // ──────────────────────────────────────────────────────────────────────────
@@ -33,9 +25,7 @@ $btm = new bapteme_class(0,$sql);
 $btm->loadFromField(array("uuid"=>$uuid));
 
 if ($btm->val("paye")=="non") {
-    http_response_code(404);
-    echo json_encode(['status'=>404,'error' => 'Flight not found']);
-    exit();
+    ApiError(404,"Not found","Flight not found","");
 }
 
 $res=array(

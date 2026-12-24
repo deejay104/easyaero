@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- Vérifie les paramètres
 
@@ -12,7 +12,7 @@
 
 	if ($mid==0)
 	{
-		apiError(500,"Please provide a user id");
+		ApiBadRequest("Bad Request","Missing user id");
 	}
 
 // ---- Charge les données utilisateurs

@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
 // ---- Vérifie les paramètres
 	$id=checkVar("id","numeric");
@@ -10,9 +10,8 @@
 	$jend=checkVar('jend','numeric');
 
 
-	if ($id==0) {
-		apiError(500,"Please provide an event id.");
-	}
+	if ($id==0)
+	{ ApiBadRequest("Bad Request","Event ID not provided");	}
 
 	require_once (APP_ROOT."/class/reservation.inc.php");
 	require_once (APP_ROOT."/class/ressources.inc.php");

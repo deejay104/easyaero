@@ -1,16 +1,15 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
+
 
 // ---- Vérifie les paramètres
 	$id=checkVar("id","numeric");
 	$jstart=checkVar('jstart','numeric');
 
 	if ($id==0) {
-		$input_arrays["error"]="Please provide an event id.";
-		echo json_encode($input_arrays);
-		exit;
+		ApiError(400,"","","Missing event ID");
 	}
 
 

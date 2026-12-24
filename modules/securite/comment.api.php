@@ -1,11 +1,12 @@
 <?php
 
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
-  
+    { ApiUnauthorized(); }
+
 	if  (!GetDroit("ModifEvent"))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
-  
+    { ApiForbiden("","ModifEvent"); }
+      
+
 // ----
    
 
@@ -19,9 +20,7 @@
 
     $evt = new event_class($id,$sql);
     if ($evt->id==0) {
-        http_response_code(404);
-        echo json_encode(['status'=>404,'error' => 'Event not found']);
-        exit();
+        ApiError(404,"Not found","Event not found","");
     }
 
     $evt_note = new event_comment_class(0,$sql);

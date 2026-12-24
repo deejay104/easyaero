@@ -8,13 +8,6 @@ define('API_SHARED_SECRET',  getenv('API_SHARED_SECRET')  ?: $MyOpt["btm_apiSecr
 // ── Authentification ──────────────────────────────────────────────────────
 $apiKey = $_SERVER['HTTP_X_API_KEY'] ?? '';
 
-/*
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    http_response_code(405);
-    echo json_encode(['status'=>405,'error' => 'Unauthorized method']);
-    exit();
-}
-*/
 
 // ──────────────────────────────────────────────────────────────────────────
 
@@ -22,9 +15,7 @@ $uuid=checkVar("uuid", "uuid");
 $comment=checkVar("commentaire", "text");
 
 if ($uuid == '') {
-    http_response_code(404);
-    echo json_encode(['status'=>404,'error' => 'Flight not found']);
-    exit();
+    ApiError(404,"Not found","Flight not found","");
 }
 
 
@@ -36,9 +27,7 @@ $btm = new bapteme_class(0,$sql);
 $btm->loadFromField(array("uuid"=>$uuid));
 
 if ($btm->id==0) {
-    http_response_code(404);
-    echo json_encode(['status'=>404,'error' => 'Flight not found']);
-    exit();
+    ApiError(404,"Not found","Flight not found","");
 }
 
 $btm_note = new bapteme_comment_class(0,$sql);

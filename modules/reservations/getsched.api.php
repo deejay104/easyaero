@@ -1,7 +1,8 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
+
 
 // ---- Charge les dépendances
 	require_once (APP_ROOT."/class/reservation.inc.php");
@@ -12,16 +13,15 @@
 // ---- Vérifie les paramètres
 	$input_arrays=array();
 
-	// Short-circuit if the client did not give us a date range.
-	if (!isset($_GET['start']) || !isset($_GET['end'])) {
-		$input_arrays["error"]="Please provide a date range";
-		echo json_encode($input_arrays);
-		exit;
-	}
-
 	$start=checkVar("start","varchar");
 	$end=checkVar("end","varchar");
 	$ress=checkVar("ress","numeric");
+
+	// Short-circuit if the client did not give us a date range.
+	if (($start=="") || ($end==""))
+	{
+		ApiBadRequest("Bad Request","Please provide a date range");
+	}
 
 	$ii=0;
 

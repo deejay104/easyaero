@@ -7,7 +7,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaMouvements")) { ApiForbiden("Forbidden access","AccesComptaMouvements");  }
+    if (!GetDroit("AccesComptaMouvements")) 
+    { ApiForbiden("Forbidden access","AccesComptaMouvements");  }
 
 // ---- Paramètres
     $data=checkVar("data","array");

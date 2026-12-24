@@ -1,17 +1,21 @@
 <?php
 
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
-  
+    { ApiUnauthorized(); }
+
 	if  (!GetDroit("ModifBapteme"))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiForbiden("","ModifBapteme"); }
   
 // ----
    
 
     $id=checkVar("id", "numeric");
     $data=checkVar("data", "array");
-    $comment=$data["comment"];
+    $comment=$data["comment"] ?? "";
+
+    if ($id==0) {
+        ApiBadRequest("","ID missing");
+    }
 
     require_once (APP_ROOT."/class/bapteme.inc.php");
     require_once (APP_ROOT."/class/user.inc.php");
@@ -19,9 +23,7 @@
 
     $btm = new bapteme_class($id,$sql);
     if ($btm->id==0) {
-        http_response_code(404);
-        echo json_encode(['status'=>404,'error' => 'Flight not found']);
-        exit();
+        ApiError(404,"Not found","Flight not found","");
     }
 
     $btm_note = new bapteme_comment_class(0,$sql);
