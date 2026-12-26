@@ -3,6 +3,8 @@
 	if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
+	if (!GetDroit("CreeManifestation"))
+    { ApiForbiden("Forbidden access","CreeManifestation");  }
 
 // ---- Vérifie les paramètres
 	$id=checkVar("id","numeric");
@@ -14,8 +16,8 @@
 
 
 // ---- Update
-	$query="UPDATE ".PREFIX_TBL."_manips SET dte_manip='".date("Y-m-d H:i:s",$jstart)."' WHERE id='".$id."'";
-	$sql->Update($query);
+	$query="UPDATE ".PREFIX_TBL."_manips SET dte_manip=? WHERE id=?";
+	$sql->UpdatePrep($query,array(date("Y-m-d H:i:s",$jstart),$id));
 
 // ---- Return
 	$r=array();

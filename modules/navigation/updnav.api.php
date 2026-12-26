@@ -1,7 +1,7 @@
 <?
 // ---- Refuse l'acc�s en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 // ---- V�rifie les param�tres
 	$id=checkVar("id","numeric");
@@ -13,8 +13,8 @@
 
 	if (($fonc=="get") && ($id>0))
 	{
-		$query = "SELECT * FROM ".PREFIX_TBL."_navpoints WHERE id='".$id."'";
-		$res=$sql->QueryRow($query);
+		$query = "SELECT * FROM ".PREFIX_TBL."_navpoints WHERE id=?";
+		$res=$sql->QueryRowPrep($query,array($id));
 
 		if ($res["id"]>0)
 		{
@@ -50,6 +50,3 @@
 	
 // ---- Renvoie le r�sultat
 	echo json_encode($ret);
-?><?
-
-?>

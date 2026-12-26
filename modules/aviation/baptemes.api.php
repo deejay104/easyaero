@@ -5,10 +5,11 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
-// ---- Permissions d'accès
-	if (!GetDroit("AccesBaptemes")) { FatalError("Accès non autorisé (AccesBaptemes)"); }
+	if (!GetDroit("AccesBaptemes"))
+	{ ApiForbiden("","AccesBaptemes"); }
+
 
 // ---- Récupère les variables
 	$id=checkVar("id","numeric");

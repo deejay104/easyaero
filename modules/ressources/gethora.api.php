@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 // ---- Charge les dépendances
 	require_once (APP_ROOT."/class/ressources.inc.php");
@@ -27,4 +27,3 @@
 	// Send JSON to the client.
 	echo json_encode($ret);
 
-?>

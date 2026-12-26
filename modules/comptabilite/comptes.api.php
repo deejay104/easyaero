@@ -5,7 +5,9 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaResultat")) { ApiForbiden("Forbidden access","AccesComptaResultat");  }
+	if (!GetDroit("AccesComptaResultat"))
+	{ ApiForbiden("","AccesComptaResultat"); }
+  
 
 // ---- Paramètres
     $data=checkVar("data","array");
@@ -16,7 +18,7 @@
 // ---- Récupére les données
 	$query = "SELECT num.description, num.type, cpt.compte, SUM(cpt.montant) AS total FROM ".PREFIX_TBL."_compte AS cpt ";
 	$query.= "LEFT JOIN ".PREFIX_TBL."_numcompte AS num ON num.numcpt=cpt.compte ";
-	$query.= "WHERE uid=".$MyOpt["uid_club"]." AND date_valeur>='".$dte."-01-01' AND date_valeur<'".($dte+1)."-01-01' GROUP BY compte ORDER BY compte";
+	$query.= "WHERE uid=".$MyOpt["uid_club"]." AND date_valeur>='".$sql->Esc($dte)."-01-01' AND date_valeur<'".$sql->Esc(($dte+1)."-01-01")."' GROUP BY compte ORDER BY compte";
 
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)

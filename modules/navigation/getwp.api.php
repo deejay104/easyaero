@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 // ---- Variable
 	$id=checkVar("id","numeric");
@@ -14,14 +14,16 @@
 
 	$query ="SELECT * FROM ".PREFIX_TBL."_navpoints ";
 
+	$term=cherVar("term","varchar");
+
 	if ($id>0)
 	{
 		$query.="WHERE id=".$id;
 	}
 	else
 	{
-		$query.="WHERE (nom LIKE '%".$_REQUEST["term"]."%' OR description LIKE '%".$_REQUEST["term"]."%') ";
-		$query.=(($type!="") ? " AND icone='".addslashes($type)."'" : "")." ";
+		$query.="WHERE (nom LIKE '%".$sql->Esc($term)."%' OR description LIKE '%".$sql->Esc($term)."%') ";
+		$query.=(($type!="") ? " AND icone='".$sql->Esc($type)."'" : "")." ";
 		$query.=(($taxe!="") ? " AND taxe>0" : "")." ";
 		$query.="LIMIT 0,10";
 	}

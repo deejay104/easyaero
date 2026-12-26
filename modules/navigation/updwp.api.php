@@ -1,7 +1,7 @@
 <?
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 // ----
   	$nid=checkVar("nid","numeric");
@@ -13,8 +13,8 @@
 	  	exit;
 	}
 
-	$q="SELECT uid_creat FROM ".PREFIX_TBL."_navigation WHERE id='".$nid."' LIMIT 1";
-	$res=$sql->QueryRow($q);
+	$q="SELECT uid_creat FROM ".PREFIX_TBL."_navigation WHERE id=? LIMIT 1";
+	$res=$sql->QueryRowPrep($q,array($nid));
 
 	if (($res["uid_creat"]==$uid) || (GetDroit("ModifNavigation")))
 	  {
@@ -26,8 +26,8 @@
 				{
 					if (is_numeric($wpid))
 					{
-						$q="UPDATE ".PREFIX_TBL."_navroute SET ordre='".$i."' WHERE id='".$wpid."' AND idnav='".$nid."'";
-						$sql->Update($q);
+						$q="UPDATE ".PREFIX_TBL."_navroute SET ordre=? WHERE id=? AND idnav=?";
+						$sql->Update($q,array($i,$wpid,$nid));
 					}
 	
 					$i++;

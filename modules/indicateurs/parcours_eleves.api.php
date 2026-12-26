@@ -2,10 +2,10 @@
 
 // ---- Refuse l'accès en direct
     if ((!isset($token)) || ($token==""))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+    { ApiUnauthorized(); }
 
-    if (!GetDroit("AccesIndicateurs"))
-    { header("HTTP/1.0 401 Unauthorized"); exit; }
+    if (!GetDroit("AccesIndicateurs")) 
+    { ApiForbiden("Forbidden access","AccesIndicateurs");  }
 
 
 // ---- Affiche les données club

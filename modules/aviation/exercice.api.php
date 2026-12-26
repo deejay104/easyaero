@@ -1,10 +1,11 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
-  
+	{ ApiUnauthorized(); }
+
 	if (!GetDroit("ModifSynthese"))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiForbiden("","ModifSynthese"); }
+  
 
 // ----
 	require_once (APP_ROOT."/class/synthese.inc.php");
@@ -26,9 +27,9 @@
 	else
 	{
 		if ($idformation==0)
-	  	  { header("HTTP/1.0 422 missing parameters"); exit; }
+		{ ApiBadRequest("","Missing parameter"); }
 		if (($ref=="") && ($term==""))
-	  	  { header("HTTP/1.0 422 missing parameters"); exit; }
+		{ ApiBadRequest("","Missing parameter"); }
 
 
 
@@ -51,11 +52,11 @@
 
 		if ($term!="")
 		{
-			$query.="WHERE ".(($idformation>0) ? "exo.idformation='".$idformation."' AND" : "")." (exo.description LIKE '%".$term."%' OR prog.refffa LIKE '%".$term."%') AND exo.actif='oui' ".(($type!="") ? "AND type='".$type."'" : "");
+			$query.="WHERE ".(($idformation>0) ? "exo.idformation='".$sql->Esc($idformation)."' AND" : "")." (exo.description LIKE '%".$sql->Esc($term)."%' OR prog.refffa LIKE '%".$sql->Esc($term)."%') AND exo.actif='oui' ".(($type!="") ? "AND type='".$sql->Esc($type)."'" : "");
 		}
 		else
 		{
-			$query.="WHERE ".(($idformation>0) ? "exo.idformation='".$idformation."' AND" : "")." prog.refffa='".$ref."' AND exo.actif='oui' ".(($type!="") ? "AND type='".$type."'" : "");
+			$query.="WHERE ".(($idformation>0) ? "exo.idformation='".$sql->Esc($idformation)."' AND" : "")." prog.refffa='".$sql->Esc($ref)."' AND exo.actif='oui' ".(($type!="") ? "AND type='".$sql->Esc($type)."'" : "");
 		}
 		$query.="ORDER BY prog.progression DESC, prog.id";
 

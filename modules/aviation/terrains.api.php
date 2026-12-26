@@ -17,9 +17,10 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
-?>
 
-<?
+    if ((!isset($token)) || ($token==""))
+    { ApiUnauthorized(); }
+
 	require_once (APP_ROOT."/class/reservation.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
 	require_once (APP_ROOT."/class/navigation.inc.php");

@@ -6,15 +6,16 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaExtrait")) { ApiForbiden("Forbidden access","AccesComptaExtrait");  }
+    if (!GetDroit("AccesComptaExtrait")) 
+    { ApiForbiden("Forbidden access","AccesComptaExtrait");  }
 
 // ---- Solde au début
 
     $liste=array("status"=>500,"data"=>array());
 
 
-	$query = "SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_compte WHERE pointe='R' AND uid='".$MyOpt["uid_banque"]."'";
-	$res=$sql->QueryRow($query);
+	$query = "SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_compte WHERE pointe='R' AND uid=?";
+	$res=$sql->QueryRowPrep($query,array($MyOpt["uid_banque"]));
 	$soldeDebut=-$res["nb"];
     $liste["solde_debut"]=$soldeDebut;
 
@@ -43,7 +44,7 @@
 // ---- Liste des mouvements  
 	if ($date_debut!="")
 	{
-		$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE (pointe IS NULL OR pointe='' OR pointe='P' OR date_valeur>='".$date_debut."') AND uid='".$MyOpt["uid_banque"]."' ORDER BY date_valeur,id";	
+		$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE (pointe IS NULL OR pointe='' OR pointe='P' OR date_valeur>='".$sql->Esc($date_debut)."') AND uid='".$MyOpt["uid_banque"]."' ORDER BY date_valeur,id";	
 	}
 	else
 	{

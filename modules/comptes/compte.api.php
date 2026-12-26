@@ -4,10 +4,12 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-	if (!GetDroit("AccesCompte")) { FatalError("Accès non autorisé (AccesCompte)"); }
+	if (!GetDroit("AccesCompte")) 
+	{ ApiForbiden("Forbidden access","AccesCompte");  }
+
 
 // ---- Récupère les variables
 	$id=checkVar("id","numeric");
@@ -30,11 +32,11 @@
 	if ($search["value"]!="")
 	{
 		$qs="AND (";
-		$qs.="date_valeur LIKE '%".$search["value"]."%' OR ";
-		$qs.="poste LIKE '%".$search["value"]."%' OR ";
-		$qs.="commentaire LIKE '%".$search["value"]."%' OR ";
-		$qs.="montant LIKE '%".$search["value"]."%' OR ";
-		$qs.="hash LIKE '%".$search["value"]."%'";
+		$qs.="date_valeur LIKE '%".$sql->Esc($search["value"])."%' OR ";
+		$qs.="poste LIKE '%".$sql->Esc($search["value"])."%' OR ";
+		$qs.="commentaire LIKE '%".$sql->Esc($search["value"])."%' OR ";
+		$qs.="montant LIKE '%".$sql->Esc($search["value"])."%' OR ";
+		$qs.="hash LIKE '%".$sql->Esc($search["value"])."%'";
 		$qs.=")";
 
 	}
@@ -55,18 +57,18 @@
 	$ret=array();
 
 	// Calcul le nombre ligne totale
-	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$id."' ".$qs;
+	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$sql->Esc($id)."' ".$qs;
 	$res=$sql->QueryRow($query);
 	$totligne=$res["nb"];
 
 	// Calcul le solde du compte au début de l'affichage
-	$query = "SELECT SUM(lignes.montant) AS solde FROM (SELECT montant FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$id."' ORDER BY date_valeur DESC, id DESC LIMIT ".$ts.",".$totligne.") AS lignes";
+	$query = "SELECT SUM(lignes.montant) AS solde FROM (SELECT montant FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$sql->Esc($id)."' ORDER BY date_valeur DESC, id DESC LIMIT ".$sql->Esc($ts).",".$sql->Esc($totligne).") AS lignes";
 	$res=$sql->QueryRow($query);
 	$solde=$res["solde"];
 //$solde=0;
 	
 	// Affiche les lignes
-	$query = "SELECT id,mid,uid,date_valeur,date_creat,poste,commentaire,montant,hash,pointe FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$id."' ".$qs." ORDER BY $order $trie, id DESC LIMIT $ts,$tl";
+	$query = "SELECT id,mid,uid,date_valeur,date_creat,poste,commentaire,montant,hash,pointe FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$sql->Esc($id)."' ".$qs." ORDER BY ".$sql->Esc($order)." ".$sql->Esc($trie).", id DESC LIMIT ".$sql->Esc($ts).",".$sql->Esc($tl);
 	$sql->Query($query);
 
 // error_log($query);

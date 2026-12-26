@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 	$id=checkVar("id","numeric");
 	$fonc=checkVar("fonc","varchar",20);
@@ -193,11 +193,6 @@
 		$ret["recordsFiltered"]=$ii;
 
 	}
-	
-	
-	// error_log(print_r($ret,true));
-	// error_log(json_encode($ret));
-
 
 	echo json_encode($ret);
 ?>

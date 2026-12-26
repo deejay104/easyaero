@@ -1,7 +1,7 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
 // ---- Load libraries  
   	require_once (CORE_ROOT."/class/echeance.inc.php");
@@ -297,4 +297,3 @@
 	$result["valid"]=$valid;
 
 	echo json_encode($result);
-?>

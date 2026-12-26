@@ -90,9 +90,9 @@ function GetActiveManips($sql,$ress,$jour="")
 
 function GetManifestation($sql,$start,$end)
 { global $MyOpt;
-	$query="SELECT id FROM ".PREFIX_TBL."_manips WHERE actif='oui' AND dte_manip>='$start' AND dte_manip<='$end'";
+	$query="SELECT id FROM ".PREFIX_TBL."_manips WHERE actif='oui' AND dte_manip>=? AND dte_manip<=?";
 	$res=array();
-	$sql->Query($query);
+	$sql->QueryPrep($query,array($start,$end));
 	for($i=0; $i<$sql->rows; $i++)
 	{
 		$sql->GetRow($i);

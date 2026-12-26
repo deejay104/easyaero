@@ -4,13 +4,12 @@
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
-
-// ---- Permissions d'accès
-    if (!GetDroit("AccesComptaBilan")) { ApiForbiden("Forbidden access","AccesComptaBilan");  }
+	if (!GetDroit("AccesComptaBilan"))
+	{ ApiForbiden("","AccesComptaBilan"); }
+  
 
 
 // ---- Paramètres
-    $data=checkVar("data","array");
     $dte=checkVar("dte","numeric");
 
     $result=array("status"=>500,"data"=>array());
@@ -64,12 +63,12 @@
 
     $result["rubriques"]=RUBRIQUES_BILAN;
 
-	$query = "SELECT SUM(cpt.montant) AS solde FROM ".PREFIX_TBL."_compte AS cpt WHERE uid=".$MyOpt["uid_club"]." AND date_valeur>='".$dte."-01-01' AND date_valeur<'".($dte+1)."-01-01'";
+	$query = "SELECT SUM(cpt.montant) AS solde FROM ".PREFIX_TBL."_compte AS cpt WHERE uid=".$MyOpt["uid_club"]." AND date_valeur>='".$sql->Esc($dte)."-01-01' AND date_valeur<'".$sql->Esc(($dte+1)."-01-01")."'";
     $resClub=$sql->QueryRow($query);
     
 	$query = "SELECT cpt.uid AS id,usr.prenom,usr.nom,usr.rubrique, usr.virtuel, SUM(cpt.montant) AS solde FROM ".PREFIX_TBL."_compte AS cpt ";
 	$query.= "LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON usr.idcpt=cpt.uid ";
-	$query.= "WHERE date_valeur<'".($dte+1)."-01-01' GROUP BY cpt.uid ORDER BY cpt.uid";
+	$query.= "WHERE date_valeur<'".$sql->Esc(($dte+1)."-01-01")."' GROUP BY cpt.uid ORDER BY cpt.uid";
 
     $sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)

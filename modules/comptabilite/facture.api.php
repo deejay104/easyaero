@@ -9,7 +9,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaFactures")) { ApiForbiden("Forbidden access","AccesComptaFactures");  }
+    if (!GetDroit("AccesComptaFactures")) 
+    { ApiForbiden("Forbidden access","AccesComptaFactures");  }
 
 // ---- Paramètres
     $data=checkVar("data","array");
@@ -168,20 +169,14 @@
 
 function getFacture($id)
 {
-    global $MyOpt,$sql;
+    global $sql;
     $fac=array("data"=>array(),"lines"=>array(),"reglements"=>array());
-
-/*
-    $query = "SELECT *,(SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_compte WHERE rembfact=factures.id) AS payee FROM ".PREFIX_TBL."_factures AS factures ";
-    $query.= "WHERE actif='oui' AND id=".$id;
-    $res=$sql->QueryRow($query);
-*/
 
     $query = "SELECT *,";
     $query.="(SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_compte WHERE rembfact=factures.id) AS payee,";
     $query.="(SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_mouvement WHERE status='brouillon' AND deb=factures.uid AND rembfact=factures.id) AS attente ";
-    $query.="FROM ".PREFIX_TBL."_factures AS factures  WHERE id=".$id;
-    $res=$sql->QueryRow($query);
+    $query.="FROM ".PREFIX_TBL."_factures AS factures  WHERE id=?";
+    $res=$sql->QueryRowPrep($query,array($id));
 
 
     $montant=$res["montant"];

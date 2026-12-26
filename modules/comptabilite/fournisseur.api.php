@@ -1,13 +1,16 @@
 <?php
-    require_once (APP_ROOT."/class/user.inc.php");
-	require_once (APP_ROOT."/class/compte.inc.php");
-
 // ---- Refuse l'accès en direct
-	if ((!isset($token)) || ($token==""))
+    if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaFactures")) { ApiForbiden("Forbidden access","AccesComptaFactures");  }
+    if (!GetDroit("AccesComptaFactures")) 
+    { ApiForbiden("Forbidden access","AccesComptaFactures");  }
+
+// ---- Charge les librairies
+    require_once (APP_ROOT."/class/user.inc.php");
+	require_once (APP_ROOT."/class/compte.inc.php");
+
 
 // ---- Paramètres
     $data=checkVar("data","array");

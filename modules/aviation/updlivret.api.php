@@ -1,7 +1,11 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
+
+	if (!GetDroit("ModifSynthese"))
+	{ ApiForbiden("","ModifSynthese"); }
+  
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
 	require_once (CORE_ROOT."/class/document.inc.php");

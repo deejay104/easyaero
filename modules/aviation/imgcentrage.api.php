@@ -22,7 +22,7 @@
 
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
   
 // ---- Header de la page
@@ -56,13 +56,13 @@
 // ---- Charge les informations de l'avion
 	if ($id>0)
 	{
-		$query="SELECT cal.dte_deb, cal.dte_fin,avion.immatriculation,avion.tolerance,avion.centrage,avion.typegauge FROM ".PREFIX_TBL."_calendrier AS cal LEFT JOIN ".PREFIX_TBL."_ressources AS avion ON cal.uid_avion=avion.id WHERE cal.id='$id'";
-		$resvol=$sql->QueryRow($query);
+		$query="SELECT cal.dte_deb, cal.dte_fin,avion.immatriculation,avion.tolerance,avion.centrage,avion.typegauge FROM ".PREFIX_TBL."_calendrier AS cal LEFT JOIN ".PREFIX_TBL."_ressources AS avion ON cal.uid_avion=avion.id WHERE cal.id=?";
+		$resvol=$sql->QueryRow($query,array($id));
 	}
 	else if ($rid>0)
 	{
-		$query="SELECT avion.immatriculation,avion.tolerance,avion.centrage,avion.typegauge FROM ".PREFIX_TBL."_ressources AS avion WHERE id='$rid'";
-		$resvol=$sql->QueryRow($query);
+		$query="SELECT avion.immatriculation,avion.tolerance,avion.centrage,avion.typegauge FROM ".PREFIX_TBL."_ressources AS avion WHERE id=?";
+		$resvol=$sql->QueryRow($query,array($id));
 	}
 	else
 	{
@@ -85,8 +85,8 @@
 	}
 	
 	// Récupère la liste des passagers
-	$query = "SELECT * FROM ".PREFIX_TBL."_masses WHERE uid_vol='$id'";
-	$sql->Query($query);
+	$query = "SELECT * FROM ".PREFIX_TBL."_masses WHERE uid_vol=?";
+	$sql->Query($query,array($id));
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
 		$sql->GetRow($i);
@@ -176,7 +176,7 @@
 	$xx=0;
 	$yy=0;
 
-$i=0;
+	$i=0;
 	foreach ($tabplace as $k=>$v)
 	{
 		if (!isset($v["coef"])) { $v["coef"]=1; }

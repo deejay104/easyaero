@@ -1,7 +1,7 @@
 <?
 // ---- Refuse l'acc�s en direct
-	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+if ((!isset($token)) || ($token==""))
+{ ApiUnauthorized(); }
 
 // ----
 	$l=640;
@@ -11,8 +11,8 @@
 
 
 // ---- Load trace
-	$query="SELECT rte.id,rte.nom,wpt.description,wpt.lon,wpt.lat FROM ".PREFIX_TBL."_navroute AS rte LEFT JOIN ".PREFIX_TBL."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav='".$id."' ORDER BY ordre";
-	$sql->Query($query);
+	$query="SELECT rte.id,rte.nom,wpt.description,wpt.lon,wpt.lat FROM ".PREFIX_TBL."_navroute AS rte LEFT JOIN ".PREFIX_TBL."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav=? ORDER BY ordre";
+	$sql->QueryPrep($query,array($id));
 
 	error_log($query);		
 

@@ -4,7 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaExtrait")) { ApiForbiden("Forbidden access","AccesComptaExtrait");  }
+    if (!GetDroit("AccesComptaExtrait")) 
+    { ApiForbiden("Forbidden access","AccesComptaExtrait");  }
 
 // ---- Pointage
     $cloture=checkVar("cloture","varchar");
@@ -13,8 +14,8 @@
 
     foreach($data as $i=>$d)
     {
-        $query = "UPDATE ".PREFIX_TBL."_compte SET pointe='".$d["pointe"]."',fitid='".$d["fitid"]."' WHERE id='".$d["id"]."'";
-        $sql->Update($query);
+        $query = "UPDATE ".PREFIX_TBL."_compte SET pointe=?,fitid=? WHERE id=?";
+        $sql->UpdatePrep($query,array($d["pointe"],$d["fitid"],$d["id"]));
         $result["count"]=$result["count"]+1;
     }
 
@@ -23,8 +24,8 @@
     if ($cloture=="1")
     {
         $result["cloture"]=true;
-		$query="UPDATE ".PREFIX_TBL."_compte SET pointe='R' WHERE pointe='P' AND uid='".$MyOpt["uid_banque"]."'";
-		$sql->Update($query);
+		$query="UPDATE ".PREFIX_TBL."_compte SET pointe='R' WHERE pointe='P' AND uid=?";
+		$sql->UpdatePrep($query,array($MyOpt["uid_banque"]));
     }
 
 

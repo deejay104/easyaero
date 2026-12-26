@@ -1,22 +1,16 @@
 <?php
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
-	  { header("HTTP/1.0 401 Unauthorized"); exit; }
+	{ ApiUnauthorized(); }
 
   
 
 // ---- Récupère les paramètres
-	// $id=(is_numeric($_REQUEST["id"]) ? $_REQUEST["id"] : 0);
-	// $deb=(is_numeric($_REQUEST["deb"]) ? $_REQUEST["deb"] : 0);
-	// $fin=(is_numeric($_REQUEST["fin"]) ? $_REQUEST["fin"] : 0);
 
 	$id=checkVar("id","numeric");
 	$deb=checkVar("deb","numeric");
 	$fin=checkVar("fin","numeric");
 	$resa=checkVar("resa","numeric");
-
-//	$deb=strtotime("2013-08-07 17:00");
-//	$fin=strtotime("2013-08-07 18:00");
 
 // ---- Charge les informations sur le chargement
 	$ret=array();
@@ -28,7 +22,7 @@
 
 	if (($id>0) && ($deb>0) && ($fin>0))
 	{
-		$query="SELECT id FROM ".PREFIX_TBL."_calendrier AS cal WHERE uid_avion='$id' AND dte_deb<'".date("Y-m-d H:i:s",$fin)."' AND dte_fin>'".date("Y-m-d H:i:s",$deb)."' AND actif='oui'";
+		$query="SELECT id FROM ".PREFIX_TBL."_calendrier AS cal WHERE uid_avion='".$sql->Esc($id)."' AND dte_deb<'".date("Y-m-d H:i:s",$fin)."' AND dte_fin>'".date("Y-m-d H:i:s",$deb)."' AND actif='oui'";
 		$sql->Query($query);
 
 		if ($sql->rows>0)
@@ -81,6 +75,4 @@
 	}
 
 	echo json_encode($ret);
-	exit;
 
-?>
