@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesConfigComptes")) { FatalError("Accès non autorisé (AccesConfigComptes)"); }
+	if (!GetDroit("AccesConfigComptes")) 
+	{ FatalError("Accès non autorisé (AccesConfigComptes)"); }
 
 
 // ---- Affiche le menu
@@ -39,7 +40,7 @@
 	  	{
 			if ($num!="")
 			{
-				$sql->Edit("numcompte",PREFIX_TBL."_numcompte",$id,array("numcpt"=>$num,"type"=>$form_type[$id],"description"=>$form_description[$id]));
+				$sql->EditPrep("numcompte",PREFIX_TBL."_numcompte",$id,array("numcpt"=>$num,"type"=>$form_type[$id],"description"=>$form_description[$id]));
 			}
 		}
 		header('Location: /admin/comptes', true, 303);
@@ -52,7 +53,7 @@
 		$id=checkVar("id","numeric");
 		if ($id>0)
 		{
-			$sql->Edit("numcompte",PREFIX_TBL."_numcompte",$id,array("actif"=>"non"));		
+			$sql->EditPrep("numcompte",PREFIX_TBL."_numcompte",$id,array("actif"=>"non"));		
 		}
 		header('Location: /admin/comptes', true, 303);
     	exit;

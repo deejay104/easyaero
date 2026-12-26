@@ -31,7 +31,7 @@
 					affInformation($err,"error");
 				}
 				$ech->Save();
-				affInformation("Echéances saubegardées","ok");
+				affInformation("Echéances sauvegardées","ok");
 			}
 		}
 	}

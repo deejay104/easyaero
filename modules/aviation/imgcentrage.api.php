@@ -57,12 +57,12 @@
 	if ($id>0)
 	{
 		$query="SELECT cal.dte_deb, cal.dte_fin,avion.immatriculation,avion.tolerance,avion.centrage,avion.typegauge FROM ".PREFIX_TBL."_calendrier AS cal LEFT JOIN ".PREFIX_TBL."_ressources AS avion ON cal.uid_avion=avion.id WHERE cal.id=?";
-		$resvol=$sql->QueryRow($query,array($id));
+		$resvol=$sql->QueryRowPrep($query,array($id));
 	}
 	else if ($rid>0)
 	{
 		$query="SELECT avion.immatriculation,avion.tolerance,avion.centrage,avion.typegauge FROM ".PREFIX_TBL."_ressources AS avion WHERE id=?";
-		$resvol=$sql->QueryRow($query,array($id));
+		$resvol=$sql->QueryRowPrep($query,array($rid));
 	}
 	else
 	{
@@ -86,7 +86,7 @@
 	
 	// Récupère la liste des passagers
 	$query = "SELECT * FROM ".PREFIX_TBL."_masses WHERE uid_vol=?";
-	$sql->Query($query,array($id));
+	$sql->QueryPrep($query,array($id));
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
 		$sql->GetRow($i);

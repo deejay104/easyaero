@@ -14,7 +14,7 @@
 
 	$query ="SELECT * FROM ".PREFIX_TBL."_navpoints ";
 
-	$term=cherVar("term","varchar");
+	$term=checkVar("term","varchar");
 
 	if ($id>0)
 	{

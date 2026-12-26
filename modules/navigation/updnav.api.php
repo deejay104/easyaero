@@ -3,11 +3,11 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-// ---- V�rifie les param�tres
+// ---- Vérifie les paramètres
 	$id=checkVar("id","numeric");
 	$fonc=checkVar("fonc","varchar");
 
-// ---- R�cup�re les infos
+// ---- Récupère les infos
 	$ret=array();
 	$ret["type"]=$fonc;
 
@@ -36,11 +36,11 @@
 		$lat=checkVar("lat","varchar",10);
 
 		$td=array();
-		$td["nom"]=addslashes(utf8_decode(strtoupper($nom)));
-		$td["description"]=addslashes(utf8_decode($desc));
-		$td["taxe"]=addslashes(utf8_decode($taxe));
-		$td["lon"]=addslashes(utf8_decode($lon));
-		$td["lat"]=addslashes(utf8_decode($lat));
+		$td["nom"]=utf8_decode(strtoupper($nom));
+		$td["description"]=utf8_decode($desc);
+		$td["taxe"]=utf8_decode($taxe);
+		$td["lon"]=utf8_decode($lon);
+		$td["lat"]=utf8_decode($lat);
 		$td["uid_maj"]=$gl_uid;
 		$td["dte_maj"]=now();
 		$sql->Edit("navpoints",PREFIX_TBL."_navpoints",$id,$td);
@@ -48,5 +48,5 @@
 		$ret["result"]="OK";
 	}
 	
-// ---- Renvoie le r�sultat
+// ---- Renvoie le résultat
 	echo json_encode($ret);

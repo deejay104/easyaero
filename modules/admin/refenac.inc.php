@@ -43,7 +43,7 @@
 				$ref->Save();
 			}
 		}
-		header('Location: /admin/formations?page=exercices', true, 303);
+		header('Location: /admin/formations?page=refenac', true, 303);
     	exit;
 	}
 
@@ -56,7 +56,7 @@
 			$ref=new refenac_class($id,$sql);
 			$ref->Delete();
 		}
-		header('Location: /admin/formations?page=exercices', true, 303);
+		header('Location: /admin/formations?page=refenac', true, 303);
     	exit;
 	}
 
