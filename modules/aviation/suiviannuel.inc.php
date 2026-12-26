@@ -80,7 +80,7 @@
 	
 // ---- Liste des années
 
-	$query = "SELECT MIN(dte_deb) AS dtedeb FROM ".$MyOpt["tbl"]."_calendrier";
+	$query = "SELECT MIN(dte_deb) AS dtedeb FROM ".PREFIX_TBL."_calendrier";
 	$res=$sql->QueryRow($query);
 
 	$dte1=date("Y",strtotime($res["dtedeb"]));

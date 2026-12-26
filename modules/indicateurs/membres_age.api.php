@@ -30,7 +30,7 @@
         "5"=>array("id"=>5,"ordre"=>5,"nb"=>0,"tranche"=>"70 et +"),
     );
 
-    $query="SELECT * FROM ".$MyOpt["tbl"]."_utilisateurs WHERE actif='oui'";
+    $query="SELECT * FROM ".PREFIX_TBL."_utilisateurs WHERE actif='oui'";
 	$sql->Query($query);
     $now=time();
     for($i=0; $i<$sql->rows; $i++)

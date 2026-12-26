@@ -67,7 +67,7 @@ function listeTerrain($idresa,$idsynthese)
 {
 	global $MyOpt,$sql;
 	
-	$q ="SELECT id,nom FROM ".$MyOpt["tbl"]."_terrain ";
+	$q ="SELECT id,nom FROM ".PREFIX_TBL."_terrain ";
 	$q.="WHERE actif='oui' AND idresa='".$idresa."' AND idsynthese='".$idsynthese."'";
 	$sql->Query($q);
 

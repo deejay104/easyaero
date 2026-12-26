@@ -318,7 +318,7 @@ class rex_class extends objet_core
 
 		$sql=$this->sql;
 		$lst=array();
-		$query="SELECT id FROM ".$MyOpt["tbl"]."_evenement WHERE actif='oui' AND rex_id=".$this->id;
+		$query="SELECT id FROM ".PREFIX_TBL."_evenement WHERE actif='oui' AND rex_id=".$this->id;
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
 		{ 
@@ -336,7 +336,7 @@ function ListRex($sql,$fields=array())
 	$f=implode(",",$fields);
 	$lst=array();
  
-	$query="SELECT id".((count($fields)>0) ? ",".$f : "")." FROM ".$MyOpt["tbl"]."_rex WHERE actif='oui'";
+	$query="SELECT id".((count($fields)>0) ? ",".$f : "")." FROM ".PREFIX_TBL."_rex WHERE actif='oui'";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	  { 

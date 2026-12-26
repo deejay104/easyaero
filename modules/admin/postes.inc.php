@@ -52,7 +52,7 @@
 					"crediteur"=>$form_crediteur[$id],
 					"montant"=>$form_montant[$id]
 				);
-				$sql->Edit("poste",$MyOpt["tbl"]."_poste",$id,$t);
+				$sql->Edit("poste",PREFIX_TBL."_poste",$id,$t);
 			}
 	  	}
 		header('Location: /admin/postes', true, 303);
@@ -65,7 +65,7 @@
 		$id=checkVar("id","numeric");
 		if ($id>0)
 		{
-			$sql->Edit("poste",$MyOpt["tbl"]."_poste",$id,array("actif"=>"non"));		
+			$sql->Edit("poste",PREFIX_TBL."_poste",$id,array("actif"=>"non"));		
 		}
 		header('Location: /admin/postes', true, 303);
     	exit;			
@@ -73,7 +73,7 @@
 
 // ---- Affiche la page demandée
 	$lstcompte=array();
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_numcompte WHERE actif='oui' ORDER BY numcpt";
+	$query = "SELECT * FROM ".PREFIX_TBL."_numcompte WHERE actif='oui' ORDER BY numcpt";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
@@ -82,7 +82,7 @@
 	}
 
 	$lstusr=array();
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_utilisateurs AS usr WHERE actif='oui' AND virtuel='oui' ORDER BY prenom,nom";
+	$query = "SELECT * FROM ".PREFIX_TBL."_utilisateurs AS usr WHERE actif='oui' AND virtuel='oui' ORDER BY prenom,nom";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
@@ -93,7 +93,7 @@
 
 
 	// Liste des postes
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
+	$query = "SELECT * FROM ".PREFIX_TBL."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 

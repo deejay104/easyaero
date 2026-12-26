@@ -39,7 +39,7 @@ class mouvement_class{
 		global $gl_uid;
 
 		$this->sql=$sql;
-		$this->tbl=$MyOpt["tbl"];
+		$this->tbl=PREFIX_TBL;
 		$this->myuid=$gl_uid;
 
 		$this->id=0;
@@ -445,7 +445,7 @@ class mouvement_class{
 function AfficheDetailMouvement($id,$mid)
 { global $MyOpt,$sql;
 	$txt="Mouvement : ".$mid."\n";
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE mid=$mid AND mid>0 ORDER BY uid";
+	$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE mid=$mid AND mid>0 ORDER BY uid";
 	$sql->Query($query);
 	$t=array();
 	for($i=0; $i<$sql->rows; $i++)
@@ -473,7 +473,7 @@ function AfficheSignatureCompte($lid)
 	$ret["total"]=0;
 	$ret["previd"]=0;
 
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE id='".$lid."'";
+	$query="SELECT * FROM ".PREFIX_TBL."_compte WHERE id='".$lid."'";
 	$res_l=$sql->QueryRow($query);
 
 	if (!isset($res_l["id"]))
@@ -484,7 +484,7 @@ function AfficheSignatureCompte($lid)
 
 	if ($res_l["prevhash"]!=str_repeat('0', 64))
 	{
-		$query="SELECT id,mid,hash FROM ".$MyOpt["tbl"]."_compte WHERE hash='".$res_l["prevhash"]."'";
+		$query="SELECT id,mid,hash FROM ".PREFIX_TBL."_compte WHERE hash='".$res_l["prevhash"]."'";
 		$res_p=$sql->QueryRow($query);
 
 		if (!isset($res_p["mid"]))
@@ -507,7 +507,7 @@ function AfficheSignatureCompte($lid)
 
 	if ($res_l["mid"]>0)
 	{
-		$query="SELECT SUM(montant) AS total FROM ".$MyOpt["tbl"]."_compte WHERE mid='".$res_l["mid"]."'";
+		$query="SELECT SUM(montant) AS total FROM ".PREFIX_TBL."_compte WHERE mid='".$res_l["mid"]."'";
 		$res=$sql->QueryRow($query);
 
 		if ($res["total"]<>0)
@@ -544,7 +544,7 @@ function AfficheSignatureCompte($lid)
 function listCompteAttente($uid=0)
 {
 	global $MyOpt,$sql;
-	$query = "SELECT id FROM ".$MyOpt["tbl"]."_mouvement WHERE status='brouillon' ".(($uid>0) ? "AND tiers='".$uid."'" : "")." ORDER BY date_valeur,id";
+	$query = "SELECT id FROM ".PREFIX_TBL."_mouvement WHERE status='brouillon' ".(($uid>0) ? "AND tiers='".$uid."'" : "")." ORDER BY date_valeur,id";
 	$sql->Query($query);
 	
 	$tab=array();

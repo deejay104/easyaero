@@ -1,19 +1,19 @@
 <?
-// ---- Refuse l'accès en direct
+// ---- Refuse l'accï¿½s en direct
 	if ((!isset($token)) || ($token==""))
 	  { header("HTTP/1.0 401 Unauthorized"); exit; }
 
-// ---- Vérifie les paramètres
+// ---- Vï¿½rifie les paramï¿½tres
 	$id=checkVar("id","numeric");
 	$fonc=checkVar("fonc","varchar");
 
-// ---- Récupère les infos
+// ---- Rï¿½cupï¿½re les infos
 	$ret=array();
 	$ret["type"]=$fonc;
 
 	if (($fonc=="get") && ($id>0))
 	{
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_navpoints WHERE id='".$id."'";
+		$query = "SELECT * FROM ".PREFIX_TBL."_navpoints WHERE id='".$id."'";
 		$res=$sql->QueryRow($query);
 
 		if ($res["id"]>0)
@@ -43,12 +43,12 @@
 		$td["lat"]=addslashes(utf8_decode($lat));
 		$td["uid_maj"]=$gl_uid;
 		$td["dte_maj"]=now();
-		$sql->Edit("navpoints",$MyOpt["tbl"]."_navpoints",$id,$td);
+		$sql->Edit("navpoints",PREFIX_TBL."_navpoints",$id,$td);
 
 		$ret["result"]="OK";
 	}
 	
-// ---- Renvoie le résultat
+// ---- Renvoie le rï¿½sultat
 	echo json_encode($ret);
 ?><?
 

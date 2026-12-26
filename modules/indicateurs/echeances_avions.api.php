@@ -82,7 +82,7 @@
         );
 
         // Maintenance prévue
-        $query ="SELECT uid_ressource,type,dte_deb,status FROM ".$MyOpt["tbl"]."_maintenance WHERE actif='oui' AND dte_deb>='".now()."' AND uid_ressource='".$id."'";
+        $query ="SELECT uid_ressource,type,dte_deb,status FROM ".PREFIX_TBL."_maintenance WHERE actif='oui' AND dte_deb>='".now()."' AND uid_ressource='".$id."'";
     	$sql->Query($query);
 
         if ($sql->rows>0)

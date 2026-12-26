@@ -16,7 +16,7 @@
 
     $result["tier"]=$tier;
 
-    $query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ".(($tier=="B") ? " AND (debiteur='B' OR crediteur='B') " : "")." ORDER BY ordre,description";	
+    $query = "SELECT * FROM ".PREFIX_TBL."_poste WHERE actif='oui' ".(($tier=="B") ? " AND (debiteur='B' OR crediteur='B') " : "")." ORDER BY ordre,description";	
 	$sql->Query($query);
 
 	for($i=0; $i<$sql->rows; $i++)

@@ -155,7 +155,7 @@ class maint_class extends objet_core
 
 function GetActiveMaintenace($sql,$ress,$jour="")
 { global $MyOpt;
-	$query="SELECT id,status FROM ".$MyOpt["tbl"]."_maintenance WHERE (status<>'cloture' OR status<>'supprime') AND actif='oui' AND dte_deb<'$jour 23:59:59' AND dte_fin>='$jour' AND uid_ressource='$ress' ORDER BY dte_deb";
+	$query="SELECT id,status FROM ".PREFIX_TBL."_maintenance WHERE (status<>'cloture' OR status<>'supprime') AND actif='oui' AND dte_deb<'$jour 23:59:59' AND dte_fin>='$jour' AND uid_ressource='$ress' ORDER BY dte_deb";
 	$res=array();
 	$sql->Query($query);
 	$status=0;
@@ -184,7 +184,7 @@ function GetActiveMaintenace($sql,$ress,$jour="")
 
 function GetAllMaintenance($sql,$ress)
 { global $MyOpt;
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_maintenance WHERE actif='oui' ".(($ress>0) ? "AND uid_ressource='$ress'" : "" )." ORDER BY dte_deb DESC";
+	$query="SELECT id FROM ".PREFIX_TBL."_maintenance WHERE actif='oui' ".(($ress>0) ? "AND uid_ressource='$ress'" : "" )." ORDER BY dte_deb DESC";
 	$res=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
@@ -243,8 +243,8 @@ class fichemaint_class extends objet_core
 
 function GetActiveFiche($sql,$ress=0,$maint=0)
 { global $MyOpt;
-	$query ="SELECT fiche.id FROM ".$MyOpt["tbl"]."_maintfiche AS fiche ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_ressources AS ress ON fiche.uid_avion=ress.id ";
+	$query ="SELECT fiche.id FROM ".PREFIX_TBL."_maintfiche AS fiche ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_ressources AS ress ON fiche.uid_avion=ress.id ";
 	$query.="WHERE fiche.actif='oui' AND fiche.uid_valid>0 AND (fiche.traite='non' ".(($maint>0) ? " OR fiche.uid_planif='$maint'" : "").") ".(($ress>0) ? " AND fiche.uid_avion='$ress'" : "")." AND ress.actif='oui' ORDER BY fiche.dte_creat DESC";
 	$lstfiche=array();
 	$sql->Query($query);
@@ -259,7 +259,7 @@ function GetActiveFiche($sql,$ress=0,$maint=0)
 
 function GetValideFiche($sql,$ress)
 { global $MyOpt;
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_maintfiche WHERE actif='oui' AND uid_valid=0 ORDER BY dte_creat DESC";
+	$query="SELECT id FROM ".PREFIX_TBL."_maintfiche WHERE actif='oui' AND uid_valid=0 ORDER BY dte_creat DESC";
 
 	$lstfiche=array();
 	$sql->Query($query);
@@ -303,7 +303,7 @@ class atelier_class extends objet_core
 
 function GetActiveAteliers($sql)
 { global $MyOpt;
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_maintatelier WHERE actif='oui' ORDER BY nom";
+	$query="SELECT id FROM ".PREFIX_TBL."_maintatelier WHERE actif='oui' ORDER BY nom";
 	$res=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)

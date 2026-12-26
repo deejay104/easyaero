@@ -77,14 +77,14 @@
 // ---- Masque une ligne
 	if (($hideline>0) && GetDroit("EnregistreFacture"))
 	{
-		$query="UPDATE ".$MyOpt["tbl"]."_compte SET facture='NOFAC' WHERE id='".$hideline."'";
+		$query="UPDATE ".PREFIX_TBL."_compte SET facture='NOFAC' WHERE id='".$hideline."'";
 		$sql->Update($query);
 	}
 
 // ---- Relance une facture
 	if (($fonc=="relance") && ($facid>0) && (GetDroit("PayerFacture")))
 	{
-		// $query ="SELECT factures.*, utilisateurs.id AS myid, utilisateurs.prenom, utilisateurs.nom, utilisateurs.mail FROM ".$MyOpt["tbl"]."_factures AS factures LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS utilisateurs ON factures.uid=utilisateurs.id WHERE factures.id='$facid' ";
+		// $query ="SELECT factures.*, utilisateurs.id AS myid, utilisateurs.prenom, utilisateurs.nom, utilisateurs.mail FROM ".PREFIX_TBL."_factures AS factures LEFT JOIN ".PREFIX_TBL."_utilisateurs AS utilisateurs ON factures.uid=utilisateurs.id WHERE factures.id='$facid' ";
 		//$query.=" AND utilisateurs.id=162 ";
 		// $val=$sql->QueryRow($query);
 
@@ -148,11 +148,11 @@
 			// Rembourse le compte membre
 			if ($fonc=="Compte")
 			{
-				// $query="SELECT description FROM ".$MyOpt["tbl"]."_poste WHERE id='".$MyOpt["id_PosteFacture"]."'";
+				// $query="SELECT description FROM ".PREFIX_TBL."_poste WHERE id='".$MyOpt["id_PosteFacture"]."'";
 				// $res2=$sql->QueryRow($query);
-		 	  	// $query="INSERT INTO ".$MyOpt["tbl"]."_compte SET uid='".$usr."', tiers='".$usr."', montant='-".$montant."', poste='".$res2["description"]."', commentaire='Prélèvement compte pour facture $facid', date_valeur='".now()."', facture='NOFAC', rembfact='', uid_creat='$uid', date_creat='".now()."'";
+		 	  	// $query="INSERT INTO ".PREFIX_TBL."_compte SET uid='".$usr."', tiers='".$usr."', montant='-".$montant."', poste='".$res2["description"]."', commentaire='Prélèvement compte pour facture $facid', date_valeur='".now()."', facture='NOFAC', rembfact='', uid_creat='$uid', date_creat='".now()."'";
 				// $sql->Insert($query);
-		 	  	// $query="INSERT INTO ".$MyOpt["tbl"]."_compte SET uid='".$usr."', tiers='".$usr."', montant='".$montant."', poste='".$res2["description"]."', commentaire='Règlement facture $facid (".$fonc.")', date_valeur='".now()."', facture='NOFAC', rembfact='$facid', uid_creat='$gl_uid', date_creat='".now()."'";
+		 	  	// $query="INSERT INTO ".PREFIX_TBL."_compte SET uid='".$usr."', tiers='".$usr."', montant='".$montant."', poste='".$res2["description"]."', commentaire='Règlement facture $facid (".$fonc.")', date_valeur='".now()."', facture='NOFAC', rembfact='$facid', uid_creat='$gl_uid', date_creat='".now()."'";
 				// $sql->Insert($query);
 
 // La classe facture initialise le champ rembfact pour les 2 lignes
@@ -199,9 +199,9 @@
 				$mvt->Save();
 				$mvt->Debite();
 
-				// $query="INSERT INTO ".$MyOpt["tbl"]."_compte SET uid='$usr', tiers='".$MyOpt["uid_banque"]."', montant='".$montant."', poste='".$res2["description"]."', commentaire='Règlement facture $facid (".$fonc.")', date_valeur='".now()."', facture='NOFAC', rembfact='$facid', uid_creat='$uid', date_creat='".now()."'";
+				// $query="INSERT INTO ".PREFIX_TBL."_compte SET uid='$usr', tiers='".$MyOpt["uid_banque"]."', montant='".$montant."', poste='".$res2["description"]."', commentaire='Règlement facture $facid (".$fonc.")', date_valeur='".now()."', facture='NOFAC', rembfact='$facid', uid_creat='$uid', date_creat='".now()."'";
 				// $sql->Insert($query);
-		 	  	// $query="INSERT INTO ".$MyOpt["tbl"]."_compte SET uid='".$MyOpt["uid_banque"]."', tiers='$usr', montant='-".$montant."', poste='".$res2["description"]."', commentaire='Règlement facture $facid (".$fonc.")', date_valeur='".now()."', facture='NOFAC', rembfact='$facid', uid_creat='$gl_uid', date_creat='".now()."'";
+		 	  	// $query="INSERT INTO ".PREFIX_TBL."_compte SET uid='".$MyOpt["uid_banque"]."', tiers='$usr', montant='-".$montant."', poste='".$res2["description"]."', commentaire='Règlement facture $facid (".$fonc.")', date_valeur='".now()."', facture='NOFAC', rembfact='$facid', uid_creat='$gl_uid', date_creat='".now()."'";
 				// $sql->Insert($query);
 
 				if ($MyOpt["CompenseClub"]=="on")
@@ -209,9 +209,9 @@
 				  	$facusr=new user_class($fac->uid,$sql);
 				  	
 					// Compte le compte du club
-			 	  	$query="INSERT INTO ".$MyOpt["tbl"]."_compte SET uid='".$MyOpt["uid_club"]."', tiers='".$MyOpt["uid_banque"]."', montant='-".$montant."', poste='".$res2["description"]."', commentaire='Facture $facid (".$facusr->fullname.")', date_valeur='".now()."', facture='$facid', uid_creat='$gl_uid', date_creat='".now()."'";
+			 	  	$query="INSERT INTO ".PREFIX_TBL."_compte SET uid='".$MyOpt["uid_club"]."', tiers='".$MyOpt["uid_banque"]."', montant='-".$montant."', poste='".$res2["description"]."', commentaire='Facture $facid (".$facusr->fullname.")', date_valeur='".now()."', facture='$facid', uid_creat='$gl_uid', date_creat='".now()."'";
 					$sql->Insert($query);
-			 	  	$query="INSERT INTO ".$MyOpt["tbl"]."_compte SET uid='".$MyOpt["uid_banque"]."', tiers='".$MyOpt["uid_club"]."', montant='".$montant."', poste='".$res2["description"]."', commentaire='Facture $facid (".$facusr->fullname.")', date_valeur='".now()."', facture='$facid', uid_creat='$uid', date_creat='".now()."'";
+			 	  	$query="INSERT INTO ".PREFIX_TBL."_compte SET uid='".$MyOpt["uid_banque"]."', tiers='".$MyOpt["uid_club"]."', montant='".$montant."', poste='".$res2["description"]."', commentaire='Facture $facid (".$facusr->fullname.")', date_valeur='".now()."', facture='$facid', uid_creat='$uid', date_creat='".now()."'";
 					$sql->Insert($query);
 				  }
 			}

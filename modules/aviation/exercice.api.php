@@ -46,8 +46,8 @@
 			$type="panne";
 		}
 		
-		$query ="SELECT prog.id,prog.refffa, exo.description,exo.module,progression, exo.type FROM ".$MyOpt["tbl"]."_exercice_conf AS exo ";
-		$query.="LEFT JOIN ".$MyOpt["tbl"]."_exercice_prog AS prog ON exo.id=prog.idexercice ";
+		$query ="SELECT prog.id,prog.refffa, exo.description,exo.module,progression, exo.type FROM ".PREFIX_TBL."_exercice_conf AS exo ";
+		$query.="LEFT JOIN ".PREFIX_TBL."_exercice_prog AS prog ON exo.id=prog.idexercice ";
 
 		if ($term!="")
 		{
@@ -80,7 +80,7 @@
 
 		if ($ref!="")
 		{
-			$query="SELECT * FROM ".$MyOpt["tbl"]."_reference AS ref ";
+			$query="SELECT * FROM ".PREFIX_TBL."_reference AS ref ";
 			$query.="WHERE refffa='".$ref."' AND idformation='".$idformation."' AND actif='oui' ";
 
 			$res=$sql->QueryRow($query);

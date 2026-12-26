@@ -83,12 +83,12 @@
 	}
 
 	// Calcul le nombre ligne totale
-	$query = "SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_navpoints WHERE ".$q;
+	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_navpoints WHERE ".$q;
 	$res=$sql->QueryRow($query);
 	$totligne=$res["nb"];
 
 	// Récupération des lignes
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_navpoints ".(($q!="") ? "WHERE ".$q : "")." ORDER BY ".$order." ".((($trie=="i") || ($trie=="")) ? "DESC" : "").", id DESC LIMIT ".$ts.",".$tl;
+	$query="SELECT * FROM ".PREFIX_TBL."_navpoints ".(($q!="") ? "WHERE ".$q : "")." ORDER BY ".$order." ".((($trie=="i") || ($trie=="")) ? "DESC" : "").", id DESC LIMIT ".$ts.",".$tl;
 	$sql->Query($query);
 	$tabValeur=array();
 	for($i=0; $i<$sql->rows; $i++)

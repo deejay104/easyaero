@@ -28,7 +28,7 @@
 
 	if (($id>0) && ($deb>0) && ($fin>0))
 	{
-		$query="SELECT id FROM ".$MyOpt["tbl"]."_calendrier AS cal WHERE uid_avion='$id' AND dte_deb<'".date("Y-m-d H:i:s",$fin)."' AND dte_fin>'".date("Y-m-d H:i:s",$deb)."' AND actif='oui'";
+		$query="SELECT id FROM ".PREFIX_TBL."_calendrier AS cal WHERE uid_avion='$id' AND dte_deb<'".date("Y-m-d H:i:s",$fin)."' AND dte_fin>'".date("Y-m-d H:i:s",$deb)."' AND actif='oui'";
 		$sql->Query($query);
 
 		if ($sql->rows>0)

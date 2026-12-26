@@ -78,14 +78,14 @@
 // ---- Facture la manifestation aux participants
 	if (($fonc=="facture") && ($id>0) && GetDroit("FactureManips"))
 	{
-		$query="SELECT * FROM ".$MyOpt["tbl"]."_manips WHERE id='$id'";
+		$query="SELECT * FROM ".PREFIX_TBL."_manips WHERE id='$id'";
 		$res=$sql->QueryRow($query);
 
 		$txt="1=0 ";
 
 		$query ="SELECT usr.id,usr.nom, usr.prenom, usr.idcpt, participants.participe, participants.nb ";
-		$query.="FROM ".$MyOpt["tbl"]."_utilisateurs AS usr ";
-		$query.="LEFT JOIN ".$MyOpt["tbl"]."_participants AS participants ON usr.id=participants.idusr AND participants.idmanip=$id ";
+		$query.="FROM ".PREFIX_TBL."_utilisateurs AS usr ";
+		$query.="LEFT JOIN ".PREFIX_TBL."_participants AS participants ON usr.id=participants.idusr AND participants.idmanip=$id ";
 		$query.="WHERE usr.actif='oui' AND usr.virtuel='non' AND participants.participe='Y'";
 	 	$sql->Query($query);
 
@@ -135,7 +135,7 @@
 		{
 			affInformation($nbmvt." Mouvement".(($nbmvt>1) ? "s" : "")." enregistré".(($nbmvt>1) ? "s" : ""),"ok");
 
-			$query="UPDATE ".$MyOpt["tbl"]."_manips SET facture='oui' WHERE id='$id'";
+			$query="UPDATE ".PREFIX_TBL."_manips SET facture='oui' WHERE id='$id'";
 			$sql->Update($query);
 		}
 
@@ -147,7 +147,7 @@
 	if (($fonc=="supprimer") && ($id>0))
 	{
 		$manip->Delete();
-		$query= "DELETE FROM ".$MyOpt["tbl"]."_participants WHERE idmanip='".$id."'";
+		$query= "DELETE FROM ".PREFIX_TBL."_participants WHERE idmanip='".$id."'";
 		$sql->Delete($query);
 		header('Location: /manifestations', true, 303);
     	exit;
@@ -161,20 +161,20 @@
 
 	if (($fonc=="ok") && ($id>0))
 	{
-		$query="SELECT * FROM ".$MyOpt["tbl"]."_participants WHERE idmanip='$id' AND idusr='$idusr' AND participe='Y'";
+		$query="SELECT * FROM ".PREFIX_TBL."_participants WHERE idmanip='$id' AND idusr='$idusr' AND participe='Y'";
 		$ins=$sql->QueryRow($query);
 
-		$query="DELETE FROM ".$MyOpt["tbl"]."_participants WHERE idmanip='$id' AND idusr='$idusr' AND participe='N'";
+		$query="DELETE FROM ".PREFIX_TBL."_participants WHERE idmanip='$id' AND idusr='$idusr' AND participe='N'";
 		$sql->Delete($query);
 
 		if ((isset($ins["idusr"])) && ($ins["idusr"]>0))
 		{
-			$query="UPDATE ".$MyOpt["tbl"]."_participants SET nb='".($ins["nb"]+1)."', uid_creat='$uid', dte_creat='".now()."' WHERE idmanip='$id' AND idusr='$idusr' AND participe='Y'";
+			$query="UPDATE ".PREFIX_TBL."_participants SET nb='".($ins["nb"]+1)."', uid_creat='$uid', dte_creat='".now()."' WHERE idmanip='$id' AND idusr='$idusr' AND participe='Y'";
 			$sql->Update($query);
 		}
 		else
 		{
-			$query="INSERT INTO ".$MyOpt["tbl"]."_participants SET idmanip='$id', idusr='$idusr', participe='Y', nb='1', uid_creat='$uid', dte_creat='".now()."'";
+			$query="INSERT INTO ".PREFIX_TBL."_participants SET idmanip='$id', idusr='$idusr', participe='Y', nb='1', uid_creat='$uid', dte_creat='".now()."'";
 			$sql->Insert($query);
 		}
 
@@ -183,9 +183,9 @@
 	}
 	elseif (($fonc=="nok") && ($id>0))
 	{
-		$query="DELETE FROM ".$MyOpt["tbl"]."_participants WHERE idmanip='$id' AND idusr='$idusr'";
+		$query="DELETE FROM ".PREFIX_TBL."_participants WHERE idmanip='$id' AND idusr='$idusr'";
 		$sql->Delete($query);
-		$query="INSERT INTO ".$MyOpt["tbl"]."_participants SET idmanip='$id', idusr='$idusr', participe='N', uid_creat='$uid', dte_creat='".now()."'";
+		$query="INSERT INTO ".PREFIX_TBL."_participants SET idmanip='$id', idusr='$idusr', participe='N', uid_creat='$uid', dte_creat='".now()."'";
 		$sql->Insert($query);
 		header('Location: /manifestations/detail?id='.$id, true, 303);
     	exit;
@@ -263,7 +263,7 @@
 
 		$order=(($MyOpt["globalTrie"]=="nom") ? "nom,prenom" : "prenom,nom");
 
-		$query="SELECT usr.id,usr.nom, usr.prenom, participants.participe, participants.nb FROM ".$MyOpt["tbl"]."_utilisateurs AS usr LEFT JOIN ".$MyOpt["tbl"]."_participants AS participants ON usr.id=participants.idusr AND participants.idmanip=$id WHERE usr.actif='oui' AND usr.virtuel='non' AND ($txt) ORDER BY ".$order;
+		$query="SELECT usr.id,usr.nom, usr.prenom, participants.participe, participants.nb FROM ".PREFIX_TBL."_utilisateurs AS usr LEFT JOIN ".PREFIX_TBL."_participants AS participants ON usr.id=participants.idusr AND participants.idmanip=$id WHERE usr.actif='oui' AND usr.virtuel='non' AND ($txt) ORDER BY ".$order;
 	   	$sql->Query($query);
 
 		$txt_ok="";
@@ -329,7 +329,7 @@
 	  }
 
 // ---- Liste des autres manips
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_manips WHERE dte_manip='".$manip->data["dte_manip"]."' AND actif='oui' ORDER BY id";
+	$query="SELECT * FROM ".PREFIX_TBL."_manips WHERE dte_manip='".$manip->data["dte_manip"]."' AND actif='oui' ORDER BY id";
 	$sql->Query($query);
 
 	if ($sql->rows>1)

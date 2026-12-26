@@ -36,7 +36,7 @@
 
 // ---- Charge les tarifs
   	$tabTarif=array();
-	$query="SELECT tarifs.*,mvt.debiteur FROM ".$MyOpt["tbl"]."_tarifs AS tarifs LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON tarifs.poste=mvt.id";		
+	$query="SELECT tarifs.*,mvt.debiteur FROM ".PREFIX_TBL."_tarifs AS tarifs LEFT JOIN ".PREFIX_TBL."_poste AS mvt ON tarifs.poste=mvt.id";		
 	$sql->Query($query);		
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
@@ -126,7 +126,7 @@
 				{
 					if (($form_horadeb[$k]=="0") && ($form_horafin[$k]=="0"))
 					{
-						$query="UPDATE ".$MyOpt["tbl"]."_calendrier SET temps='0', prix=0, tpsreel=0, edite='non' WHERE id=".$k;
+						$query="UPDATE ".PREFIX_TBL."_calendrier SET temps='0', prix=0, tpsreel=0, edite='non' WHERE id=".$k;
 						$sql->Update($query);
 					}
 				}
@@ -253,7 +253,7 @@
 				
 				if ($form_calid[$id]>0)
 				{
-				  	$query="UPDATE ".$MyOpt["tbl"]."_calendrier SET prix='".$mvt->montant."', edite='non' WHERE id=".$form_calid[$id];
+				  	$query="UPDATE ".PREFIX_TBL."_calendrier SET prix='".$mvt->montant."', edite='non' WHERE id=".$form_calid[$id];
 				  	// echo "$query<BR>";
 				  	$sql->Update($query);
   				}
@@ -329,14 +329,14 @@
 		// Récupère la plus vieille date de saisie des vols
 		$horadeb_prec=0;
 
-		// $query = "SELECT dte_deb,horafin FROM ".$MyOpt["tbl"]."_calendrier WHERE prix>0 AND uid_avion='$idavion' ORDER BY dte_deb DESC LIMIT 0,1";
+		// $query = "SELECT dte_deb,horafin FROM ".PREFIX_TBL."_calendrier WHERE prix>0 AND uid_avion='$idavion' ORDER BY dte_deb DESC LIMIT 0,1";
 		// $res=$sql->QueryRow($query);
 		// $dte=$res["dte_deb"];
 		// $horadeb_prec=$res["horafin"];
 
 		// Liste des vols réservés
 		$query = "SELECT id ";
-		$query.= "FROM ".$MyOpt["tbl"]."_calendrier ";
+		$query.= "FROM ".PREFIX_TBL."_calendrier ";
 		// $query.= "WHERE dte_deb>='$dte' AND dte_deb<'".now()."' AND actif='oui' AND prix=0 AND uid_avion='$idavion' ORDER BY dte_deb,horadeb";
 		$query.= "WHERE dte_deb<'".now()."' AND actif='oui' AND edite='oui' AND blocker='non' AND uid_avion='".$idavion."' ORDER BY dte_deb,horadeb";
 		$sql->Query($query);
@@ -451,7 +451,7 @@
 			$tmpl_x->assign("distance_vols", "0");
 			if ($resa["resa"]->destination!="LOCAL")
 			{
-				$query="SELECT description, lon, lat FROM ".$MyOpt["tbl"]."_navpoints AS wpt WHERE nom='".$resa["resa"]->destination."'";
+				$query="SELECT description, lon, lat FROM ".PREFIX_TBL."_navpoints AS wpt WHERE nom='".$resa["resa"]->destination."'";
 				$res=$sql->QueryRow($query);
 
 				if ((isset($res["description"])) && ($res["description"]!=""))

@@ -48,7 +48,7 @@
 	myPrint("Script pour la notification de nouvelle facture.");
 
 // ---- Lit les factures
-	$query ="SELECT factures.*, utilisateurs.id AS myid, utilisateurs.prenom, utilisateurs.nom, utilisateurs.mail FROM ".$MyOpt["tbl"]."_factures AS factures LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS utilisateurs ON factures.uid=utilisateurs.id WHERE factures.email='N' ";
+	$query ="SELECT factures.*, utilisateurs.id AS myid, utilisateurs.prenom, utilisateurs.nom, utilisateurs.mail FROM ".PREFIX_TBL."_factures AS factures LEFT JOIN ".PREFIX_TBL."_utilisateurs AS utilisateurs ON factures.uid=utilisateurs.id WHERE factures.email='N' ";
 //$query.=" AND utilisateurs.id=162 ";
 
 	if ($gl_mode!="batch")
@@ -90,7 +90,7 @@
 		unset($mail);
 		unset($attach);
 
-		$query ="UPDATE ".$MyOpt["tbl"]."_factures AS factures SET factures.email='Y' WHERE factures.id='".$val["id"]."' ";
+		$query ="UPDATE ".PREFIX_TBL."_factures AS factures SET factures.email='Y' WHERE factures.id='".$val["id"]."' ";
 		$sql->Query($query);
 		
 	}

@@ -12,7 +12,7 @@
 // ---- 
 	$result=array();
 
-	$query ="SELECT * FROM ".$MyOpt["tbl"]."_navpoints ";
+	$query ="SELECT * FROM ".PREFIX_TBL."_navpoints ";
 
 	if ($id>0)
 	{

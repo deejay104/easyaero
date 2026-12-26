@@ -26,7 +26,7 @@
 
 <?
 
-// ---- Lit les paramètres
+// ---- Lit les paramï¿½tres
 //	$id=$HTTP_GET_VARS["id"];
 exit;
 	if (file_exists("temp/check.txt"))
@@ -36,7 +36,7 @@ exit;
 
 	if ((time()-$t)<7*24*3600)
 	  {
-	  	$txt.=myPrint("Ce script ne peut s'exécuter que tous les 7 jours.");
+	  	$txt.=myPrint("Ce script ne peut s'exï¿½cuter que tous les 7 jours.");
 	  }
 	else
 	  {
@@ -49,8 +49,8 @@ exit;
 	
 		$txt.=myPrint("Script pour mail de rappel.");
 
-// ---- Mail du président
-		$query="SELECT ".$MyOpt["tbl"]."_utilisateurs.mail FROM ".$MyOpt["tbl"]."_utilisateurs WHERE droits LIKE '%PRE%' AND actif='oui'";
+// ---- Mail du prï¿½sident
+		$query="SELECT ".PREFIX_TBL."_utilisateurs.mail FROM ".PREFIX_TBL."_utilisateurs WHERE droits LIKE '%PRE%' AND actif='oui'";
 		$sql->Query($query);
 		
 		$tabPre=array();
@@ -62,10 +62,10 @@ exit;
 		}
 		$mailpre=$tabPre[0];
 
-		$txt.=myPrint("Président : '$mailpre'");
+		$txt.=myPrint("Prï¿½sident : '$mailpre'");
 
-// ---- Mail du trésorier
-		$query="SELECT ".$MyOpt["tbl"]."_utilisateurs.mail FROM ".$MyOpt["tbl"]."_utilisateurs WHERE droits LIKE '%TRE%' AND actif='oui'";
+// ---- Mail du trï¿½sorier
+		$query="SELECT ".PREFIX_TBL."_utilisateurs.mail FROM ".PREFIX_TBL."_utilisateurs WHERE droits LIKE '%TRE%' AND actif='oui'";
 		$sql->Query($query);
 		
 		$tabTre=array();
@@ -77,11 +77,11 @@ exit;
 		}
 		$mailtre=$tabTre[0];
 
-		$txt.=myPrint("Trésorier : '$mailtre'");
+		$txt.=myPrint("Trï¿½sorier : '$mailtre'");
 
 // ---- Liste les comptes actifs
 
-		$query="SELECT usr.id, usr.nom, usr.prenom, usr.mail, usr.dte_licence, usr.dte_medicale, usr.decouvert, usr.type, SUM(cpt.montant) AS total FROM ".$MyOpt["tbl"]."_utilisateurs AS usr, ".$MyOpt["tbl"]."_compte AS cpt WHERE usr.id = cpt.uid AND usr.actif<>'non' AND usr.virtuel='non' GROUP BY usr.id";
+		$query="SELECT usr.id, usr.nom, usr.prenom, usr.mail, usr.dte_licence, usr.dte_medicale, usr.decouvert, usr.type, SUM(cpt.montant) AS total FROM ".PREFIX_TBL."_utilisateurs AS usr, ".PREFIX_TBL."_compte AS cpt WHERE usr.id = cpt.uid AND usr.actif<>'non' AND usr.virtuel='non' GROUP BY usr.id";
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
 		  { 
@@ -101,7 +101,7 @@ exit;
 	
 				$mail=nl2br(str_replace("{solde}",$sql->data["total"],$mail));
 	
-				$ret=MyMail($mailtre,$sql->data["mail"],$tabTre,"[".$MyOpt["site_title"]."] : Ton compte est à découvert",$mail,"");
+				$ret=MyMail($mailtre,$sql->data["mail"],$tabTre,"[".$MyOpt["site_title"]."] : Ton compte est ï¿½ dï¿½couvert",$mail,"");
 		  }
 	
 			if ( ($sql->data["dte_licence"]!="0000-00-00") && (($sql->data["dte_licence"]=='pilote') || ($sql->data["dte_licence"]=='eleve') || ($sql->data["dte_licence"]=='instructeur')) )
@@ -116,7 +116,7 @@ exit;
 					  { $mail.=$ligne; }
 					$mail=nl2br(str_replace("{type}","ta licence",$mail));
 	
-					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validité de ta licence échue",$mail,"");
+					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validitï¿½ de ta licence ï¿½chue",$mail,"");
 			  }
 				else if ((date_diff_txt($sql->data["dte_licence"],date("Y-m-d"))>-31*24*3600) && (date_diff_txt($sql->data["dte_licence"],date("Y-m-d"))<-23*24*3600))
 			  {
@@ -128,7 +128,7 @@ exit;
 					  { $mail.=$ligne; }
 					$mail=str_replace("{type}","ta licence",$mail);
 	
-					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validité de ta licence périmée dans le mois",$mail,"");
+					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validitï¿½ de ta licence pï¿½rimï¿½e dans le mois",$mail,"");
 			  }
 		  }
 		
@@ -142,9 +142,9 @@ exit;
 					$mail = '';
 					foreach($tmail as $ligne)
 					  { $mail.=$ligne; }
-					$mail=str_replace("{type}","ta visite médicale",$mail);
+					$mail=str_replace("{type}","ta visite mï¿½dicale",$mail);
 	
-					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validité de ta visite médicale échue",$mail,"");
+					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validitï¿½ de ta visite mï¿½dicale ï¿½chue",$mail,"");
 				  }
 				else if ((date_diff_txt($sql->data["dte_medicale"],date("Y-m-d"))>-30*24*3600) && (date_diff_txt($sql->data["dte_medicale"],date("Y-m-d"))<-23*24*3600))
 				  {
@@ -154,9 +154,9 @@ exit;
 					$mail = '';
 					foreach($tmail as $ligne)
 					  { $mail.=$ligne; }
-					$mail=str_replace("{type}","ta visite médicale",$mail);
+					$mail=str_replace("{type}","ta visite mï¿½dicale",$mail);
 	
-					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validité de ta visite médicale périmée dans le mois",$mail,"");
+					$ret=MyMail($mailpre,$sql->data["mail"],$tabPre,"[".$MyOpt["site_title"]."] : Validitï¿½ de ta visite mï¿½dicale pï¿½rimï¿½e dans le mois",$mail,"");
 				  }
 			  }
 	

@@ -2,7 +2,7 @@
 	// --------------------------
     $t=array("idvol","uid_pilote","uid_instructeur","uid_avion","status","type","dte_vol","module","nb_att","nb_rmg","tps_theo","sid_instructeur","sdte_instructeur","sip_instructeur","nonce_instructeur");
 
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_synthese WHERE skey_instructeur<>'' ORDER BY id";
+	$query="SELECT * FROM ".PREFIX_TBL."_synthese WHERE skey_instructeur<>'' ORDER BY id";
 	$res=$sql->Query($query);
 
 	$q=array();
@@ -24,7 +24,7 @@
 		$hmachash=hash_hmac('sha256', $payload, HMAC_KEY);
 		$hash=hash('sha256', $hmachash);
 
-        $q[]="UPDATE `".$MyOpt["tbl"]."_synthese` SET nonce_instructeur='".$nonce."', sip_instructeur='null', skey_instructeur='".$hash."' WHERE id='".$sql->data["id"]."'";
+        $q[]="UPDATE `".PREFIX_TBL."_synthese` SET nonce_instructeur='".$nonce."', sip_instructeur='null', skey_instructeur='".$hash."' WHERE id='".$sql->data["id"]."'";
 		//$sql->Update($query);
     }
 
@@ -36,7 +36,7 @@
 	// --------------------------
     $t=array("idvol","uid_pilote","uid_instructeur","uid_avion","status","type","dte_vol","module","nb_att","nb_rmg","tps_theo","sid_pilote","sdte_pilote","sip_pilote","nonce_pilote");
 
-    $query="SELECT * FROM ".$MyOpt["tbl"]."_synthese WHERE skey_pilote<>'' ORDER BY id";
+    $query="SELECT * FROM ".PREFIX_TBL."_synthese WHERE skey_pilote<>'' ORDER BY id";
 	$res=$sql->Query($query);
 
 	$q=array();
@@ -58,7 +58,7 @@
 		$hmachash=hash_hmac('sha256', $payload, HMAC_KEY);
 		$hash=hash('sha256', $hmachash);
 
-        $q[]="UPDATE `".$MyOpt["tbl"]."_synthese` SET nonce_pilote='".$nonce."', sip_pilote='null', skey_pilote='".$hash."' WHERE id='".$sql->data["id"]."'";
+        $q[]="UPDATE `".PREFIX_TBL."_synthese` SET nonce_pilote='".$nonce."', sip_pilote='null', skey_pilote='".$hash."' WHERE id='".$sql->data["id"]."'";
 		//$sql->Update($query);
     }
 

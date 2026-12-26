@@ -64,7 +64,7 @@
 
 // ---- Liste des années
 
-	$query = "SELECT MIN(date_valeur) AS dtedeb FROM ".$MyOpt["tbl"]."_compte";
+	$query = "SELECT MIN(date_valeur) AS dtedeb FROM ".PREFIX_TBL."_compte";
 	$res=$sql->QueryRow($query);
 
 	$dte1=date("Y",strtotime($res["dtedeb"]));
@@ -202,7 +202,7 @@
 
 	if ($poste=="")
 	  {
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='".($annee-1)."-01-01' AND date_valeur<'".(($mois=="") ? "$annee-01-01" : ($annee-1)."-".$mois )."' ORDER BY poste";
+		$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE uid=$id AND date_valeur>='".($annee-1)."-01-01' AND date_valeur<'".(($mois=="") ? "$annee-01-01" : ($annee-1)."-".$mois )."' ORDER BY poste";
 		$sql->Query($query);
 		$t=array();
 		for($i=0; $i<$sql->rows; $i++)
@@ -213,7 +213,7 @@
 		  	$tabposte=somme($tabposte,$tmp,$t);
 		}
 
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".(($mois=="") ? ($annee+1)."-01-01" : $annee."-".$mois )."' ORDER BY poste";
+		$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".(($mois=="") ? ($annee+1)."-01-01" : $annee."-".$mois )."' ORDER BY poste";
 		$sql->Query($query);
 		for($i=0; $i<$sql->rows; $i++)
 		{ 
@@ -254,7 +254,7 @@
 	  }
 	else
 	  {
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".($annee+1)."-01-01' AND poste LIKE '$poste%' ORDER BY poste,date_valeur";
+		$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE uid=$id AND date_valeur>='$annee-01-01' AND date_valeur<'".($annee+1)."-01-01' AND poste LIKE '$poste%' ORDER BY poste,date_valeur";
 		$total=0;
 
 		$sql->Query($query);

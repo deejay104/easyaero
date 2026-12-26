@@ -31,7 +31,7 @@
     );
 
 // ---- Type de vols (bapteme)
-    $query ="SELECT SUM(cal.temps) AS nb FROM ".$MyOpt["tbl"]."_bapteme AS btm LEFT JOIN ".$MyOpt["tbl"]."_calendrier AS cal ON cal.id=btm.id_resa WHERE cal.actif='oui' AND cal.dte_deb>='".$year_current."-01-01' AND cal.dte_deb<'".$dte_ref."'";
+    $query ="SELECT SUM(cal.temps) AS nb FROM ".PREFIX_TBL."_bapteme AS btm LEFT JOIN ".PREFIX_TBL."_calendrier AS cal ON cal.id=btm.id_resa WHERE cal.actif='oui' AND cal.dte_deb>='".$year_current."-01-01' AND cal.dte_deb<'".$dte_ref."'";
 	$res=$sql->QueryRow($query);
     $btm=$res["nb"] ?? 0;
 
@@ -44,7 +44,7 @@
 
 
 // ---- Type de vols (solo)
-    $query ="SELECT SUM(temps) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE actif='oui' AND uid_instructeur=0 AND dte_deb>='".$year_current."-01-01' AND dte_deb<'".$dte_ref."'";
+    $query ="SELECT SUM(temps) AS nb FROM ".PREFIX_TBL."_calendrier WHERE actif='oui' AND uid_instructeur=0 AND dte_deb>='".$year_current."-01-01' AND dte_deb<'".$dte_ref."'";
 	$res=$sql->QueryRow($query);
     $nb=$res["nb"] ?? 0;
 
@@ -56,7 +56,7 @@
     );
 
 // ---- Type de vols (double)
-    $query ="SELECT SUM(temps) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE actif='oui' AND uid_instructeur>0 AND dte_deb>='".$year_current."-01-01' AND dte_deb<'".$dte_ref."'";
+    $query ="SELECT SUM(temps) AS nb FROM ".PREFIX_TBL."_calendrier WHERE actif='oui' AND uid_instructeur>0 AND dte_deb>='".$year_current."-01-01' AND dte_deb<'".$dte_ref."'";
 	$res=$sql->QueryRow($query);
     $nb=$res["nb"] ?? 0;
 

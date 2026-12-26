@@ -87,7 +87,7 @@ class bapteme_class extends objet_core
 			{
 				$this->data["num"]=mt_rand(100000, 999999);
 			
-				$query="SELECT num FROM ".$MyOpt["tbl"]."_bapteme WHERE num='".$this->data["num"]."'";
+				$query="SELECT num FROM ".PREFIX_TBL."_bapteme WHERE num='".$this->data["num"]."'";
 				$res=$sql->QueryRow($query);
 			}
 		}
@@ -99,7 +99,7 @@ class bapteme_class extends objet_core
 	{
 		global $MyOpt;
 		$sql=$this->sql;
-		$query="SELECT id FROM ".$MyOpt["tbl"]."_bapteme WHERE num='".$num."'";
+		$query="SELECT id FROM ".PREFIX_TBL."_bapteme WHERE num='".$num."'";
 		$res=$sql->QueryRow($query);
 		return $res["id"];
 	}
@@ -163,7 +163,7 @@ function ListeBaptemes($sql,$actif=array("oui"),$status=-2,$type="",$search="",$
 		$c.=")";
 	}
 
-	$query = "SELECT id, id_pilote AS pilote, id_resa AS resa, dte AS date FROM ".$MyOpt["tbl"]."_bapteme WHERE ($txt) AND ($st) ".$c;
+	$query = "SELECT id, id_pilote AS pilote, id_resa AS resa, dte AS date FROM ".PREFIX_TBL."_bapteme WHERE ($txt) AND ($st) ".$c;
 
 	if ((isset($order)) && (count($order)>0))
 	{
@@ -239,7 +239,7 @@ function TotalBaptemes($sql,$actif=array("oui"),$status=-2,$type="",$crit="")
 		$c.=")";
 	}
 
-	$query = "SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_bapteme WHERE ($txt) AND ($st) ".$c;
+	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_bapteme WHERE ($txt) AND ($st) ".$c;
 	$res=$sql->QueryRow($query);
 
 	return $res["nb"];

@@ -215,7 +215,7 @@ class ress_class extends objet_core
 	function CheckDispo($deb,$fin)
 	  { global $MyOpt;
 		$sql=$this->sql;
-  		$query="SELECT id FROM ".$MyOpt["tbl"]."_calendrier AS cal WHERE actif='oui' AND uid_avion='".$this->id."' AND dte_deb<'".date("Y-m-d H:i:s",$fin)."' AND dte_fin>'".date("Y-m-d H:i:s",$deb)."'";
+  		$query="SELECT id FROM ".PREFIX_TBL."_calendrier AS cal WHERE actif='oui' AND uid_avion='".$this->id."' AND dte_deb<'".date("Y-m-d H:i:s",$fin)."' AND dte_fin>'".date("Y-m-d H:i:s",$deb)."'";
 		$sql->Query($query);
 
 		if ($sql->rows>0)
@@ -233,7 +233,7 @@ class ress_class extends objet_core
 		global $MyOpt;
 		$sql=$this->sql;
 
-		$query ="SELECT uid_avion, SUM(temps) AS tps FROM `".$MyOpt["tbl"]."_calendrier` WHERE actif='oui' AND dte_deb>='".$dte_deb."' AND dte_deb<='".$dte_fin."' AND uid_avion='".$this->id."'";
+		$query ="SELECT uid_avion, SUM(temps) AS tps FROM `".PREFIX_TBL."_calendrier` WHERE actif='oui' AND dte_deb>='".$dte_deb."' AND dte_deb<='".$dte_fin."' AND uid_avion='".$this->id."'";
 		$res=$sql->QueryRow($query);
 
 		return $res["tps"] ?? 0;
@@ -416,7 +416,7 @@ function ListeRessources($sql,$actif=array())
 	  {
 	  	$txt.=" OR actif='$a'";
 	  }
-	$query = "SELECT id FROM ".$MyOpt["tbl"]."_ressources WHERE ($txt) ";
+	$query = "SELECT id FROM ".PREFIX_TBL."_ressources WHERE ($txt) ";
 	$sql->Query($query);
 	$res=array();
 	for($i=0; $i<$sql->rows; $i++)
@@ -445,7 +445,7 @@ function AffListeRessources($sql,$form_uid,$name,$actif=array())
 	  {
 	  	$txt.=" OR actif='$a'";
 	  }
-	$query = "SELECT id,immatriculation FROM ".$MyOpt["tbl"]."_ressources WHERE ($txt ".((GetDroit("SupprimeRessource")) ? "OR actif='off'" : "" ).") ORDER BY immatriculation";
+	$query = "SELECT id,immatriculation FROM ".PREFIX_TBL."_ressources WHERE ($txt ".((GetDroit("SupprimeRessource")) ? "OR actif='off'" : "" ).") ORDER BY immatriculation";
 	$sql->Query($query);
 
 	$lstress ="<select id='".$name."' name='".$name."' class='form-control form-control-lg'>";

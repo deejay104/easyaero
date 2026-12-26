@@ -44,7 +44,7 @@ $btm->loadFromField(array("uuid"=>$uuid));
 
 
 if ($btm->val("paye")=="non") {
-    ApiError(404,"Not found","Flight not found","");
+    ApiError(404,"Not found","","Flight not found");
 }
 
 

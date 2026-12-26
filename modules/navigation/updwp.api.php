@@ -13,7 +13,7 @@
 	  	exit;
 	}
 
-	$q="SELECT uid_creat FROM ".$MyOpt["tbl"]."_navigation WHERE id='".$nid."' LIMIT 1";
+	$q="SELECT uid_creat FROM ".PREFIX_TBL."_navigation WHERE id='".$nid."' LIMIT 1";
 	$res=$sql->QueryRow($q);
 
 	if (($res["uid_creat"]==$uid) || (GetDroit("ModifNavigation")))
@@ -26,7 +26,7 @@
 				{
 					if (is_numeric($wpid))
 					{
-						$q="UPDATE ".$MyOpt["tbl"]."_navroute SET ordre='".$i."' WHERE id='".$wpid."' AND idnav='".$nid."'";
+						$q="UPDATE ".PREFIX_TBL."_navroute SET ordre='".$i."' WHERE id='".$wpid."' AND idnav='".$nid."'";
 						$sql->Update($q);
 					}
 	

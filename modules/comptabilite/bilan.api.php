@@ -64,11 +64,11 @@
 
     $result["rubriques"]=RUBRIQUES_BILAN;
 
-	$query = "SELECT SUM(cpt.montant) AS solde FROM ".$MyOpt["tbl"]."_compte AS cpt WHERE uid=".$MyOpt["uid_club"]." AND date_valeur>='".$dte."-01-01' AND date_valeur<'".($dte+1)."-01-01'";
+	$query = "SELECT SUM(cpt.montant) AS solde FROM ".PREFIX_TBL."_compte AS cpt WHERE uid=".$MyOpt["uid_club"]." AND date_valeur>='".$dte."-01-01' AND date_valeur<'".($dte+1)."-01-01'";
     $resClub=$sql->QueryRow($query);
     
-	$query = "SELECT cpt.uid AS id,usr.prenom,usr.nom,usr.rubrique, usr.virtuel, SUM(cpt.montant) AS solde FROM ".$MyOpt["tbl"]."_compte AS cpt ";
-	$query.= "LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON usr.idcpt=cpt.uid ";
+	$query = "SELECT cpt.uid AS id,usr.prenom,usr.nom,usr.rubrique, usr.virtuel, SUM(cpt.montant) AS solde FROM ".PREFIX_TBL."_compte AS cpt ";
+	$query.= "LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON usr.idcpt=cpt.uid ";
 	$query.= "WHERE date_valeur<'".($dte+1)."-01-01' GROUP BY cpt.uid ORDER BY cpt.uid";
 
     $sql->Query($query);

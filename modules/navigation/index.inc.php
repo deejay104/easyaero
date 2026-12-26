@@ -45,7 +45,7 @@
 
 
 
-	$query="SELECT id,titre FROM ".$MyOpt["tbl"]."_navigation ORDER BY titre";
+	$query="SELECT id,titre FROM ".PREFIX_TBL."_navigation ORDER BY titre";
 	$sql->Query($query);
 
 	$tabValeur=array();

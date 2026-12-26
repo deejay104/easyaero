@@ -57,7 +57,7 @@
 	}
 
 // ---- Maintenance
-    $query ="SELECT uid_ressource,type FROM ".$MyOpt["tbl"]."_maintenance WHERE actif='oui' AND dte_deb<'".now()."' AND dte_fin>'".now()."'";
+    $query ="SELECT uid_ressource,type FROM ".PREFIX_TBL."_maintenance WHERE actif='oui' AND dte_deb<'".now()."' AND dte_fin>'".now()."'";
 	$sql->Query($query);
 
     $maint=new maint_class(0,$sql);

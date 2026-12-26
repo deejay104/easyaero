@@ -227,7 +227,7 @@
 
 
 	// Tarif
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_tarifs WHERE reservation<>'' AND ress_id='".$resa["resa"]->uid_ressource."'";		
+	$query="SELECT * FROM ".PREFIX_TBL."_tarifs WHERE reservation<>'' AND ress_id='".$resa["resa"]->uid_ressource."'";		
 	$sql->Query($query);		
 	for($i=0; $i<$sql->rows; $i++)
 	{ 

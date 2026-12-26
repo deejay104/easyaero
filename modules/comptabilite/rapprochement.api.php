@@ -13,7 +13,7 @@
     $liste=array("status"=>500,"data"=>array());
 
 
-	$query = "SELECT SUM(montant) AS nb FROM ".$MyOpt["tbl"]."_compte WHERE pointe='R' AND uid='".$MyOpt["uid_banque"]."'";
+	$query = "SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_compte WHERE pointe='R' AND uid='".$MyOpt["uid_banque"]."'";
 	$res=$sql->QueryRow($query);
 	$soldeDebut=-$res["nb"];
     $liste["solde_debut"]=$soldeDebut;
@@ -31,7 +31,7 @@
 
 // ---- Liste des postes
 	$tabMvt=array();
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
+	$query = "SELECT * FROM ".PREFIX_TBL."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
 
 	for($i=0; $i<$sql->rows; $i++)
@@ -43,11 +43,11 @@
 // ---- Liste des mouvements  
 	if ($date_debut!="")
 	{
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE (pointe IS NULL OR pointe='' OR pointe='P' OR date_valeur>='".$date_debut."') AND uid='".$MyOpt["uid_banque"]."' ORDER BY date_valeur,id";	
+		$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE (pointe IS NULL OR pointe='' OR pointe='P' OR date_valeur>='".$date_debut."') AND uid='".$MyOpt["uid_banque"]."' ORDER BY date_valeur,id";	
 	}
 	else
 	{
-		$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE (pointe IS NULL OR pointe='' OR pointe='P') AND uid='".$MyOpt["uid_banque"]."' ORDER BY date_valeur,id";	
+		$query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE (pointe IS NULL OR pointe='' OR pointe='P') AND uid='".$MyOpt["uid_banque"]."' ORDER BY date_valeur,id";	
 	}
 	$sql->Query($query);
 
@@ -88,7 +88,7 @@
     }
 
 // --- Liste des mouvements en attente
-    $query = "SELECT * FROM ".$MyOpt["tbl"]."_mouvement WHERE status='brouillon' ORDER BY date_valeur,id";	
+    $query = "SELECT * FROM ".PREFIX_TBL."_mouvement WHERE status='brouillon' ORDER BY date_valeur,id";	
 	$sql->Query($query);
 
 	$tabCompte=array();

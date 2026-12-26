@@ -103,7 +103,7 @@ class resa_class extends objet_core
 	# Constructor
 	function __construct($id=0,$sql=""){
 		global $MyOpt;
-		$this->tbl=$MyOpt["tbl"];
+		$this->tbl=PREFIX_TBL;
 
 		$this->sql=$sql;
 		$this->id=0;
@@ -600,7 +600,7 @@ class resa_class extends objet_core
 		}
 
 
-		$this->id=$sql->Edit("reservation",$MyOpt["tbl"]."_calendrier",$this->id,$t);
+		$this->id=$sql->Edit("reservation",PREFIX_TBL."_calendrier",$this->id,$t);
 
 		$query ="UPDATE ".$this->tbl."_masses SET uid_pilote=".$this->uid_pilote." ";
 		$query.="WHERE uid_vol='".$this->id."' AND uid_place=1";
@@ -661,7 +661,7 @@ class resa_class extends objet_core
 
 function GetReservation($sql,$jstart,$jend,$ress)
 { global $MyOpt;
-	$query="SELECT ".$MyOpt["tbl"]."_calendrier.id,".$MyOpt["tbl"]."_calendrier.dte_deb,".$MyOpt["tbl"]."_calendrier.dte_fin FROM ".$MyOpt["tbl"]."_calendrier WHERE ".$MyOpt["tbl"]."_calendrier.actif='oui' AND dte_fin>='".$jstart." 00:00:00' AND dte_deb<='".$jend." 00:00:00' AND uid_avion='$ress' ORDER BY ".$MyOpt["tbl"]."_calendrier.dte_deb";
+	$query="SELECT ".PREFIX_TBL."_calendrier.id,".PREFIX_TBL."_calendrier.dte_deb,".PREFIX_TBL."_calendrier.dte_fin FROM ".PREFIX_TBL."_calendrier WHERE ".PREFIX_TBL."_calendrier.actif='oui' AND dte_fin>='".$jstart." 00:00:00' AND dte_deb<='".$jend." 00:00:00' AND uid_avion='$ress' ORDER BY ".PREFIX_TBL."_calendrier.dte_deb";
 	$res=array();
 	$sql->Query($query);
 	$iii=0;
@@ -683,7 +683,7 @@ function GetReservation($sql,$jstart,$jend,$ress)
 
 function ListReservation($sql,$id,$idavion=0,$top=0,$where="")
 { global $MyOpt;
-	$query="SELECT ".$MyOpt["tbl"]."_calendrier.id FROM ".$MyOpt["tbl"]."_calendrier WHERE ".$MyOpt["tbl"]."_calendrier.actif='oui' ".(($id>0) ? "(".$MyOpt["tbl"]."_calendrier.uid_pilote='$id' OR ".$MyOpt["tbl"]."_calendrier.uid_instructeur='$id')" :"")." ".(($idavion>0) ? "AND ".$MyOpt["tbl"]."_calendrier.uid_avion=$idavion" : "")." ORDER BY dte_deb DESC ".(($top>0) ? "LIMIT 0,$top" : "");
+	$query="SELECT ".PREFIX_TBL."_calendrier.id FROM ".PREFIX_TBL."_calendrier WHERE ".PREFIX_TBL."_calendrier.actif='oui' ".(($id>0) ? "(".PREFIX_TBL."_calendrier.uid_pilote='$id' OR ".PREFIX_TBL."_calendrier.uid_instructeur='$id')" :"")." ".(($idavion>0) ? "AND ".PREFIX_TBL."_calendrier.uid_avion=$idavion" : "")." ORDER BY dte_deb DESC ".(($top>0) ? "LIMIT 0,$top" : "");
 	$lstress=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
@@ -697,7 +697,7 @@ function ListReservation($sql,$id,$idavion=0,$top=0,$where="")
 
 function RechercheReservation($sql,$where="")
 { global $MyOpt;
-		$query="SELECT id FROM ".$MyOpt["tbl"]."_calendrier WHERE $where ORDER BY dte_deb";
+		$query="SELECT id FROM ".PREFIX_TBL."_calendrier WHERE $where ORDER BY dte_deb";
 		$sql->Query($query);
 		$lstress=array();
 		for($i=0; $i<$sql->rows; $i++)
@@ -713,7 +713,7 @@ function ListLastReservation($sql,$id,$idavion=0,$top=0,$dte="")
 { global $MyOpt;
 	$dte=date2sql(sql2date($dte,"jour"));
 
-	$query="SELECT ".$MyOpt["tbl"]."_calendrier.id FROM ".$MyOpt["tbl"]."_calendrier WHERE ".$MyOpt["tbl"]."_calendrier.actif='oui' ".(($id>0) ? "(".$MyOpt["tbl"]."_calendrier.uid_pilote='$id' OR ".$MyOpt["tbl"]."_calendrier.uid_instructeur='$id')" :"")." ".(($idavion>0) ? "AND ".$MyOpt["tbl"]."_calendrier.uid_avion=$idavion" : "")." AND dte_deb<='$dte 23:59:59' ORDER BY dte_deb DESC ".(($top>0) ? "LIMIT 0,$top" : "");
+	$query="SELECT ".PREFIX_TBL."_calendrier.id FROM ".PREFIX_TBL."_calendrier WHERE ".PREFIX_TBL."_calendrier.actif='oui' ".(($id>0) ? "(".PREFIX_TBL."_calendrier.uid_pilote='$id' OR ".PREFIX_TBL."_calendrier.uid_instructeur='$id')" :"")." ".(($idavion>0) ? "AND ".PREFIX_TBL."_calendrier.uid_avion=$idavion" : "")." AND dte_deb<='$dte 23:59:59' ORDER BY dte_deb DESC ".(($top>0) ? "LIMIT 0,$top" : "");
 
 	$res=array();
 	$sql->Query($query);
@@ -729,7 +729,7 @@ function ListLastReservation($sql,$id,$idavion=0,$top=0,$dte="")
 
 function ListReservationPaye($sql,$id)
 { global $MyOpt;
-	$query="SELECT ".$MyOpt["tbl"]."_calendrier.id FROM ".$MyOpt["tbl"]."_calendrier WHERE (".$MyOpt["tbl"]."_calendrier.uid_pilote='$id' OR ".$MyOpt["tbl"]."_calendrier.uid_instructeur='$id') AND ".$MyOpt["tbl"]."_calendrier.edite='non' AND actif='oui' ORDER BY dte_deb DESC";
+	$query="SELECT ".PREFIX_TBL."_calendrier.id FROM ".PREFIX_TBL."_calendrier WHERE (".PREFIX_TBL."_calendrier.uid_pilote='$id' OR ".PREFIX_TBL."_calendrier.uid_instructeur='$id') AND ".PREFIX_TBL."_calendrier.edite='non' AND actif='oui' ORDER BY dte_deb DESC";
 	$res=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
@@ -743,7 +743,7 @@ function ListReservationPaye($sql,$id)
 
 function ListReservationVols($sql,$id,$order="dte_deb",$trie="asc",$ts=0,$tl=0)
 { global $MyOpt;
-	$query="SELECT ".$MyOpt["tbl"]."_calendrier.id FROM ".$MyOpt["tbl"]."_calendrier WHERE (".$MyOpt["tbl"]."_calendrier.uid_pilote='$id' OR ".$MyOpt["tbl"]."_calendrier.uid_instructeur='$id') AND ".$MyOpt["tbl"]."_calendrier.tpsreel>0 AND actif='oui' ".(($order!="") ? "ORDER BY ".$order." ".$trie : "")." ".(($tl>0) ? "LIMIT $ts,$tl" : "");
+	$query="SELECT ".PREFIX_TBL."_calendrier.id FROM ".PREFIX_TBL."_calendrier WHERE (".PREFIX_TBL."_calendrier.uid_pilote='$id' OR ".PREFIX_TBL."_calendrier.uid_instructeur='$id') AND ".PREFIX_TBL."_calendrier.tpsreel>0 AND actif='oui' ".(($order!="") ? "ORDER BY ".$order." ".$trie : "")." ".(($tl>0) ? "LIMIT $ts,$tl" : "");
 
 	$res=array();
 	$sql->Query($query);
@@ -758,7 +758,7 @@ function ListReservationVols($sql,$id,$order="dte_deb",$trie="asc",$ts=0,$tl=0)
 
 function ListCarnetVols($sql,$id,$order="dte_deb",$trie="asc",$ts=0,$tl=0)
 { global $MyOpt;
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_calendrier WHERE uid_avion='$id' AND tpsreel>0 AND actif='oui' ".(($order!="") ? "ORDER BY ".$order." ".((($trie=="asc") || ($trie=="")) ? "ASC" : "DESC") : "")." ".(($tl>0) ? "LIMIT $ts,".($tl+1) : "");
+	$query="SELECT id FROM ".PREFIX_TBL."_calendrier WHERE uid_avion='$id' AND tpsreel>0 AND actif='oui' ".(($order!="") ? "ORDER BY ".$order." ".((($trie=="asc") || ($trie=="")) ? "ASC" : "DESC") : "")." ".(($tl>0) ? "LIMIT $ts,".($tl+1) : "");
 
 	$res=array();
 	$sql->Query($query);
@@ -773,14 +773,14 @@ function ListCarnetVols($sql,$id,$order="dte_deb",$trie="asc",$ts=0,$tl=0)
 
 function ListReservationNbLignes($sql,$id)
 { global $MyOpt;
-	$query="SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE (".$MyOpt["tbl"]."_calendrier.uid_pilote='$id' OR ".$MyOpt["tbl"]."_calendrier.uid_instructeur='$id') AND ".$MyOpt["tbl"]."_calendrier.tpsreel>0 AND actif='oui'";
+	$query="SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_calendrier WHERE (".PREFIX_TBL."_calendrier.uid_pilote='$id' OR ".PREFIX_TBL."_calendrier.uid_instructeur='$id') AND ".PREFIX_TBL."_calendrier.tpsreel>0 AND actif='oui'";
 	$res=$sql->QueryRow($query);
 	return $res["nb"];
 }
 
 function ListCarnetNbLignes($sql,$id)
 { global $MyOpt;
-	$query="SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE uid_avion='$id' AND tpsreel>0 AND actif='oui'";
+	$query="SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_calendrier WHERE uid_avion='$id' AND tpsreel>0 AND actif='oui'";
 	$res=$sql->QueryRow($query);
 	return $res["nb"];
 }

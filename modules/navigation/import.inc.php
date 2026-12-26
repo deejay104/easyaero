@@ -47,17 +47,17 @@
 		{
 			$name=strtoupper(substr($d->name,0,4));
 
-			$q="SELECT nom FROM ".$MyOpt["tbl"]."_navpoints WHERE nom='".$name."' LIMIT 1";
+			$q="SELECT nom FROM ".PREFIX_TBL."_navpoints WHERE nom='".$name."' LIMIT 1";
 			$res=$sql->QueryRow($q);
 			if ((isset($res["nom"])) && ($res["nom"]!=""))
 			{
-				$q="UPDATE ".$MyOpt["tbl"]."_navpoints SET description='".addslashes($d->cmt)."',lat='".substr($d["lat"],0,10)."',lon='".substr($d["lon"],0,10)."',icone='".$form_icone."' WHERE nom='".$name."'";
+				$q="UPDATE ".PREFIX_TBL."_navpoints SET description='".addslashes($d->cmt)."',lat='".substr($d["lat"],0,10)."',lon='".substr($d["lon"],0,10)."',icone='".$form_icone."' WHERE nom='".$name."'";
 				$sql->Update($q);
 				$upd=$upd+1;
 			}
 			else
 			{
-				$q="INSERT INTO ".$MyOpt["tbl"]."_navpoints SET nom='".$name."', description='".addslashes($d->cmt)."',lat='".substr($d["lat"],0,10)."',lon='".substr($d["lon"],0,10)."',icone='".$form_icone."'";
+				$q="INSERT INTO ".PREFIX_TBL."_navpoints SET nom='".$name."', description='".addslashes($d->cmt)."',lat='".substr($d["lat"],0,10)."',lon='".substr($d["lon"],0,10)."',icone='".$form_icone."'";
 				$sql->Insert($q);
 				$ins=$ins+1;
 			}

@@ -73,7 +73,7 @@
     }    
 
     // Récupère les heures de vol
-    $query="SELECT dte_deb AS deb, dte_fin AS fin, temps FROM ".$MyOpt["tbl"]."_calendrier WHERE dte_deb>='".$year_current."-01-01' AND dte_deb<='".$dte_ref."' AND actif='oui'";
+    $query="SELECT dte_deb AS deb, dte_fin AS fin, temps FROM ".PREFIX_TBL."_calendrier WHERE dte_deb>='".$year_current."-01-01' AND dte_deb<='".$dte_ref."' AND actif='oui'";
 	$sql->Query($query);
     for($i=0; $i<$sql->rows; $i++)
 	{ 

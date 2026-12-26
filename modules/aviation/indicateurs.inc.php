@@ -60,7 +60,7 @@
 	$tabHeures=array();
 
 	$query ="SELECT uid_avion AS id, date_format(dte_deb,'%c') AS dte, SUM(temps) AS nb ";
-	$query.="FROM ".$MyOpt["tbl"]."_calendrier ";
+	$query.="FROM ".PREFIX_TBL."_calendrier ";
 	$query.="WHERE dte_deb>='$dte-01-01' AND dte_deb<'$dte2-01-01' AND temps<>0 AND actif='oui'";
 	$query.="GROUP BY uid_avion, date_format(dte_deb,'%Y%m')";
 	$sql->Query($query);
@@ -70,7 +70,7 @@
 		$tabHeures[$sql->data["id"]]["nb"][$sql->data["dte"]]=$sql->data["nb"];
 	}
 
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_prevision WHERE annee='$dte'";
+	$query="SELECT * FROM ".PREFIX_TBL."_prevision WHERE annee='$dte'";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
@@ -239,7 +239,7 @@
 
 // ---- Affiche les années
 
-	$query="SELECT DATE_FORMAT(dte_deb,'%Y') AS annee FROM ".$MyOpt["tbl"]."_calendrier GROUP BY DATE_FORMAT(dte_deb,'%Y') ORDER BY DATE_FORMAT(dte_deb,'%Y')";
+	$query="SELECT DATE_FORMAT(dte_deb,'%Y') AS annee FROM ".PREFIX_TBL."_calendrier GROUP BY DATE_FORMAT(dte_deb,'%Y') ORDER BY DATE_FORMAT(dte_deb,'%Y')";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 

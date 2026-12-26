@@ -15,7 +15,7 @@ $uuid=checkVar("uuid", "uuid");
 $comment=checkVar("commentaire", "text");
 
 if ($uuid == '') {
-    ApiError(404,"Not found","Flight not found","");
+    ApiError(404,"Not found","","Flight not found");
 }
 
 
@@ -27,7 +27,7 @@ $btm = new bapteme_class(0,$sql);
 $btm->loadFromField(array("uuid"=>$uuid));
 
 if ($btm->id==0) {
-    ApiError(404,"Not found","Flight not found","");
+    ApiError(404,"Not found","","Flight not found");
 }
 
 $btm_note = new bapteme_comment_class(0,$sql);

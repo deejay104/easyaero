@@ -11,7 +11,7 @@
 
 
 // ---- Load trace
-	$query="SELECT rte.id,rte.nom,wpt.description,wpt.lon,wpt.lat FROM ".$MyOpt["tbl"]."_navroute AS rte LEFT JOIN ".$MyOpt["tbl"]."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav='".$id."' ORDER BY ordre";
+	$query="SELECT rte.id,rte.nom,wpt.description,wpt.lon,wpt.lat FROM ".PREFIX_TBL."_navroute AS rte LEFT JOIN ".PREFIX_TBL."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav='".$id."' ORDER BY ordre";
 	$sql->Query($query);
 
 	error_log($query);		

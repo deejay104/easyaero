@@ -38,7 +38,7 @@
 
 	if ($fonc=="Enregistrer")
 	  {
-		$query ="INSERT INTO ".$MyOpt["tbl"]."_plage SET ";
+		$query ="INSERT INTO ".PREFIX_TBL."_plage SET ";
 		$query.="id='".substr($form_jour,0,1).substr($form_plage,0,1)."', ";
 		$query.="jour='".substr($form_jour,0,1)."', ";
 		$query.="plage='".addslashes(substr($form_plage,0,1))."', ";
@@ -55,7 +55,7 @@
 // ---- Supprime
 	if ($fonc=="del")
 	  {
-	  	$query="DELETE FROM ".$MyOpt["tbl"]."_plage WHERE id='".substr($id,0,2)."'";
+	  	$query="DELETE FROM ".PREFIX_TBL."_plage WHERE id='".substr($id,0,2)."'";
 	  	$sql->Delete($query);
 	  }
 
@@ -83,7 +83,7 @@
 	$tabTitre["del"]["width"]=77;
 
 	// Charger la table des plages
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_plage ORDER BY deb,jour,plage";
+	$query="SELECT * FROM ".PREFIX_TBL."_plage ORDER BY deb,jour,plage";
 	$sql->Query($query);
 	$tabValeur=array();
 	for($i=0; $i<$sql->rows; $i++)

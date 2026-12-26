@@ -14,7 +14,7 @@
 
 
 // ---- Update
-	$query="UPDATE ".$MyOpt["tbl"]."_manips SET dte_manip='".date("Y-m-d H:i:s",$jstart)."' WHERE id='".$id."'";
+	$query="UPDATE ".PREFIX_TBL."_manips SET dte_manip='".date("Y-m-d H:i:s",$jstart)."' WHERE id='".$id."'";
 	$sql->Update($query);
 
 // ---- Return

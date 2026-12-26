@@ -13,7 +13,7 @@
 
     foreach($data as $i=>$d)
     {
-        $query = "UPDATE ".$MyOpt["tbl"]."_compte SET pointe='".$d["pointe"]."',fitid='".$d["fitid"]."' WHERE id='".$d["id"]."'";
+        $query = "UPDATE ".PREFIX_TBL."_compte SET pointe='".$d["pointe"]."',fitid='".$d["fitid"]."' WHERE id='".$d["id"]."'";
         $sql->Update($query);
         $result["count"]=$result["count"]+1;
     }
@@ -23,7 +23,7 @@
     if ($cloture=="1")
     {
         $result["cloture"]=true;
-		$query="UPDATE ".$MyOpt["tbl"]."_compte SET pointe='R' WHERE pointe='P' AND uid='".$MyOpt["uid_banque"]."'";
+		$query="UPDATE ".PREFIX_TBL."_compte SET pointe='R' WHERE pointe='P' AND uid='".$MyOpt["uid_banque"]."'";
 		$sql->Update($query);
     }
 

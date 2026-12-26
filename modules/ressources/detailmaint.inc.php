@@ -255,7 +255,7 @@
 			$tabValeur[$ii]["temps"]["val"]=$resa->temps;
 			$tabValeur[$ii]["temps"]["aff"]=$resa->AffTempsReel();
 
-			$query="SELECT * FROM ".$MyOpt["tbl"]."_tarifs WHERE code='".$resa->tarif."' AND ress_id='".$resa->uid_ressource."'";
+			$query="SELECT * FROM ".PREFIX_TBL."_tarifs WHERE code='".$resa->tarif."' AND ress_id='".$resa->uid_ressource."'";
 			$res=$sql->QueryRow($query);
 
 			if (is_array($res))

@@ -17,7 +17,7 @@
         $annee=date("Y");
     }
 
-	$query = "SELECT MIN(date_valeur) AS dtedeb FROM ".$MyOpt["tbl"]."_compte";
+	$query = "SELECT MIN(date_valeur) AS dtedeb FROM ".PREFIX_TBL."_compte";
 	$res=$sql->QueryRow($query);
 
 	$dte1=date("Y",strtotime($res["dtedeb"]));
@@ -149,7 +149,7 @@
 	$tmpl_x->assign("aff_tableau",AfficheTableau($tabValeur,$tabTitre,"age","d",""));
 
     // Rapport instructeur
-    $query = "SELECT cal.uid_instructeur AS id,cal.temps,cal.uid_instructeur, usr.nom,usr.prenom FROM `".$MyOpt["tbl"]."_calendrier` AS cal LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON cal.uid_instructeur=usr.id WHERE cal.actif='oui' AND cal.uid_instructeur>0 AND cal.dte_deb>='".$dte_deb."' AND cal.dte_fin<'".$dte_fin."'";
+    $query = "SELECT cal.uid_instructeur AS id,cal.temps,cal.uid_instructeur, usr.nom,usr.prenom FROM `".PREFIX_TBL."_calendrier` AS cal LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON cal.uid_instructeur=usr.id WHERE cal.actif='oui' AND cal.uid_instructeur>0 AND cal.dte_deb>='".$dte_deb."' AND cal.dte_fin<'".$dte_fin."'";
     $sql->Query($query);
 
     for($i=0; $i<$sql->rows; $i++)
@@ -173,7 +173,7 @@
 
 
     // Rapport des vols
-    $query = "SELECT cal.temps,cal.destination,cal.uid_instructeur, usr.dte_naissance,usr.sexe FROM `".$MyOpt["tbl"]."_calendrier` AS cal LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON cal.uid_pilote=usr.id WHERE cal.actif='oui' AND cal.dte_deb>='".$dte_deb."' AND cal.dte_fin<'".$dte_fin."'";
+    $query = "SELECT cal.temps,cal.destination,cal.uid_instructeur, usr.dte_naissance,usr.sexe FROM `".PREFIX_TBL."_calendrier` AS cal LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON cal.uid_pilote=usr.id WHERE cal.actif='oui' AND cal.dte_deb>='".$dte_deb."' AND cal.dte_fin<'".$dte_fin."'";
 	$sql->Query($query);
 
     for($i=0; $i<$sql->rows; $i++)
@@ -281,11 +281,11 @@
     $tabActivite[9]["vols"]["val"]=round($tabActivite[9]["vols"]["val"]/60,1)." / ".$totpil;
     $tabActivite[9]["inst"]["val"]=round($tabActivite[9]["inst"]["val"]/60,1)." / ".$totins;
 
-    $query = "SELECT SUM(cal.temps) AS nb FROM `".$MyOpt["tbl"]."_bapteme` AS btm LEFT JOIN ".$MyOpt["tbl"]."_calendrier AS cal ON btm.id_resa=cal.id WHERE cal.dte_deb>='2025-01-01' AND cal.dte_fin<'2026-01-01' AND cal.actif='oui' AND btm.actif='oui' AND btm.type='btm'";
+    $query = "SELECT SUM(cal.temps) AS nb FROM `".PREFIX_TBL."_bapteme` AS btm LEFT JOIN ".PREFIX_TBL."_calendrier AS cal ON btm.id_resa=cal.id WHERE cal.dte_deb>='2025-01-01' AND cal.dte_fin<'2026-01-01' AND cal.actif='oui' AND btm.actif='oui' AND btm.type='btm'";
 	$res=$sql->QueryRow($query);
     $tabActivite[4]["vols"]["val"]=floor($res["nb"]/60);
 
-    $query = "SELECT SUM(cal.temps) AS nb FROM `".$MyOpt["tbl"]."_bapteme` AS btm LEFT JOIN ".$MyOpt["tbl"]."_calendrier AS cal ON btm.id_resa=cal.id WHERE cal.dte_deb>='2025-01-01' AND cal.dte_fin<'2026-01-01' AND cal.actif='oui' AND btm.actif='oui' AND btm.type='vi'";
+    $query = "SELECT SUM(cal.temps) AS nb FROM `".PREFIX_TBL."_bapteme` AS btm LEFT JOIN ".PREFIX_TBL."_calendrier AS cal ON btm.id_resa=cal.id WHERE cal.dte_deb>='2025-01-01' AND cal.dte_fin<'2026-01-01' AND cal.actif='oui' AND btm.actif='oui' AND btm.type='vi'";
 	$res=$sql->QueryRow($query);
     $tabActivite[4]["inst"]["val"]=floor($res["nb"]/60);
 
@@ -293,7 +293,7 @@
 	$tmpl_x->assign("aff_activite",AfficheTableau($tabActivite,$tabTitreActivite,"type","d",""));
 
 
-	$query = "SELECT COUNT(*) AS total FROM ".$MyOpt["tbl"]."_calendrier AS cal ";
+	$query = "SELECT COUNT(*) AS total FROM ".PREFIX_TBL."_calendrier AS cal ";
 	$query.= "WHERE dte_deb>='".$dte_deb."' AND dte_deb<'".$dte_fin."' AND (prix<>0 OR temps<>0) AND actif='oui'";
 	$res=$sql->QueryRow($query);
 	$tmpl_x->assign("nb_mouvement",$res["total"]);
@@ -330,7 +330,7 @@ Heures homme adulte
 
     $tabAvions=array();
 
-    $query = "SELECT cal.uid_avion AS id,res.immatriculation,cal.temps,cal.uid_instructeur FROM `".$MyOpt["tbl"]."_calendrier` AS cal LEFT JOIN ".$MyOpt["tbl"]."_ressources AS res ON cal.uid_avion=res.id WHERE cal.actif='oui' AND cal.dte_deb>='".$dte_deb."' AND cal.dte_fin<'".$dte_fin."'";
+    $query = "SELECT cal.uid_avion AS id,res.immatriculation,cal.temps,cal.uid_instructeur FROM `".PREFIX_TBL."_calendrier` AS cal LEFT JOIN ".PREFIX_TBL."_ressources AS res ON cal.uid_avion=res.id WHERE cal.actif='oui' AND cal.dte_deb>='".$dte_deb."' AND cal.dte_fin<'".$dte_fin."'";
     $sql->Query($query);
 
     for($i=0; $i<$sql->rows; $i++)

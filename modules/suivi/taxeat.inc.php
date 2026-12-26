@@ -66,7 +66,7 @@
 			$date=$objresa->val("dte_deb");
 			$pilote=$objresa->val("uid_pilote");
 
-			$query = "SELECT id FROM ".$MyOpt["tbl"]."_navpoints AS wp WHERE nom='".$objresa->Val("destination")."'";
+			$query = "SELECT id FROM ".PREFIX_TBL."_navpoints AS wp WHERE nom='".$objresa->Val("destination")."'";
 			$res=$sql->QueryRow($query);
 
 			$objwp=new navpoint_class($res["id"],$sql);
@@ -125,8 +125,8 @@
 
 // ---- Liste des vols avec une destination avec taxe
 	$query = "SELECT cal.id,wp.id AS idnav ";
-	$query.= "FROM ".$MyOpt["tbl"]."_calendrier AS cal ";
-	$query.= "LEFT JOIN ".$MyOpt["tbl"]."_navpoints AS wp ON cal.destination=wp.nom ";
+	$query.= "FROM ".PREFIX_TBL."_calendrier AS cal ";
+	$query.= "LEFT JOIN ".PREFIX_TBL."_navpoints AS wp ON cal.destination=wp.nom ";
 	$query.= "WHERE wp.taxe>0 AND cal.taxeok='non'";
 
 	$sql->Query($query);

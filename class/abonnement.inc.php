@@ -30,7 +30,7 @@ class abonnement_class{
 		global $MyOpt;
 
 		$this->sql=$sql;
-		$this->tbl=$MyOpt["tbl"];
+		$this->tbl=PREFIX_TBL;
 
 		$this->id="";
 		$this->abonum="10000A";
@@ -230,7 +230,7 @@ function ListAbonnement($sql,$uid)
 {
 	global $MyOpt;
 	
-	$query="SELECT id, abonum FROM ".$MyOpt["tbl"]."_abonnement WHERE actif='oui' ".(($uid>0) ? "AND uid='$uid'" : "" )." ORDER BY abonum";
+	$query="SELECT id, abonum FROM ".PREFIX_TBL."_abonnement WHERE actif='oui' ".(($uid>0) ? "AND uid='$uid'" : "" )." ORDER BY abonum";
 	$lstabo=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
@@ -244,9 +244,9 @@ function ListAbonnement($sql,$uid)
 
 function TodayAbonnement($sql,$dte,$uid=0)
   {
-	$query ="SELECT abo.id, abo.uid, abo.abonum,ligne.mouvid,ligne.montant, mvt.j0, mvt.j1, mvt.j2, mvt.j3, mvt.j4, mvt.j5, mvt.j6, mvt.j7 FROM ".$MyOpt["tbl"]."_abonnement AS abo ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON ligne.mouvid=mvt.id ";
+	$query ="SELECT abo.id, abo.uid, abo.abonum,ligne.mouvid,ligne.montant, mvt.j0, mvt.j1, mvt.j2, mvt.j3, mvt.j4, mvt.j5, mvt.j6, mvt.j7 FROM ".PREFIX_TBL."_abonnement AS abo ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_poste AS mvt ON ligne.mouvid=mvt.id ";
 	$query.="WHERE abo.actif='oui' ".(($uid>0) ? "AND abo.uid='$uid'" : "" )." AND abo.dtedeb<='$dte' AND abo.dtefin>='$dte'";
 
 	$lstabo=array();
@@ -264,7 +264,7 @@ function CountAbonnement($sql,$dte)
   { global $MyOpt;
 	$lstabo=array();
   	$todayNum=date("w",strtotime($dte));
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_vacances WHERE dtedeb<='$dte' AND dtefin>='$dte'";
+	$query="SELECT id FROM ".PREFIX_TBL."_vacances WHERE dtedeb<='$dte' AND dtefin>='$dte'";
 	$res=$sql->QueryRow($query);
 
 	if (($res["id"]>0) && ($MyOpt["tabPresenceJour"][$todayNum]!=""))
@@ -275,9 +275,9 @@ function CountAbonnement($sql,$dte)
   	$lstabo["type"]=$todayNum;
 
 	$query ="SELECT abo.id, abo.uid, abo.abonum,ligne.mouvid,ligne.montant, mvt.j0, mvt.j1, mvt.j2, mvt.j3, mvt.j4, mvt.j5, mvt.j6, mvt.j7 FROM ".$this->tbl."_abonnement AS abo ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON ligne.mouvid=mvt.id ";
-	$query.="LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON abo.uid=usr.id ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_poste AS mvt ON ligne.mouvid=mvt.id ";
+	$query.="LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON abo.uid=usr.id ";
 	$query.="WHERE abo.actif='oui' AND usr.actif='oui' AND abo.dtedeb<='$dte' AND abo.dtefin>='$dte'";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)

@@ -39,7 +39,7 @@
 	  	{
 			if ($num!="")
 			{
-				$sql->Edit("numcompte",$MyOpt["tbl"]."_numcompte",$id,array("numcpt"=>$num,"type"=>$form_type[$id],"description"=>$form_description[$id]));
+				$sql->Edit("numcompte",PREFIX_TBL."_numcompte",$id,array("numcpt"=>$num,"type"=>$form_type[$id],"description"=>$form_description[$id]));
 			}
 		}
 		header('Location: /admin/comptes', true, 303);
@@ -52,7 +52,7 @@
 		$id=checkVar("id","numeric");
 		if ($id>0)
 		{
-			$sql->Edit("numcompte",$MyOpt["tbl"]."_numcompte",$id,array("actif"=>"non"));		
+			$sql->Edit("numcompte",PREFIX_TBL."_numcompte",$id,array("actif"=>"non"));		
 		}
 		header('Location: /admin/comptes', true, 303);
     	exit;
@@ -61,7 +61,7 @@
 // ---- Affiche la page demandée
 
 	// Liste des mouvements
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_numcompte WHERE actif='oui' ORDER BY numcpt";
+	$query = "SELECT * FROM ".PREFIX_TBL."_numcompte WHERE actif='oui' ORDER BY numcpt";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	  { 

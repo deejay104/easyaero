@@ -42,7 +42,7 @@
 	  }
 
 // ---- R�cup�re la liste des mouvements
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste ORDER BY ordre,description";
+	$query = "SELECT * FROM ".PREFIX_TBL."_poste ORDER BY ordre,description";
 	$sql->Query($query);
 	$tabPoste=array();
 	for($i=0; $i<$sql->rows; $i++)
@@ -155,10 +155,10 @@
 	if (($fonc=="facturer") && ($id>0))
 	  {
 		$dte=date("Y-m-d");
-		$query ="SELECT usr.prenom, usr.nom, usr.idcpt, abo.id, abo.uid, abo.abonum, abo.jour_num, abo.jour_sem, ligne.mouvid,ligne.montant,mvt.description,mvt.compte FROM ".$MyOpt["tbl"]."_abonnement AS abo ";
-		$query.="LEFT JOIN ".$MyOpt["tbl"]."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
-		$query.="LEFT JOIN ".$MyOpt["tbl"]."_poste AS mvt ON ligne.mouvid=mvt.id ";
-		$query.="LEFT JOIN ".$MyOpt["tbl"]."_utilisateurs AS usr ON abo.uid=usr.id ";
+		$query ="SELECT usr.prenom, usr.nom, usr.idcpt, abo.id, abo.uid, abo.abonum, abo.jour_num, abo.jour_sem, ligne.mouvid,ligne.montant,mvt.description,mvt.compte FROM ".PREFIX_TBL."_abonnement AS abo ";
+		$query.="LEFT JOIN ".PREFIX_TBL."_abo_ligne AS ligne ON abo.abonum=ligne.abonum ";
+		$query.="LEFT JOIN ".PREFIX_TBL."_poste AS mvt ON ligne.mouvid=mvt.id ";
+		$query.="LEFT JOIN ".PREFIX_TBL."_utilisateurs AS usr ON abo.uid=usr.id ";
 		$query.="WHERE abo.actif='oui' AND usr.actif='oui' AND abo.dtedeb<='$dte' AND abo.dtefin>='$dte' AND abo.id='$id'";
 		$sql->Query($query);
 
@@ -174,7 +174,7 @@
 			foreach($tabValeur as $i=>$d)
 			  {
 				$val=$d["montant"];
-		  		$query ="INSERT ".$MyOpt["tbl"]."_compte SET ";
+		  		$query ="INSERT ".PREFIX_TBL."_compte SET ";
 		  		$query.="uid='".$d["idcpt"]."', ";
 		  		$query.="tiers='".$MyOpt["uid_club"]."', ";
 		  		$query.="montant='".(-$val)."', ";
@@ -186,7 +186,7 @@
 		  		$query.="uid_creat=0, date_creat='".now()."'";
 		  		$sql->Insert($query);
 	
-		  		$query ="INSERT ".$MyOpt["tbl"]."_compte SET ";
+		  		$query ="INSERT ".PREFIX_TBL."_compte SET ";
 		  		$query.="uid='".$MyOpt["uid_club"]."', ";
 		  		$query.="tiers='".$d["idcpt"]."', ";
 		  		$query.="montant='".$val."', ";

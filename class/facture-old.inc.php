@@ -74,7 +74,7 @@ class facture_class
 		global $gl_uid;
 
 		$this->sql=$sql;
-		$this->tbl=$MyOpt["tbl"];
+		$this->tbl=PREFIX_TBL;
 
 		$this->id="";
 		$this->uid="";
@@ -381,7 +381,7 @@ class facture_class
 function ListeFactures($sql,$usr,$deb,$nb,$order,$way="",$dte="")
 { global $MyOpt,$MyOpt;
 
-	$query = "SELECT ".$MyOpt["tbl"]."_factures.id FROM ".$MyOpt["tbl"]."_factures WHERE ".(($usr>0) ? $MyOpt["tbl"]."_factures.uid=$usr" : "1=1")." ".((($dte>0)) ? "AND dteid='$dte'" : "")." ORDER BY $order $way LIMIT $deb,$nb";
+	$query = "SELECT ".PREFIX_TBL."_factures.id FROM ".PREFIX_TBL."_factures WHERE ".(($usr>0) ? PREFIX_TBL."_factures.uid=$usr" : "1=1")." ".((($dte>0)) ? "AND dteid='$dte'" : "")." ORDER BY $order $way LIMIT $deb,$nb";
 	$sql->Query($query);
 	$col=50;
 
@@ -398,7 +398,7 @@ function ListeFactures($sql,$usr,$deb,$nb,$order,$way="",$dte="")
 
 function NbFactures($sql,$usr,$dte="")
 { global $MyOpt;
-	$query = "SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_factures WHERE ".(($usr>0) ? $MyOpt["tbl"]."_factures.uid=$usr" : "1=1").((($dte>0)) ? " AND dteid='$dte'" : "");
+	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_factures WHERE ".(($usr>0) ? PREFIX_TBL."_factures.uid=$usr" : "1=1").((($dte>0)) ? " AND dteid='$dte'" : "");
 	$res=$sql->QueryRow($query);
 	return $res["nb"];
 }

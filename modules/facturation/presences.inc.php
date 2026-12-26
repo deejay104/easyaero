@@ -77,7 +77,7 @@
 
 
 // ---- Rempli le tableau des plages horaires
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_plage ORDER BY deb";
+	$query="SELECT * FROM ".PREFIX_TBL."_plage ORDER BY deb";
 	$sql->Query($query);
 	$tabPlage=array();
 
@@ -123,7 +123,7 @@
 		  }
 
 	        
-		$query="SELECT type,COUNT(*) AS tpspaye FROM ".$MyOpt["tbl"]."_presence WHERE dte='".$dtey.$dtem."' AND dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59' GROUP BY BINARY type";
+		$query="SELECT type,COUNT(*) AS tpspaye FROM ".PREFIX_TBL."_presence WHERE dte='".$dtey.$dtem."' AND dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59' GROUP BY BINARY type";
 		$sql->Query($query);
 		for($ii=0; $ii<$sql->rows; $ii++)
 		  { 
@@ -131,7 +131,7 @@
 		        $tabTypePres[substr($sql->data["type"],1,1)]["P"]=$sql->data["tpspaye"];
 		  }
 
-		$query="SELECT type,COUNT(*) AS tpsreel FROM ".$MyOpt["tbl"]."_presence WHERE dte='".$dtey.$dtem."' AND tpsreel=0 AND dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59' GROUP BY BINARY type";
+		$query="SELECT type,COUNT(*) AS tpsreel FROM ".PREFIX_TBL."_presence WHERE dte='".$dtey.$dtem."' AND tpsreel=0 AND dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59' GROUP BY BINARY type";
 		$sql->Query($query);
 	        for($ii=0; $ii<$sql->rows; $ii++)
 	          { 

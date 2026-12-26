@@ -47,7 +47,7 @@
     $query.="SELECT ";
     $query.="temps AS m,  ";
     $query.="CASE WHEN dte_deb >= '".$year_current."-01-01' THEN 'N' ELSE 'N1' END AS periode ";
-    $query.="FROM ".$MyOpt["tbl"]."_calendrier    ";
+    $query.="FROM ".PREFIX_TBL."_calendrier    ";
     $query.="WHERE (   (dte_deb >= '".$year_current."-01-01' AND dte_deb < '".$dte_ref."')   "; 
     $query.="     OR (dte_deb >= '".$year_prev."-01-01' AND dte_deb < '".$dte_ref_prev."'))    "; 
     $query.="AND actif='oui'         ";                                     

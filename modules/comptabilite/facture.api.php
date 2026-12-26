@@ -61,7 +61,7 @@
         $annee=checkVar("annee","numeric");
         $ouvert=checkVar("ouvert","numeric");
 
-    	$query = "SELECT id FROM ".$MyOpt["tbl"]."_factures AS factures  WHERE actif='oui'";
+    	$query = "SELECT id FROM ".PREFIX_TBL."_factures AS factures  WHERE actif='oui'";
         if ($fournisseur>0)
         {
             $query .= " AND uid=".$fournisseur;
@@ -172,15 +172,15 @@ function getFacture($id)
     $fac=array("data"=>array(),"lines"=>array(),"reglements"=>array());
 
 /*
-    $query = "SELECT *,(SELECT SUM(montant) AS nb FROM ".$MyOpt["tbl"]."_compte WHERE rembfact=factures.id) AS payee FROM ".$MyOpt["tbl"]."_factures AS factures ";
+    $query = "SELECT *,(SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_compte WHERE rembfact=factures.id) AS payee FROM ".PREFIX_TBL."_factures AS factures ";
     $query.= "WHERE actif='oui' AND id=".$id;
     $res=$sql->QueryRow($query);
 */
 
     $query = "SELECT *,";
-    $query.="(SELECT SUM(montant) AS nb FROM ".$MyOpt["tbl"]."_compte WHERE rembfact=factures.id) AS payee,";
-    $query.="(SELECT SUM(montant) AS nb FROM ".$MyOpt["tbl"]."_mouvement WHERE status='brouillon' AND deb=factures.uid AND rembfact=factures.id) AS attente ";
-    $query.="FROM ".$MyOpt["tbl"]."_factures AS factures  WHERE id=".$id;
+    $query.="(SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_compte WHERE rembfact=factures.id) AS payee,";
+    $query.="(SELECT SUM(montant) AS nb FROM ".PREFIX_TBL."_mouvement WHERE status='brouillon' AND deb=factures.uid AND rembfact=factures.id) AS attente ";
+    $query.="FROM ".PREFIX_TBL."_factures AS factures  WHERE id=".$id;
     $res=$sql->QueryRow($query);
 
 
@@ -221,7 +221,7 @@ function getFacture($id)
         "statut"=>$status,
     );
 
-    $query = "SELECT id,status FROM ".$MyOpt["tbl"]."_mouvement WHERE (status='brouillon' OR status='debite') AND facture=".$id;
+    $query = "SELECT id,status FROM ".PREFIX_TBL."_mouvement WHERE (status='brouillon' OR status='debite') AND facture=".$id;
     $res=$sql->QueryRow($query);
 
     if (is_array($res))
@@ -236,7 +236,7 @@ function getFacture($id)
         $fac["lines"]=$mvt->showLines();      
     }
 
-    $query = "SELECT * FROM ".$MyOpt["tbl"]."_compte WHERE rembfact=".$id;
+    $query = "SELECT * FROM ".PREFIX_TBL."_compte WHERE rembfact=".$id;
     $sql->Query($query);
 
     for($i=0; $i<$sql->rows; $i++)

@@ -36,7 +36,7 @@
 	$t["dte_maj"]=now();
 
 	
-	$id=$sql->EditPrep("disponibilite",$MyOpt["tbl"]."_disponibilite",$id,$t);
+	$id=$sql->EditPrep("disponibilite",PREFIX_TBL."_disponibilite",$id,$t);
 
 	$r=array();
 	$r["status"]=200;

@@ -15,7 +15,7 @@
 
 // ----
 	
-	$q="DELETE FROM ".$MyOpt["tbl"]."_compte WHERE uid=0";
+	$q="DELETE FROM ".PREFIX_TBL."_compte WHERE uid=0";
 	$sql->Delete($q);
 			
 	$id=checkVar("id","numeric");
@@ -23,7 +23,7 @@
 	$sql_upd = new mysql_core($mysqluser, $mysqlpassword, $hostname, $db, $port);
 
 	// Récupère la liste des utilisateurs
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_compte ORDER BY id";
+	$query = "SELECT * FROM ".PREFIX_TBL."_compte ORDER BY id";
 	$sql->Query($query);
 
 	$result=array("count"=>0,"data"=>array());
@@ -49,7 +49,7 @@
 
 		$result["data"][]=array("id"=>$sql->data["id"],"hash:"=>$current_hash);
 
-		$q="UPDATE ".$MyOpt["tbl"]."_compte SET prevhash='".$prev_hash."',hash='".$current_hash."' WHERE id=".$sql->data["id"];
+		$q="UPDATE ".PREFIX_TBL."_compte SET prevhash='".$prev_hash."',hash='".$current_hash."' WHERE id=".$sql->data["id"];
 		$sql_upd->Update($q);
 
 

@@ -6,7 +6,7 @@
 	if ($id>0)
 	  {
 
-			$query="SELECT titre,uid_creat FROM ".$MyOpt["tbl"]."_navigation WHERE id='".$id."'";
+			$query="SELECT titre,uid_creat FROM ".PREFIX_TBL."_navigation WHERE id='".$id."'";
 			$res=$sql->QueryRow($query);
 
 			$usr = new user_class($res["uid_creat"],$sql,false);
@@ -41,7 +41,7 @@
 	            <overfly>false</overfly>
 	        </rtept>
 	*/
-			$query="SELECT rte.nom,wpt.description,lat,lon FROM ".$MyOpt["tbl"]."_navroute AS rte LEFT JOIN ".$MyOpt["tbl"]."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav='".$id."' ORDER BY ordre";
+			$query="SELECT rte.nom,wpt.description,lat,lon FROM ".PREFIX_TBL."_navroute AS rte LEFT JOIN ".PREFIX_TBL."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav='".$id."' ORDER BY ordre";
 			$sql->Query($query);
 			for($i=0; $i<$sql->rows; $i++)
 			{

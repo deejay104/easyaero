@@ -64,30 +64,30 @@
     $result["data"]["date_prev"]=$dte_ref_prev;
 
     // Heures de vols
-    $query ="SELECT SUM(temps) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE dte_deb>='$year_current-01-01' AND dte_deb<='".$dte_ref."' AND actif='oui'";
+    $query ="SELECT SUM(temps) AS nb FROM ".PREFIX_TBL."_calendrier WHERE dte_deb>='$year_current-01-01' AND dte_deb<='".$dte_ref."' AND actif='oui'";
 	$res=$sql->QueryRow($query);
     $result["data"]["heures_vol"]=round($res["nb"]/60,0);
 
-    $query ="SELECT SUM(temps) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE dte_deb>='$year_prev-01-01' AND dte_deb<='".$dte_ref_prev."' AND actif='oui'";
+    $query ="SELECT SUM(temps) AS nb FROM ".PREFIX_TBL."_calendrier WHERE dte_deb>='$year_prev-01-01' AND dte_deb<='".$dte_ref_prev."' AND actif='oui'";
 	$res=$sql->QueryRow($query);
     $result["data"]["heures_vol_n1"]=round($res["nb"]/60,0);
 
     // Objectif d'heures
-    $query ="SELECT SUM(heures) AS nb FROM ".$MyOpt["tbl"]."_prevision WHERE annee='".$year_current."'";
+    $query ="SELECT SUM(heures) AS nb FROM ".PREFIX_TBL."_prevision WHERE annee='".$year_current."'";
 	$res=$sql->QueryRow($query);
     $result["data"]["objectif_heures"]=$res["nb"];
 
     // Nb de vols
-    $query ="SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE dte_deb>='$year_current-01-01' AND dte_deb<='".$dte_ref."' AND actif='oui'";
+    $query ="SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_calendrier WHERE dte_deb>='$year_current-01-01' AND dte_deb<='".$dte_ref."' AND actif='oui'";
 	$res=$sql->QueryRow($query);
     $result["data"]["nb_vols"]=$res["nb"];
 
-    $query ="SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE dte_deb>='$year_prev-01-01' AND dte_deb<='".$dte_ref_prev."' AND actif='oui'";
+    $query ="SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_calendrier WHERE dte_deb>='$year_prev-01-01' AND dte_deb<='".$dte_ref_prev."' AND actif='oui'";
 	$res=$sql->QueryRow($query);
     $result["data"]["nb_vols_n1"]=$res["nb"];
 
     // Nb membres
-    $query ="SELECT grp.description,COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_utilisateurs AS usr LEFT JOIN ".$MyOpt["tbl"]."_groupe AS grp ON grp.groupe=usr.groupe WHERE usr.actif='oui' AND usr.virtuel='non' AND grp.description IS NOT NULL GROUP BY usr.groupe";
+    $query ="SELECT grp.description,COUNT(*) AS nb FROM ".PREFIX_TBL."_utilisateurs AS usr LEFT JOIN ".PREFIX_TBL."_groupe AS grp ON grp.groupe=usr.groupe WHERE usr.actif='oui' AND usr.virtuel='non' AND grp.description IS NOT NULL GROUP BY usr.groupe";
 	$sql->Query($query);
 
     $result["data"]["membres"]=array();
@@ -108,14 +108,14 @@
 }
 */
     // Disponibilités avions
-    $query ="SELECT SUM(dte_fin-dte_deb+1) AS nb FROM `".$MyOpt["tbl"]."_maintenance` WHERE actif='oui' AND status='cloture' AND dte_deb>='".$year_current."-01-01' AND dte_deb<='".$dte_ref."'";
+    $query ="SELECT SUM(dte_fin-dte_deb+1) AS nb FROM `".PREFIX_TBL."_maintenance` WHERE actif='oui' AND status='cloture' AND dte_deb>='".$year_current."-01-01' AND dte_deb<='".$dte_ref."'";
 
     $res=$sql->QueryRow($query);
     $result["data"]["jours_maintenance"]=$res["nb"] ?? 0;
     $result["data"]["jours_periode"]=floor((strtotime($dte_ref)-strtotime($year_current."-01-01"))/(24*3600));
     
     // Nombre d'avions    
-    $query ="SELECT COUNT(*) AS nb FROM `".$MyOpt["tbl"]."_ressources` WHERE actif='oui'";
+    $query ="SELECT COUNT(*) AS nb FROM `".PREFIX_TBL."_ressources` WHERE actif='oui'";
 
     $res=$sql->QueryRow($query);
     $result["data"]["nb_avions"]=$res["nb"] ?? 0;

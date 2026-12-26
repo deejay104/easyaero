@@ -37,7 +37,7 @@
 
 
 // ---- Rempli le tableau des plages horaires
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_plage";
+	$query="SELECT * FROM ".PREFIX_TBL."_plage";
 	$sql->Query($query);
 	$tabPlage=array();
 
@@ -52,7 +52,7 @@
 	  }
 
 // ---- R�cup�re la liste des mouvements
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste ORDER BY ordre,description";
+	$query = "SELECT * FROM ".PREFIX_TBL."_poste ORDER BY ordre,description";
 	$sql->Query($query);
 	$tabPoste=array();
 	for($i=0; $i<$sql->rows; $i++)
@@ -95,7 +95,7 @@
 
 		// D�fini le type de jour pour la pr�sence
 		$todayNum=date("w",$dtedeb);
-		$query="SELECT id FROM ".$MyOpt["tbl"]."_vacances WHERE dtedeb<='$dte' AND dtefin>='$dte'";
+		$query="SELECT id FROM ".PREFIX_TBL."_vacances WHERE dtedeb<='$dte' AND dtefin>='$dte'";
 		$resvac=$sql->QueryRow($query);
 	
 		if (($resvac["id"]>0) && ($tabPresenceJour[$todayNum]!=""))
@@ -117,7 +117,7 @@
 				  { 
 					if ($ligne>0)
 					{
-						$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE id=$ligne";
+						$query = "SELECT * FROM ".PREFIX_TBL."_poste WHERE id=$ligne";
 						$res=$sql->QueryRow($query);
 	
 						$type=$todayType.$res["j".$todayNum];
@@ -151,7 +151,7 @@
 
 							if ($f=="")
 							  {
-						  		$query ="INSERT ".$MyOpt["tbl"]."_compte SET ";
+						  		$query ="INSERT ".PREFIX_TBL."_compte SET ";
 						  		$query.="uid='".$deb."', ";
 						  		$query.="tiers='".$cre."', ";
 						  		$query.="montant='".(-$res["montant"])."', ";
@@ -163,7 +163,7 @@
 						  		$query.="uid_creat=$uid, date_creat='".now()."'";
 						  		$sql->Insert($query);
 
-						  		$query ="INSERT ".$MyOpt["tbl"]."_compte SET ";
+						  		$query ="INSERT ".PREFIX_TBL."_compte SET ";
 						  		$query.="uid='".$cre."', ";
 						  		$query.="tiers='".$deb."', ";
 						  		$query.="montant='".($res["montant"])."', ";
@@ -189,7 +189,7 @@
 									  {
 										$st=$tabPlage[$t]["deb"];
 										$et=$tabPlage[$t]["fin"];
-										$query ="INSERT ".$MyOpt["tbl"]."_presence SET uid='".$usr->uid."',dte='".date("Ym",strtotime($dte))."',dtedeb='$dte ".$st.":00',dtefin='$dte ".$et.":00',type='".substr($type,0,1).$t."',zone='".$usr->zone."',regime='".$usr->data["regime"]."',tpspaye='".($et-$st)."',tpsreel='".($et-$st)."',age='".$usr->CalcAge($dte)."',handicap='".$usr->data["handicap"]."'";
+										$query ="INSERT ".PREFIX_TBL."_presence SET uid='".$usr->uid."',dte='".date("Ym",strtotime($dte))."',dtedeb='$dte ".$st.":00',dtefin='$dte ".$et.":00',type='".substr($type,0,1).$t."',zone='".$usr->zone."',regime='".$usr->data["regime"]."',tpspaye='".($et-$st)."',tpsreel='".($et-$st)."',age='".$usr->CalcAge($dte)."',handicap='".$usr->data["handicap"]."'";
 										$sql->Insert($query);
 	
 									  }
@@ -198,7 +198,7 @@
 								  {
 									$st=$tabPlage[substr($type,1,1)]["deb"];
 									$et=$tabPlage[substr($type,1,1)]["fin"];
-									$query ="INSERT ".$MyOpt["tbl"]."_presence SET uid='".$usr->uid."',dte='".date("Ym",strtotime($dte))."',dtedeb='$dte ".$st.":00',dtefin='$dte ".$et.":00',type='".$type."',zone='".$usr->zone."',regime='".$usr->data["regime"]."',tpspaye='".($et-$st)."',tpsreel='".($et-$st)."',age='".$usr->CalcAge($dte)."',handicap='".$usr->data["handicap"]."'";
+									$query ="INSERT ".PREFIX_TBL."_presence SET uid='".$usr->uid."',dte='".date("Ym",strtotime($dte))."',dtedeb='$dte ".$st.":00',dtefin='$dte ".$et.":00',type='".$type."',zone='".$usr->zone."',regime='".$usr->data["regime"]."',tpspaye='".($et-$st)."',tpsreel='".($et-$st)."',age='".$usr->CalcAge($dte)."',handicap='".$usr->data["handicap"]."'";
 									$sql->Insert($query);
 								  }
 						  	  }

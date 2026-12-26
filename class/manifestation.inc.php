@@ -46,7 +46,7 @@ class manip_class extends objet_core
 	{
 		global $MyOpt;
 
-		$query="SELECT id,groupe,description FROM ".$MyOpt["tbl"]."_groupe WHERE principale='oui' ORDER BY description";
+		$query="SELECT id,groupe,description FROM ".PREFIX_TBL."_groupe WHERE principale='oui' ORDER BY description";
 		$sql->Query($query);
 
 		for($i=0; $i<$sql->rows; $i++)
@@ -71,7 +71,7 @@ class manip_class extends objet_core
 
 function GetActiveManips($sql,$ress,$jour="")
 { global $MyOpt;
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_manips WHERE actif='oui' AND dte_manip='$jour'";
+	$query="SELECT id FROM ".PREFIX_TBL."_manips WHERE actif='oui' AND dte_manip='$jour'";
 	$res=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
@@ -90,7 +90,7 @@ function GetActiveManips($sql,$ress,$jour="")
 
 function GetManifestation($sql,$start,$end)
 { global $MyOpt;
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_manips WHERE actif='oui' AND dte_manip>='$start' AND dte_manip<='$end'";
+	$query="SELECT id FROM ".PREFIX_TBL."_manips WHERE actif='oui' AND dte_manip>='$start' AND dte_manip<='$end'";
 	$res=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)

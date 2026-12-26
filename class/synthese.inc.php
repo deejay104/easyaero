@@ -634,7 +634,7 @@ function ListeExercices($sql,$id)
 
 	$lst=array();
 
-	$q="SELECT id,idexercice,progression,progref FROM ".$MyOpt["tbl"]."_exercice WHERE actif='oui' AND idsynthese=".$id." ORDER BY progref DESC,id";
+	$q="SELECT id,idexercice,progression,progref FROM ".PREFIX_TBL."_exercice WHERE actif='oui' AND idsynthese=".$id." ORDER BY progref DESC,id";
 	$sql->Query($q);
 
 	for($i=0; $i<$sql->rows; $i++)
@@ -656,9 +656,9 @@ function ListeExercicesNonAcquis($sql,$id,$uid)
 
 	$lst=array();
 
-#	$q="SELECT id,idexercice,progression,progref FROM ".$MyOpt["tbl"]."_exercice WHERE actif='oui' AND uid='".$uid."' and idsynthese<>".$id." AND progression='E' AND progref='A' ORDER BY progref DESC,id";
-	$q ="SELECT id,idexercice,progression,progref FROM ".$MyOpt["tbl"]."_exercice AS exo ";
-	$q.="WHERE actif='oui' AND uid='".$uid."' AND (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.idexercice=prog.idexercice AND prog.progression='A')=0 AND (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.idexercice=prog.idexercice AND prog.progref='A')=1 ";
+#	$q="SELECT id,idexercice,progression,progref FROM ".PREFIX_TBL."_exercice WHERE actif='oui' AND uid='".$uid."' and idsynthese<>".$id." AND progression='E' AND progref='A' ORDER BY progref DESC,id";
+	$q ="SELECT id,idexercice,progression,progref FROM ".PREFIX_TBL."_exercice AS exo ";
+	$q.="WHERE actif='oui' AND uid='".$uid."' AND (SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.idexercice=prog.idexercice AND prog.progression='A')=0 AND (SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.idexercice=prog.idexercice AND prog.progref='A')=1 ";
 	$q.="GROUP BY idexercice";
 	$sql->Query($q);
 
@@ -679,15 +679,15 @@ function ListeExercicesProg($sql,$lid,$uid,$type="",$focus="")
 {
 	global $MyOpt;
 
-	// $q.="(SELECT MAX(dte_maj) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.actif='oui' AND prog.uid='".$uid."') AS dte_acquis,";
-	// $q.="IF((SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.actif='oui' AND prog.uid='".$uid."' AND prog.progression='A')>0,'A','E') AS progression,";
-	// $q.="IF((SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.actif='oui' AND prog.uid='".$uid."' AND prog.progref='A')>0,'A','E') AS progref,";
-	// $q.="(SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.actif='oui' AND prog.uid='".$uid."' AND prog.progref='A') AS nb ";
+	// $q.="(SELECT MAX(dte_maj) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.actif='oui' AND prog.uid='".$uid."') AS dte_acquis,";
+	// $q.="IF((SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.actif='oui' AND prog.uid='".$uid."' AND prog.progression='A')>0,'A','E') AS progression,";
+	// $q.="IF((SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.actif='oui' AND prog.uid='".$uid."' AND prog.progref='A')>0,'A','E') AS progref,";
+	// $q.="(SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.actif='oui' AND prog.uid='".$uid."' AND prog.progref='A') AS nb ";
 
 	$livret=new livret_class($lid,$sql);
 	// $formation=new formation_class($livret->val("idformation"),$sql);
 	
-	$q ="SELECT id FROM ".$MyOpt["tbl"]."_exercice_conf AS exo WHERE actif='oui' AND idformation='".$livret->val("idformation")."'";
+	$q ="SELECT id FROM ".PREFIX_TBL."_exercice_conf AS exo WHERE actif='oui' AND idformation='".$livret->val("idformation")."'";
 	if ($type!="")
 	{
 		$q.=" AND exo.type='".$type."' ";
@@ -712,8 +712,8 @@ function ListeExercicesProg($sql,$lid,$uid,$type="",$focus="")
 
 	foreach($lst as $id=>$d)
 	{
-		$q ="SELECT prog.id,prog.idsynthese,prog.progression,prog.progref FROM ".$MyOpt["tbl"]."_exercice AS prog ";
-		$q.="LEFT JOIN ".$MyOpt["tbl"]."_synthese AS synt ON prog.idsynthese=synt.id ";
+		$q ="SELECT prog.id,prog.idsynthese,prog.progression,prog.progref FROM ".PREFIX_TBL."_exercice AS prog ";
+		$q.="LEFT JOIN ".PREFIX_TBL."_synthese AS synt ON prog.idsynthese=synt.id ";
 		$q.="WHERE synt.idlivret='".$lid."' AND prog.idexercice='".$id."' AND prog.actif='oui' AND prog.uid='".$uid."'";
 		$sql->Query($q);
 		for($i=0; $i<$sql->rows; $i++)
@@ -745,7 +745,7 @@ function ListeExercicesProg($sql,$lid,$uid,$type="",$focus="")
 	{
 		if ($d["idsynthese"]>0)
 		{
-			$q="SELECT synthese.dte_vol,cal.dte_deb FROM ".$MyOpt["tbl"]."_synthese AS synthese LEFT JOIN ".$MyOpt["tbl"]."_calendrier AS cal ON synthese.idvol=cal.id WHERE synthese.id='".$d["idsynthese"]."'";
+			$q="SELECT synthese.dte_vol,cal.dte_deb FROM ".PREFIX_TBL."_synthese AS synthese LEFT JOIN ".PREFIX_TBL."_calendrier AS cal ON synthese.idvol=cal.id WHERE synthese.id='".$d["idsynthese"]."'";
 			$res=$sql->QueryRow($q);
 
 			if ($res["dte_vol"]!="0000-00-00 00:00:00")
@@ -768,18 +768,18 @@ function ListeCompetences($sql,$uid,$lid)
 {
 	global $MyOpt;
 
-	$q ="SELECT idformation FROM ".$MyOpt["tbl"]."_livret WHERE id='".$lid."'";
+	$q ="SELECT idformation FROM ".PREFIX_TBL."_livret WHERE id='".$lid."'";
 	$res=$sql->QueryRow($q);
 	$fid=$res["idformation"];
 
 
 	$q ="SELECT id ";
-	$q.="FROM ".$MyOpt["tbl"]."_exercice_conf AS exo WHERE actif='oui' AND exo.competence<>'' AND idformation='".$fid."'";
+	$q.="FROM ".PREFIX_TBL."_exercice_conf AS exo WHERE actif='oui' AND exo.competence<>'' AND idformation='".$fid."'";
 	$sql->Query($q);
 
-	// ,(SELECT MAX(dte_maj) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.uid='".$uid."') AS dte_acquis,
-	//IF((SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progression='A')>0,'A','E') AS progression,
-	//IF((SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progref='A')>0,'A','E') AS progref ";
+	// ,(SELECT MAX(dte_maj) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.uid='".$uid."') AS dte_acquis,
+	//IF((SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progression='A')>0,'A','E') AS progression,
+	//IF((SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progref='A')>0,'A','E') AS progref ";
 
 
 	$lst=array();
@@ -795,7 +795,7 @@ function ListeCompetences($sql,$uid,$lid)
 
 	foreach($lst as $id=>$d)
 	{
-		$q="SELECT id,idsynthese,progression,progref FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE prog.idexercice='".$id."' AND prog.actif='oui' AND prog.uid='".$uid."'";
+		$q="SELECT id,idsynthese,progression,progref FROM ".PREFIX_TBL."_exercice AS prog WHERE prog.idexercice='".$id."' AND prog.actif='oui' AND prog.uid='".$uid."'";
 		$sql->Query($q);
 		for($i=0; $i<$sql->rows; $i++)
 		{ 
@@ -825,7 +825,7 @@ function ListeCompetences($sql,$uid,$lid)
 	{
 		if ($d["idsynthese"]>0)
 		{
-			$q="SELECT synthese.dte_vol,cal.dte_deb FROM ".$MyOpt["tbl"]."_synthese AS synthese LEFT JOIN ".$MyOpt["tbl"]."_calendrier AS cal ON synthese.idvol=cal.id WHERE synthese.id='".$d["idsynthese"]."'";
+			$q="SELECT synthese.dte_vol,cal.dte_deb FROM ".PREFIX_TBL."_synthese AS synthese LEFT JOIN ".PREFIX_TBL."_calendrier AS cal ON synthese.idvol=cal.id WHERE synthese.id='".$d["idsynthese"]."'";
 			$res=$sql->QueryRow($q);
 
 			if ($res["dte_vol"]!="0000-00-00 00:00:00")
@@ -891,12 +891,12 @@ function ListeProgressionEnac($sql,$uid)
 {
 	global $MyOpt;
 	
-	$q ="SELECT id,(SELECT MAX(dte_maj) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.uid='".$uid."') AS dte_acquis,IF((SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progression='A')>0,'A','E') AS progression,IF((SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progref='A')>0,'A','E') AS progref ";
+	$q ="SELECT id,(SELECT MAX(dte_maj) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice AND prog.uid='".$uid."') AS dte_acquis,IF((SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progression='A')>0,'A','E') AS progression,IF((SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog WHERE exo.id=prog.idexercice  AND prog.uid='".$uid."' AND prog.progref='A')>0,'A','E') AS progref ";
 
-	$q ="SELECT ref.*, (SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice_conf AS conf WHERE ref.refenac=conf.refenac) AS nbenac ";
-	// $q.="(SELECT COUNT(*) FROM ".$MyOpt["tbl"]."_exercice AS prog LEFT JOIN ".$MyOpt["tbl"]."_exercice_conf AS conf ON prog.idexercice=conf.id WHERE conf.refenac=ref.refenac AND prog.uid='".$uid."' AND prog.progression='A')  AS nbprog, ";
-	// $q.="(SELECT MAX(prog.dte_maj) FROM ".$MyOpt["tbl"]."_exercice AS prog LEFT JOIN ".$MyOpt["tbl"]."_exercice_conf AS conf ON prog.idexercice=conf.id WHERE conf.refenac=ref.refenac AND prog.uid='".$uid."' AND prog.progression='A')  AS dteprog ";
-	$q.="FROM ".$MyOpt["tbl"]."_refenac AS ref ";
+	$q ="SELECT ref.*, (SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice_conf AS conf WHERE ref.refenac=conf.refenac) AS nbenac ";
+	// $q.="(SELECT COUNT(*) FROM ".PREFIX_TBL."_exercice AS prog LEFT JOIN ".PREFIX_TBL."_exercice_conf AS conf ON prog.idexercice=conf.id WHERE conf.refenac=ref.refenac AND prog.uid='".$uid."' AND prog.progression='A')  AS nbprog, ";
+	// $q.="(SELECT MAX(prog.dte_maj) FROM ".PREFIX_TBL."_exercice AS prog LEFT JOIN ".PREFIX_TBL."_exercice_conf AS conf ON prog.idexercice=conf.id WHERE conf.refenac=ref.refenac AND prog.uid='".$uid."' AND prog.progression='A')  AS dteprog ";
+	$q.="FROM ".PREFIX_TBL."_refenac AS ref ";
 	$q.="ORDER BY module, phase ";
 	$sql->Query($q);
 
@@ -913,9 +913,9 @@ function ListeProgressionEnac($sql,$uid)
 
 	foreach($lst as $id=>$d)
 	{
-		$q ="SELECT prog.id,prog.idsynthese,prog.progression,prog.progref,exo.refenac,synthese.dte_vol FROM ".$MyOpt["tbl"]."_exercice AS prog ";
-		$q.="LEFT JOIN ".$MyOpt["tbl"]."_exercice_conf AS exo ON prog.idexercice=exo.id ";
-		$q.="LEFT JOIN ".$MyOpt["tbl"]."_synthese AS synthese ON prog.idsynthese=synthese.id ";
+		$q ="SELECT prog.id,prog.idsynthese,prog.progression,prog.progref,exo.refenac,synthese.dte_vol FROM ".PREFIX_TBL."_exercice AS prog ";
+		$q.="LEFT JOIN ".PREFIX_TBL."_exercice_conf AS exo ON prog.idexercice=exo.id ";
+		$q.="LEFT JOIN ".PREFIX_TBL."_synthese AS synthese ON prog.idsynthese=synthese.id ";
 		$q.="WHERE exo.refenac='".$d["refenac"]."' AND prog.actif='oui' AND prog.uid='".$uid."'";
 
 		$sql->Query($q);

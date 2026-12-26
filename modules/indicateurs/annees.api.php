@@ -19,7 +19,7 @@
         "data"=>array(),
     );
 
-	$query="SELECT DATE_FORMAT(dte_deb,'%Y') AS annee FROM ".$MyOpt["tbl"]."_calendrier GROUP BY DATE_FORMAT(dte_deb,'%Y') ORDER BY DATE_FORMAT(dte_deb,'%Y')";
+	$query="SELECT DATE_FORMAT(dte_deb,'%Y') AS annee FROM ".PREFIX_TBL."_calendrier GROUP BY DATE_FORMAT(dte_deb,'%Y') ORDER BY DATE_FORMAT(dte_deb,'%Y')";
 	$sql->Query($query);
 
     $result["recordsTotal"]=$sql->rows;

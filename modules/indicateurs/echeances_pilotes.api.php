@@ -47,7 +47,7 @@
 // ---- Liste des échéances
 	$data=array();
 
-    $query="SELECT * FROM ".$MyOpt["tbl"]."_echeancetype WHERE context='utilisateurs' AND actif='oui' ORDER BY description";
+    $query="SELECT * FROM ".PREFIX_TBL."_echeancetype WHERE context='utilisateurs' AND actif='oui' ORDER BY description";
 	$sql->Query($query);
 
 	for($i=0; $i<$sql->rows; $i++)

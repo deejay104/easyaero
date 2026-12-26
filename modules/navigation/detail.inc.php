@@ -44,10 +44,10 @@
 	if ( ($form_route!="") && ($id>0) )
 	{
 
-	  	$q="SELECT MAX(ordre) AS max FROM ".$MyOpt["tbl"]."_navroute WHERE idnav='".$id."' LIMIT 1";
+	  	$q="SELECT MAX(ordre) AS max FROM ".PREFIX_TBL."_navroute WHERE idnav='".$id."' LIMIT 1";
 	  	$res=$sql->QueryRow($q);
 			
-		$query="INSERT INTO ".$MyOpt["tbl"]."_navroute SET idnav='".$id."', nom='".strtoupper($form_route)."', ordre='".($res["max"]+1)."'";
+		$query="INSERT INTO ".PREFIX_TBL."_navroute SET idnav='".$id."', nom='".strtoupper($form_route)."', ordre='".($res["max"]+1)."'";
 		$sql->Insert($query);
 
 		header('Location: /navigation/detail?id='.$id, true, 303);
@@ -56,25 +56,25 @@
 
 	if (($fonc=="Mettre à jour") && ($id>0) )
 	{
-	  	$q="SELECT uid_creat FROM ".$MyOpt["tbl"]."_navigation WHERE id='".$id."' LIMIT 1";
+	  	$q="SELECT uid_creat FROM ".PREFIX_TBL."_navigation WHERE id='".$id."' LIMIT 1";
 	  	$res=$sql->QueryRow($q);
   	
 	  	if (($res["uid_creat"]==$uid) || (GetDroit("ModifNavigation")))
 	  	{
-		  	$q="UPDATE ".$MyOpt["tbl"]."_navigation SET titre='".$form_titre."',vitesse='".$form_vitesse."',vitvent='".$form_vitvent."',dirvent='".$form_dirvent."',uid_modif='".$uid."',dte_modif='".now()."' WHERE id='".$id."'";
+		  	$q="UPDATE ".PREFIX_TBL."_navigation SET titre='".$form_titre."',vitesse='".$form_vitesse."',vitvent='".$form_vitvent."',dirvent='".$form_dirvent."',uid_modif='".$uid."',dte_modif='".now()."' WHERE id='".$id."'";
 		  	$sql->Update($q);
 		}
 	}
 	else if ( ($fonc=="Créer") && ($id==0) )
 	{
-			$q="INSERT INTO ".$MyOpt["tbl"]."_navigation SET titre='".$form_titre."',vitesse='".$form_vitesse."',vitvent='".$form_vitvent."',dirvent='".$form_dirvent."',uid_creat='".$uid."',dte_creat='".now()."',uid_modif='".$uid."',dte_modif='".now()."'";
+			$q="INSERT INTO ".PREFIX_TBL."_navigation SET titre='".$form_titre."',vitesse='".$form_vitesse."',vitvent='".$form_vitvent."',dirvent='".$form_dirvent."',uid_creat='".$uid."',dte_creat='".now()."',uid_modif='".$uid."',dte_modif='".now()."'";
 			$id=$sql->Insert($q);
 			header('Location: /navigation', true, 303);
     		exit;
 	}
 	else if (($fonc=="supprimer") && ($idpoint>0))
 	{
-	  	$q="DELETE FROM ".$MyOpt["tbl"]."_navroute WHERE id='".$idpoint."'";
+	  	$q="DELETE FROM ".PREFIX_TBL."_navroute WHERE id='".$idpoint."'";
 	  	$sql->Delete($q);
 		header('Location: /navigation/detail?id='.$id, true, 303);
 		exit;
@@ -85,14 +85,14 @@
 // ---- Affiche la route
 	$tmpl_x->assign("form_id",$id);
 
-	$query="SELECT titre,vitesse,dirvent,vitvent,uid_creat FROM ".$MyOpt["tbl"]."_navigation WHERE id='".$id."'";
+	$query="SELECT titre,vitesse,dirvent,vitvent,uid_creat FROM ".PREFIX_TBL."_navigation WHERE id='".$id."'";
 	$res=$sql->QueryRow($query);
 	$tmpl_x->assign("form_titre",$res["titre"]);
 	$tmpl_x->assign("form_vitesse",$res["vitesse"]);
 	$tmpl_x->assign("form_vitvent",$res["vitvent"]);
 	$tmpl_x->assign("form_dirvent",$res["dirvent"]);
 
-	$query="SELECT rte.id,rte.nom,wpt.description,wpt.lon,wpt.lat FROM ".$MyOpt["tbl"]."_navroute AS rte LEFT JOIN ".$MyOpt["tbl"]."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav='".$id."' ORDER BY ordre";
+	$query="SELECT rte.id,rte.nom,wpt.description,wpt.lon,wpt.lat FROM ".PREFIX_TBL."_navroute AS rte LEFT JOIN ".PREFIX_TBL."_navpoints AS wpt ON rte.nom=wpt.nom WHERE rte.idnav='".$id."' ORDER BY ordre";
 	$sql->Query($query);
 	$tabPoints=array();
 	for($i=0; $i<$sql->rows; $i++)

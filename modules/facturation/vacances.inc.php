@@ -38,7 +38,7 @@
 
 	if ($fonc=="Enregistrer")
 	{
-		$query="INSERT INTO ".$MyOpt["tbl"]."_vacances SET dtedeb='".date2sql($form_dtedeb)."', dtefin='".date2sql($form_dtefin)."', comment='".addslashes($form_comment)."'";
+		$query="INSERT INTO ".PREFIX_TBL."_vacances SET dtedeb='".date2sql($form_dtedeb)."', dtefin='".date2sql($form_dtefin)."', comment='".addslashes($form_comment)."'";
 		$sql->Insert($query);
 		header('Location: /facturation', true, 303);
     	exit;
@@ -56,7 +56,7 @@
 
 
 	// Charger la table des pr�sences
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_vacances";
+	$query="SELECT * FROM ".PREFIX_TBL."_vacances";
 	$sql->Query($query);
 	$tabValeur=array();
 	for($i=0; $i<$sql->rows; $i++)

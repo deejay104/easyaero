@@ -35,10 +35,10 @@
 
 
 // Export
-// SELECT dte,TYPE , zone, SUM( tpspaye ) , SUM( tpsreel ) FROM `".$MyOpt["tbl"]."_presence` GROUP BY dte,TYPE , zone
+// SELECT dte,TYPE , zone, SUM( tpspaye ) , SUM( tpsreel ) FROM `".PREFIX_TBL."_presence` GROUP BY dte,TYPE , zone
 
 // ---- Rempli le tableau des plages horaires
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_plage ORDER BY deb";
+	$query="SELECT * FROM ".PREFIX_TBL."_plage ORDER BY deb";
 	$sql->Query($query);
 	$tabPlage=array();
 
@@ -57,7 +57,7 @@
 
 	if (($fonc=="Enregistrer") || ($fonc=="Suivant"))
 	  {
-		$query="DELETE FROM ".$MyOpt["tbl"]."_presence WHERE dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59'";
+		$query="DELETE FROM ".PREFIX_TBL."_presence WHERE dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59'";
 		$sql->Delete($query);
 
 		if (count($form_presence)>0)
@@ -78,7 +78,7 @@
 
 // Convertir $st et $et en heure de la journ�e
 
-					$query ="INSERT ".$MyOpt["tbl"]."_presence (uid,dte,dtedeb,dtefin,type,zone,regime,tpspaye,tpsreel,age,handicap) ";
+					$query ="INSERT ".PREFIX_TBL."_presence (uid,dte,dtedeb,dtefin,type,zone,regime,tpspaye,tpsreel,age,handicap) ";
 					$query.="VALUES ('$puid','".date("Ym",strtotime($dte))."','$dte ".$st.":00','$dte ".$et.":00','".$type."','".$usr->zone."','".$usr->data["regime"]."','".($et-$st)."','".(substr($ttype,1,1)*($et-$st))."','".$usr->CalcAge($dte)."','".$usr->data["handicap"]."')";
 					$sql->Insert($query);
 
@@ -101,7 +101,7 @@
 
 	$todayNum=date("w",strtotime($dte));
 
-	$query="SELECT id FROM ".$MyOpt["tbl"]."_vacances WHERE dtedeb<='$dte' AND dtefin>='$dte'";
+	$query="SELECT id FROM ".PREFIX_TBL."_vacances WHERE dtedeb<='$dte' AND dtefin>='$dte'";
 	$res=$sql->QueryRow($query);
 
 	if (($res["id"]>0) && ($MyOpt["tabPresenceJour"][$todayNum]!=""))
@@ -122,7 +122,7 @@
 	$tabRTitre=array();
 
 	// Charger la table des pr�sences
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_presence WHERE dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59'";
+	$query="SELECT * FROM ".PREFIX_TBL."_presence WHERE dtedeb>='$dte 00:00:00' AND dtefin<='$dte 23:59:59'";
 	$sql->Query($query);
 	$tabPresence=array();
 	for($i=0; $i<$sql->rows; $i++)

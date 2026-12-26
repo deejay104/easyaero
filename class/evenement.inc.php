@@ -276,7 +276,7 @@ function ListEvents($sql,$fields=array())
 	$f=implode(",",$fields);
 	$lst=array();
  
-	$query="SELECT id".((count($fields)>0) ? ",".$f : "")." FROM ".$MyOpt["tbl"]."_evenement WHERE actif='oui'";
+	$query="SELECT id".((count($fields)>0) ? ",".$f : "")." FROM ".PREFIX_TBL."_evenement WHERE actif='oui'";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	  { 

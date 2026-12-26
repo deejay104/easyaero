@@ -38,7 +38,7 @@
 	}
 	$tmpl_x->assign("aff_annee", $dte);
 
-	$query="SELECT MIN(annee) AS deb FROM ".$MyOpt["tbl"]."_prevision GROUP BY annee";
+	$query="SELECT MIN(annee) AS deb FROM ".PREFIX_TBL."_prevision GROUP BY annee";
 	$res=$sql->QueryRow($query);
 	if ($res["deb"]=="")
 	{
@@ -54,7 +54,7 @@
 // ---- Liste des prévisions
 	$tabPrev=array();
 	$tabRess=array();
-	$query="SELECT * FROM ".$MyOpt["tbl"]."_prevision WHERE annee='".$dte."' ORDER by avion";
+	$query="SELECT * FROM ".PREFIX_TBL."_prevision WHERE annee='".$dte."' ORDER by avion";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
@@ -72,7 +72,7 @@
 		}
 	}
 
-	$query="SELECT uid_avion FROM `".$MyOpt["tbl"]."_calendrier` WHERE uid_avion>0 AND YEAR(dte_deb)='".$dte."' GROUP BY uid_avion ORDER BY uid_avion";
+	$query="SELECT uid_avion FROM `".PREFIX_TBL."_calendrier` WHERE uid_avion>0 AND YEAR(dte_deb)='".$dte."' GROUP BY uid_avion ORDER BY uid_avion";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 

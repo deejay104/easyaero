@@ -37,7 +37,7 @@
         $tabHeures[$i]=array("nb"=>0,"nb_n1"=>0);
     }
 
-    $query ="SELECT date_format(dte_deb,'%c') AS dte, SUM(temps) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE dte_deb>='$year_current-01-01' AND dte_deb<='".$dte_ref."' AND temps<>0 AND actif='oui' GROUP BY date_format(dte_deb,'%Y%m')";
+    $query ="SELECT date_format(dte_deb,'%c') AS dte, SUM(temps) AS nb FROM ".PREFIX_TBL."_calendrier WHERE dte_deb>='$year_current-01-01' AND dte_deb<='".$dte_ref."' AND temps<>0 AND actif='oui' GROUP BY date_format(dte_deb,'%Y%m')";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 
@@ -46,7 +46,7 @@
 		$tabHeures[$sql->data["dte"]]["nb_n1"]=round($sql->data["nb"]/60,1);
 	}
 
-	$query ="SELECT date_format(dte_deb,'%c') AS dte, SUM(temps) AS nb FROM ".$MyOpt["tbl"]."_calendrier WHERE dte_deb>='$year_prev-01-01' AND dte_deb<='".$dte_ref_prev."' AND temps<>0 AND actif='oui' GROUP BY date_format(dte_deb,'%Y%m')";
+	$query ="SELECT date_format(dte_deb,'%c') AS dte, SUM(temps) AS nb FROM ".PREFIX_TBL."_calendrier WHERE dte_deb>='$year_prev-01-01' AND dte_deb<='".$dte_ref_prev."' AND temps<>0 AND actif='oui' GROUP BY date_format(dte_deb,'%Y%m')";
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)
 	{ 

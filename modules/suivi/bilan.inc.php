@@ -41,7 +41,7 @@
 
 // ---- Liste des années
 
-	$query = "SELECT MIN(date_valeur) AS dtedeb FROM ".$MyOpt["tbl"]."_compte";
+	$query = "SELECT MIN(date_valeur) AS dtedeb FROM ".PREFIX_TBL."_compte";
 	$res=$sql->QueryRow($query);
 
 	$dte1=date("Y",strtotime($res["dtedeb"]));
@@ -65,8 +65,8 @@
 	$tabTitre["total"]["width"]=150;
 	
 // ---- Récupère la liste
-	$query = "SELECT num.description, cpt.compte,SUM(cpt.montant) AS total FROM ".$MyOpt["tbl"]."_compte AS cpt ";
-	$query.= "LEFT JOIN ".$MyOpt["tbl"]."_numcompte AS num ON num.numcpt=cpt.compte ";
+	$query = "SELECT num.description, cpt.compte,SUM(cpt.montant) AS total FROM ".PREFIX_TBL."_compte AS cpt ";
+	$query.= "LEFT JOIN ".PREFIX_TBL."_numcompte AS num ON num.numcpt=cpt.compte ";
 	$query.= "WHERE uid=".$MyOpt["uid_club"]." AND date_valeur>='".$dte."-01-01' AND date_valeur<'".($dte+1)."-01-01' GROUP BY compte ORDER BY compte";
 
 	$total=0;

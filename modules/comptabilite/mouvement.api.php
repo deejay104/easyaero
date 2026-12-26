@@ -16,7 +16,7 @@
 
 // ---- Liste des mouvements
     $tabMvt=array();
-    $query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
+    $query = "SELECT * FROM ".PREFIX_TBL."_poste WHERE actif='oui' ORDER BY ordre,description";
     $sql->Query($query);
 
     for($i=0; $i<$sql->rows; $i++)
@@ -31,7 +31,7 @@
 
     if ($_SERVER['REQUEST_METHOD']=="GET")
     {
-        $query = "SELECT * FROM ".$MyOpt["tbl"]."_mouvement WHERE status='brouillon' ORDER BY date_valeur,id";	
+        $query = "SELECT * FROM ".PREFIX_TBL."_mouvement WHERE status='brouillon' ORDER BY date_valeur,id";	
         $sql->Query($query);
     
         $tabCompte=array();

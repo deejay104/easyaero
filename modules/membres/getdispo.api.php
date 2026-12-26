@@ -37,7 +37,7 @@
 	$input_arrays=array();
 
 
-	$q="SELECT * FROM ".$MyOpt["tbl"]."_disponibilite WHERE actif='oui' AND dte_fin>='".date("Y-m-d",strtotime($start))." 00:00:00' AND dte_deb<='".date("Y-m-d",strtotime($end))." 00:00:00' AND uid='".$mid."'";
+	$q="SELECT * FROM ".PREFIX_TBL."_disponibilite WHERE actif='oui' AND dte_fin>='".date("Y-m-d",strtotime($start))." 00:00:00' AND dte_deb<='".date("Y-m-d",strtotime($end))." 00:00:00' AND uid='".$mid."'";
 	$sql->Query($q);
 	for($i=0; $i<$sql->rows; $i++)
 	{

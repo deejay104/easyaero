@@ -55,18 +55,18 @@
 	$ret=array();
 
 	// Calcul le nombre ligne totale
-	$query = "SELECT COUNT(*) AS nb FROM ".$MyOpt["tbl"]."_compte WHERE ".$MyOpt["tbl"]."_compte.uid='".$id."' ".$qs;
+	$query = "SELECT COUNT(*) AS nb FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$id."' ".$qs;
 	$res=$sql->QueryRow($query);
 	$totligne=$res["nb"];
 
 	// Calcul le solde du compte au début de l'affichage
-	$query = "SELECT SUM(lignes.montant) AS solde FROM (SELECT montant FROM ".$MyOpt["tbl"]."_compte WHERE ".$MyOpt["tbl"]."_compte.uid='".$id."' ORDER BY date_valeur DESC, id DESC LIMIT ".$ts.",".$totligne.") AS lignes";
+	$query = "SELECT SUM(lignes.montant) AS solde FROM (SELECT montant FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$id."' ORDER BY date_valeur DESC, id DESC LIMIT ".$ts.",".$totligne.") AS lignes";
 	$res=$sql->QueryRow($query);
 	$solde=$res["solde"];
 //$solde=0;
 	
 	// Affiche les lignes
-	$query = "SELECT id,mid,uid,date_valeur,date_creat,poste,commentaire,montant,hash,pointe FROM ".$MyOpt["tbl"]."_compte WHERE ".$MyOpt["tbl"]."_compte.uid='".$id."' ".$qs." ORDER BY $order $trie, id DESC LIMIT $ts,$tl";
+	$query = "SELECT id,mid,uid,date_valeur,date_creat,poste,commentaire,montant,hash,pointe FROM ".PREFIX_TBL."_compte WHERE ".PREFIX_TBL."_compte.uid='".$id."' ".$qs." ORDER BY $order $trie, id DESC LIMIT $ts,$tl";
 	$sql->Query($query);
 
 // error_log($query);

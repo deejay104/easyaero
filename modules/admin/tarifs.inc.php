@@ -64,7 +64,7 @@
 				{
 					$t["ress_id"]=$idavion;
 				}
-				$sql->Edit("tarifs",$MyOpt["tbl"]."_tarifs",$i,$t);
+				$sql->Edit("tarifs",PREFIX_TBL."_tarifs",$i,$t);
 			}
 		}
 
@@ -72,7 +72,7 @@
 		{
 			foreach($tarif_defaut_pil as $i=>$t)
 			  {
-				$query="UPDATE ".$MyOpt["tbl"]."_tarifs SET ";
+				$query="UPDATE ".PREFIX_TBL."_tarifs SET ";
 				$query.="defaut_pil='oui' ";
 				$query.="WHERE id=$t";
 				$sql->Update($query);
@@ -83,7 +83,7 @@
 		{
 			foreach($tarif_defaut_ins as $i=>$t)
 			{
-				$query="UPDATE ".$MyOpt["tbl"]."_tarifs SET ";
+				$query="UPDATE ".PREFIX_TBL."_tarifs SET ";
 				$query.="defaut_ins='oui' ";
 				$query.="WHERE id=$t";
 				$sql->Update($query);
@@ -100,7 +100,7 @@
 		$id=checkVar("id","numeric");
 		if ($id>0)
 		{
-			$query="DELETE FROM ".$MyOpt["tbl"]."_tarifs WHERE id='$id'";
+			$query="DELETE FROM ".PREFIX_TBL."_tarifs WHERE id='$id'";
 			$sql->Delete($query);
 		}
 		header('Location: /admin/tarifs', true, 303);
@@ -130,7 +130,7 @@
 
 // ---- Affiche la liste des postes
 	$tabMvt=array();
-	$query = "SELECT * FROM ".$MyOpt["tbl"]."_poste WHERE actif='oui' ORDER BY ordre,description";
+	$query = "SELECT * FROM ".PREFIX_TBL."_poste WHERE actif='oui' ORDER BY ordre,description";
 	$sql->Query($query);
 
 	for($i=0; $i<$sql->rows; $i++)
@@ -140,7 +140,7 @@
 	}
 
 // ---- Affiche la page demandée
-	$query = "SELECT tarifs.*,ressources.id as idavion,ressources.immatriculation FROM ".$MyOpt["tbl"]."_tarifs AS tarifs LEFT JOIN ".$MyOpt["tbl"]."_ressources AS ressources ON tarifs.ress_id=ressources.id WHERE ressources.actif='oui' ORDER BY ressources.immatriculation,tarifs.nom";
+	$query = "SELECT tarifs.*,ressources.id as idavion,ressources.immatriculation FROM ".PREFIX_TBL."_tarifs AS tarifs LEFT JOIN ".PREFIX_TBL."_ressources AS ressources ON tarifs.ress_id=ressources.id WHERE ressources.actif='oui' ORDER BY ressources.immatriculation,tarifs.nom";
 	$sql->Query($query);
 	$ress="";
 	for($i=0; $i<$sql->rows; $i++)
