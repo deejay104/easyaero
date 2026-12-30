@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesCompte")) { FatalError("Accès non autorisé (AccesCompte)"); }
+	if (!GetDroit("comptes.compte.read")) 
+	{ FatalError("Accès non autorisé (comptes.compte.read)"); }
 
 	require_once (APP_ROOT."/class/compte.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
@@ -44,7 +45,7 @@
 // ---- Liste des comptes
 
 	// if ((GetDroit("ListeComptes")) && ($liste==""))
-	if (GetDroit("AccesSuiviListeComptes"))
+	if (GetDroit("suivi.comptes.access"))
 	{
 		$tmpl_x->assign("form_lstusers", AffListeMembres($sql,$id,"form_id","","","std","oui",array()));
 		$tmpl_x->parse("corps.compte");
@@ -90,7 +91,7 @@
 	$tabTitre["montant"]["aff"]=$tabLang["lang_amount"];
 	$tabTitre["montant"]["width"]=100;
 	$tabTitre["montant"]["calign"]="right";
-	if ((GetDroit("AfficheSignatureCompte")) && ($theme!="phone"))
+	if ((GetDroit("comptes.signature.read")) && ($theme!="phone"))
 	{
 		$tabTitre["signature"]["aff"]="";
 		$tabTitre["signature"]["width"]=20;

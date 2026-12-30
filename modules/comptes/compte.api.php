@@ -7,8 +7,8 @@
 	{ ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-	if (!GetDroit("AccesCompte")) 
-	{ ApiForbiden("Forbidden access","AccesCompte");  }
+	if (!GetDroit("comptes.compte.read")) 
+	{ ApiForbiden("Forbidden access","comptes.compte.read");  }
 
 
 // ---- Récupère les variables
@@ -113,7 +113,7 @@
 		
 		$tabValeur[$i]["releve"]["val"]=$sql->data["pointe"];
 		$tabValeur[$i]["releve"]["aff"]=$sql->data["pointe"];
-		if (GetDroit("AfficheSignatureCompte"))
+		if (GetDroit("comptes.signature.read"))
 		{
 			$tabValeur[$i]["hash"]["val"]=$sql->data["hash"];
 			$tabValeur[$i]["hash"]["aff"]=$sql->data["hash"];
@@ -125,7 +125,7 @@
 		}
 	}
 
-	if (GetDroit("AfficheDetailMouvement"))
+	if (GetDroit("comptes.detail.read"))
 	{
 		foreach($tabValeur as $i=>$d)
 		{
@@ -142,7 +142,7 @@
 		}
 	}
 
-	if ((GetDroit("AfficheSignatureCompte")) && ($theme!="phone"))
+	if ((GetDroit("comptes.signature.read")) && ($theme!="phone"))
 	{
 		foreach($tabValeur as $i=>$d)
 		{
@@ -185,7 +185,7 @@
 		$ret["data"][$i]["solde"]=($search["value"]=="") ? $d["solde"]["aff"] : "NA";
 		$ret["data"][$i]["releve"]=$d["releve"]["aff"];
 		$ret["data"][$i]["hash"]=$d["hash"]["aff"];
-		if (GetDroit("AfficheSignatureCompte"))
+		if (GetDroit("comptes.signature.read"))
 		{
 			$ret["data"][$i]["signature"]=(isset($d["signature"]["aff"])) ? $d["signature"]["aff"] : "";
 		}

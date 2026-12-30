@@ -24,7 +24,7 @@ class bapteme_class extends objet_core
 	protected $mod="aviation";
 	protected $rub="bapteme";
 
-	protected $droit=array("paye"=>"ModifBaptemePaye","dte_paye"=>"ModifBaptemePaye");
+	protected $droit=array("paye"=>"aviation.paiement.update","dte_paye"=>"aviation.paiement.update");
 	// protected $type=array("nom"=>"varchar","telephone"=>"tel","mail"=>"email","dte"=>"datetime","nb"=>"enum","type"=>"enum","status"=>"enum","paye"=>"bool","dte_paye"=>"date","description"=>"text");
 
 	protected $fields=array(
@@ -125,7 +125,7 @@ function ListeBaptemes($sql,$actif=array("oui"),$status=-2,$type="",$search="",$
 		$status=-2;
 	}
 
-	if (($status==-2) && (GetDroit("ModifBapteme")))
+	if (($status==-2) && (GetDroit("aviation.bapteme.update")))
 	{
 	  	$st="status<>'5' AND status<>'6' ";
 	}
@@ -201,7 +201,7 @@ function TotalBaptemes($sql,$actif=array("oui"),$status=-2,$type="",$crit="")
 		$status=-2;
 	}
 
-	if (($status==-2) && (GetDroit("ModifBapteme")))
+	if (($status==-2) && (GetDroit("aviation.bapteme.update")))
 	{
 	  	$st="status<>'5' AND status<>'6'";
 	}

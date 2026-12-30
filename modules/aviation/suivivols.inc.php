@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesSuiviVolsMembres")) { FatalError("Accès non authorisé (AccesSuiviVolsMembres)"); }
+	if (!GetDroit("aviation.suivivols.access")) 
+	{ FatalError("Accès non authorisé (aviation.suivivols.access)"); }
 
 	require_once ("class/echeance.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
@@ -92,7 +93,7 @@
 
 
 // ---- Liste des membres
-	$lstusr=ListActiveUsers($sql,"std",array("TypePilote","TypeInstructeur"));
+	$lstusr=ListActiveUsers($sql,"std",array("type.pilote","type.instructeur"));
 	
 	$tabValeur=array();
 	foreach($lstusr as $i=>$id)

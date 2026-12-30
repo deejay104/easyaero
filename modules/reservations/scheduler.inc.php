@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesReservations")) { FatalError("Accès non autorisé (AccesReservations)"); }
+	if (!GetDroit("reservations.reservation.access")) 
+	{ FatalError("Accès non autorisé (reservations.reservation.access)"); }
 
 	require_once (APP_ROOT."/class/reservation.inc.php");
 	require_once (APP_ROOT."/class/ressources.inc.php");
@@ -49,7 +50,7 @@
 	}
 
 // ---- Liste des instructeurs
-	$lst=ListActiveUsers($sql,"prenom,nom",array("TypeInstructeur"));
+	$lst=ListActiveUsers($sql,"prenom,nom",array("type.instructeur"));
 	foreach($lst as $i=>$tmpuid)
 	{ 
 		$usr=new user_core($tmpuid,$sql);

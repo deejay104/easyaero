@@ -21,8 +21,8 @@
 
 
 <?php
-	if (!GetDroit("AccesBapteme"))
-	  { FatalError("Accès non autorisé (AccesBapteme)"); }
+	if (!GetDroit("aviation.bapteme.read"))
+	{ FatalError("Accès non autorisé (aviation.bapteme.read)"); }
 
 	require_once (APP_ROOT."/class/bapteme.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
@@ -43,7 +43,7 @@
 
 
 // ---- Sauvegarde les infos
-	if ( ($fonc=="Enregistrer") && ($id==0) && ((GetDroit("CreeBapteme"))) )
+	if ( ($fonc=="Enregistrer") && ($id==0) && ((GetDroit("aviation.bapteme.create"))) )
 	{
 		$btm->Create();
 		$id=$btm->id;
@@ -57,7 +57,7 @@
     	exit;
 	}
 
-	if ( ($fonc=="Enregistrer") && ((GetMyId($btm->uid_creat)) || (GetDroit("ModifBapteme"))) )
+	if ( ($fonc=="Enregistrer") && ((GetMyId($btm->uid_creat)) || (GetDroit("aviation.bapteme.update"))) )
 	{
 		if (count($form_data)>0)
 		{
@@ -183,7 +183,7 @@
 	}
 
 // ---- Supprimer
-	if (($fonc=="delete") && ($id>0) && (GetDroit("SupprimeBapteme")))
+	if (($fonc=="delete") && ($id>0) && (GetDroit("aviation.bapteme.delete")))
 	{
 		$btm->Delete();
 		$mod="aviation";
@@ -194,12 +194,12 @@
 
 
 // ---- Modifie les infos
-	if (($fonc=="modifier") && (GetDroit("ModifBapteme")))
+	if (($fonc=="modifier") && (GetDroit("aviation.bapteme.update")))
 	{
 		$typeaff="form";
 	  	$tmpl_x->parse("corps.submit");
 	}
-	else if (($fonc=="add") && (GetDroit("CreeBapteme")))
+	else if (($fonc=="add") && (GetDroit("aviation.bapteme.create")))
 	{
 		$typeaff="form";
 	  	$tmpl_x->parse("corps.submit");
@@ -253,15 +253,15 @@
 	{
 		addPageMenu("",$mod,"Annuler vol",geturl("aviation","bapteme","fonc=annulevol&id=".$id),"",false);
 	}
-	if (GetDroit("ModifBapteme"))
+	if (GetDroit("aviation.bapteme.update"))
 	{
 		addPageMenu("",$mod,"Modifier",geturl("aviation","bapteme","fonc=modifier&id=".$id),"",($fonc=="modifier") ? true : false);
 	}
-	if (GetDroit("SupprimeBapteme"))
+	if (GetDroit("aviation.bapteme.delete"))
 	{
 		addPageMenu("",$mod,"Supprimer",geturl("aviation","bapteme","fonc=delete&id=".$id),"",false,"Voulez-vous supprimer ce baptème ?","","outline-danger");
 	}
-	if (GetDroit("ModifBapteme"))
+	if (GetDroit("aviation.bapteme.update"))
 	{
 		addPageMenu("",$mod,"Commentaire","","",false,"","addComment()");
 	}
@@ -270,7 +270,7 @@
 
 	if (($fonc=="planifier") && (($btm->data["status"]==2) || ($btm->data["status"]==3) || ($btm->data["status"]==4)))
 	{
-		$tmpl_x->assign("form_id_pilote", AffListeMembres($sql,$btm->data["id_pilote"],"form_data[id_pilote]","","","std","non",array("AutoriseBapteme"),"Non sélectionné"));
+		$tmpl_x->assign("form_id_pilote", AffListeMembres($sql,$btm->data["id_pilote"],"form_data[id_pilote]","","","std","non",array("type.pilote_bapteme"),"Non sélectionné"));
 		$tmpl_x->assign("form_id_avion",AffListeRessources($sql,$btm->data["id_avion"],"form_data[id_avion]",array("oui")));
 		$tmpl_x->assign("form_dte", $btm->aff("dte","form"));
 	  	$tmpl_x->parse("corps.submit");
@@ -284,7 +284,7 @@
 	}
 	else
 	{
-		$tmpl_x->assign("form_id_pilote", AffListeMembres($sql,$btm->data["id_pilote"],"form_data[id_pilote]","","","std","non",array("AutoriseBapteme"),"Non sélectionné"));
+		$tmpl_x->assign("form_id_pilote", AffListeMembres($sql,$btm->data["id_pilote"],"form_data[id_pilote]","","","std","non",array("type.pilote_bapteme"),"Non sélectionné"));
 		$tmpl_x->assign("form_id_avion",AffListeRessources($sql,$btm->data["id_avion"],"form_data[id_avion]",array("oui")));
 	}
 

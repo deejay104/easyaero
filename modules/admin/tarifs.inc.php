@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesConfigTarifs")) { FatalError("Accès non autorisé (AccesConfigTarifs)"); }
+	if (!GetDroit("admin.tarif.read")) 
+	{ FatalError("Accès non autorisé (admin.tarif.read)"); }
 
 	require_once (APP_ROOT."/class/ressources.inc.php");
 

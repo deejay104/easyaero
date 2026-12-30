@@ -392,7 +392,7 @@ class synthese_class extends objet_core
 					$sql=$this->sql;
 					$query="SELECT idinstructeur FROM ".$this->tbl."_livret WHERE id=".$this->data["idlivret"]."";
 					$res=$sql->QueryRow($query);
-					$ret=AffListeMembres($this->sql,$res["idinstructeur"] ?? 0,"form_data[uid_instructeur]","","","std","non",array("TypeInstructeur"),"");
+					$ret=AffListeMembres($this->sql,$res["idinstructeur"] ?? 0,"form_data[uid_instructeur]","","","std","non",array("type.instructeur"),"");
 				}
 			}		
 	

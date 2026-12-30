@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
-	if ( (!GetDroit("AccesDisponibilites")) && (!GetMyId($id)) )
-	{ ApiForbiden("Forbidden access","AccesDisponibilites"); }
+	if ( (!GetDroit("membre.disponibilite.read")) && (!GetMyId($id)) )
+	{ ApiForbiden("Forbidden access","membre.disponibilite.read"); }
 
 // ---- Vérifie les paramètres
 

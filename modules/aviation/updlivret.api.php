@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("ModifSynthese"))
-	{ ApiForbiden("","ModifSynthese"); }
+	if (!GetDroit("aviation.synthese.update"))
+	{ ApiForbiden("","aviation.synthese.update"); }
   
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
@@ -40,7 +40,7 @@
 	}
 	else if ($fonc=="post")
 	{
-		if (GetDroit("ModifLivret"))
+		if (GetDroit("aviation.livret.update"))
 		{
 			$id=checkVar("id","numeric");
 			$livret=new livret_class($id,$sql);
@@ -94,7 +94,7 @@
 	}
 	else if (($fonc=="cr") && ($id>0))
 	{
-		if (GetDroit("ModifLivret"))
+		if (GetDroit("aviation.livret.update"))
 		{
 			$id=checkVar("id","numeric");
 			$livret=new livret_class($id,$sql);

@@ -17,17 +17,16 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
-?>
 
-<?php
-	if (!GetDroit("AccesBaptemes")) { FatalError("Accès non autorisé (AccesBaptemes)"); }
+	if (!GetDroit("aviation.bapteme.read")) 
+	{ FatalError("Accès non autorisé (aviation.bapteme.read)"); }
 
 	require_once (APP_ROOT."/class/bapteme.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
 	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ----
-	if (GetDroit("CreeBapteme"))
+	if (GetDroit("aviation.bapteme.create"))
 	{
 		addPageMenu("",$mod,"Ajouter",geturl("aviation","bapteme","fonc=add&id=0"),"icn32_ajouter.png",false);
 	}

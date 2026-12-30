@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesConfigReferences")) { FatalError("Accès non autorisé (AccesConfigReferences)"); }
+	if (!GetDroit("admin.references.read")) 
+	{ FatalError("Accès non autorisé (admin.references.read)"); }
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
 

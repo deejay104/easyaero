@@ -33,7 +33,7 @@
 	$lid=checkVar("lid","numeric");
 
 // ---- Affiche la liste des membres
-	if (GetDroit("ListeTerrains"))
+	if (GetDroit("aviation.terrains.read"))
 	{
 		if ($uid==0)
 		  { $uid=$gl_uid; }

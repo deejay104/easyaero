@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesSuiviEcheancesMembres")) { FatalError("Accès non authorisé (AccesSuiviEcheancesMembres)"); }
+	if (!GetDroit("suivi.echeances.read")) 
+	{ FatalError("Accès non authorisé (suivi.echeances.read)"); }
 
 	require_once (CORE_ROOT."/class/echeance.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");

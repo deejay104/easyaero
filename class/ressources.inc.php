@@ -405,7 +405,7 @@ function ListeRessources($sql,$actif=array())
 	if (count($actif)==0)
 	{
 		$actif[]="oui";
-		if (GetDroit("SupprimeRessource"))
+		if (GetDroit("ressources.ressource.delete"))
 		{
 			$actif[]="off";
 		}
@@ -434,7 +434,7 @@ function AffListeRessources($sql,$form_uid,$name,$actif=array())
  	if (count($actif)==0)
 	{
 		$actif[]="oui";
-		if (GetDroit("SupprimeRessource"))
+		if (GetDroit("ressources.ressource.delete"))
 		{
 			$actif[]="off";
 		}
@@ -445,7 +445,7 @@ function AffListeRessources($sql,$form_uid,$name,$actif=array())
 	  {
 	  	$txt.=" OR actif='$a'";
 	  }
-	$query = "SELECT id,immatriculation FROM ".PREFIX_TBL."_ressources WHERE ($txt ".((GetDroit("SupprimeRessource")) ? "OR actif='off'" : "" ).") ORDER BY immatriculation";
+	$query = "SELECT id,immatriculation FROM ".PREFIX_TBL."_ressources WHERE ($txt ".((GetDroit("ressources.ressource.delete")) ? "OR actif='off'" : "" ).") ORDER BY immatriculation";
 	$sql->Query($query);
 
 	$lstress ="<select id='".$name."' name='".$name."' class='form-control form-control-lg'>";

@@ -56,7 +56,7 @@
 			
 				$col="";
 				$resa["instructeur"]->LoadRoles();
-				if (($resa["instructeur"]->CheckDroit("TypeInstructeur")) && ($resa["instructeur"]->id==$myuser->id))
+				if (($resa["instructeur"]->CheckDroit("type.instructeur")) && ($resa["instructeur"]->id==$myuser->id))
 				{
 					$col=$MyOpt["tabcolresa"]["own"];
 				}

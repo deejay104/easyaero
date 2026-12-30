@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("ModifFormation")) 
-    { ApiForbiden("Forbidden access","ModifFormation");  }
+    if (!GetDroit("admin.formation.update")) 
+    { ApiForbiden("Forbidden access","admin.formation.update");  }
 
 // ---- Charge les librairies
 

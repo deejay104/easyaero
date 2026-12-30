@@ -19,7 +19,8 @@
 */
 
 
-	if (!GetDroit("AccesConfigFormations")) { FatalError("Accès non autorisé (AccesConfigFormations)"); }
+	if (!GetDroit("admin.formation.read")) 
+	{ FatalError("Accès non autorisé (admin.formation.read)"); }
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
 
@@ -29,7 +30,7 @@
 	$tmpl_x->assign("url",geturl("admin","formations","page=formationslst"));
 
 // ---- Enregistre les modifications
-	if ( ($fonc=="Enregistrer") && (GetDroit("ModifFormation")) && (is_array($form_data)) )
+	if ( ($fonc=="Enregistrer") && (GetDroit("admin.formation.update")) && (is_array($form_data)) )
 	{
 	  	foreach($form_data as $id=>$d)
 	  	{
@@ -45,7 +46,7 @@
 	}
 
 // ---- Supprime une formation
-	if (($fonc=="delete") && (GetDroit("SupprimeFormation")))
+	if (($fonc=="delete") && (GetDroit("admin.formation.delete")))
 	{
 		$id=checkVar("id","numeric");
 		if ($id>0)

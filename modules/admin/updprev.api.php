@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigPrevisions")) 
-    { ApiForbiden("Forbidden access","AccesConfigPrevisions");  }
+    if (!GetDroit("admin.prevision.read")) 
+    { ApiForbiden("Forbidden access","admin.prevision.read");  }
 
 // ---- Vérifie les paramètres
 	$mois=checkVar("mois","numeric");

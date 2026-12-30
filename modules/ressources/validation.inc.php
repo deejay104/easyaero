@@ -30,7 +30,8 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Droit d'accès
-	if (!GetDroit("AccesFichesValidation")) { FatalError("Accès non authorisé (AccesFichesValidation)"); }
+	if (!GetDroit("ressource.signalement.read")) 
+	{ FatalError("Accès non authorisé (ressource.signalement.read)"); }
 
 // ---- Vérification des données
 	$uid_avion=checkVar("uid_avion","numeric");
@@ -41,7 +42,7 @@
 // ---- Enregistre
 	$msg_erreur="";
 
-	if ( (GetDroit("ValideFichesMaintenance")) && ($fonc=="Accepter") )
+	if ( (GetDroit("ressources.signalement.validate")) && ($fonc=="Accepter") )
 	{
 		foreach($form_valid as $fid=>$k)
 		{
@@ -53,7 +54,7 @@
 		header('Location: /ressources/validation', true, 303);
     	exit;
 	}
-	else if ( (GetDroit("RefuserFicheMaintenance")) && ($fonc=="Refuser") && (is_array($form_valid)) )
+	else if ( (GetDroit("ressources.signalement.validate")) && ($fonc=="Refuser") && (is_array($form_valid)) )
 	{
 		foreach($form_valid as $fid=>$k)
 		{
@@ -125,7 +126,7 @@
 
 	$tmpl_x->assign("aff_tabavalider",AfficheTableau($tabValeur,$tabTitre,$order,$trie));
 
-	if (GetDroit("ValideFichesMaintenance"))
+	if (GetDroit("ressources.signalement.validate"))
 	{
 		$tmpl_x->parse("corps.aff_valide");
 	}

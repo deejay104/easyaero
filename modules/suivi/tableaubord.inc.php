@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesSuiviTableauBord")) { FatalError("Accès non autorisé (AccesSuiviTableauBord)"); }
+	if (!GetDroit("suivi.tableaubord.access")) 
+	{ FatalError("Accès non autorisé (suivi.tableaubord.access)"); }
 
 	require_once (APP_ROOT."/class/user.inc.php");
 

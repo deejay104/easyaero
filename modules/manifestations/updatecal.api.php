@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
-	if (!GetDroit("CreeManifestation"))
-    { ApiForbiden("Forbidden access","CreeManifestation");  }
+	if (!GetDroit("manifestations.manifestation.create"))
+    { ApiForbiden("Forbidden access","manifestations.manifestation.create");  }
 
 // ---- Vérifie les paramètres
 	$id=checkVar("id","numeric");

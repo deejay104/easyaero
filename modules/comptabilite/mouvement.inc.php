@@ -1,5 +1,6 @@
 <?php
-	if (!GetDroit("AccesComptaMouvements")) { FatalError("Accès non autorisé (AccesComptaMouvements)"); }
+	if (!GetDroit("comptabilite.mouvement.read")) 
+	{ FatalError("Accès non autorisé (comptabilite.mouvement.read)"); }
 
 // ---- Affiche le menu
 	$aff_menu="";

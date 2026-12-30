@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesConfigExercices")) 
-    { ApiForbiden("Forbidden access","AccesConfigExercices");  }
+    if (!GetDroit("admin.exercice.read")) 
+    { ApiForbiden("Forbidden access","admin.exercice.read");  }
 
 // ---- Charge les librairies
 
@@ -55,46 +55,45 @@
 	}
 	else if ($_SERVER['REQUEST_METHOD']=="POST")
 	{
-		if (GetDroit("ModifExercice"))
+		if (!GetDroit("admin.exercice.update"))
+		{ ApiForbiden("Forbidden access","admin.exercices.update");  }
+
+		$id=checkVar("id","numeric");
+		$exo=new exercice_conf_class($id,$sql);
+		$exo->Valid("idformation",checkVar("idformation","numeric"));
+		$exo->Valid("description",checkVar("description","varchar",200));
+		$exo->Valid("type",checkVar("type","varchar",20));
+		$exo->Valid("focus",checkVar("focus","varchar",3));
+		$exo->Valid("module",checkVar("module","varchar",40));
+		$exo->Valid("refffa",checkVar("refffa","varchar",10));
+		$exo->Valid("refenac",checkVar("refenac","numeric"));
+		$exo->Valid("compcat",checkVar("compcat","varchar",100));
+		$exo->Valid("competence",checkVar("competence","varchar",100));
+		
+		$exo->Save();
+
+		for ($i=1; $i<=4; $i++)
 		{
-			$id=checkVar("id","numeric");
-			$exo=new exercice_conf_class($id,$sql);
-			$exo->Valid("idformation",checkVar("idformation","numeric"));
-			$exo->Valid("description",checkVar("description","varchar",200));
-			$exo->Valid("type",checkVar("type","varchar",20));
-			$exo->Valid("focus",checkVar("focus","varchar",3));
-			$exo->Valid("module",checkVar("module","varchar",40));
-			$exo->Valid("refffa",checkVar("refffa","varchar",10));
-			$exo->Valid("refenac",checkVar("refenac","numeric"));
-			$exo->Valid("compcat",checkVar("compcat","varchar",100));
-			$exo->Valid("competence",checkVar("competence","varchar",100));
-			
-			$exo->Save();
-
-			for ($i=1; $i<=4; $i++)
-			{
-				$ii=checkVar($i."_prog_id","numeric");
-					$prog=new exercice_prog_class($ii,$sql);
-					
-					$ref=checkVar($i."_prog_ref","varchar",10);
-					$p=checkVar($i."_prog_val","varchar",1);
-					if ($ref!="")
-					{
-						$prog->Valid("idexercice",$exo->id);
-						$prog->Valid("refffa",$ref);
-						$prog->Valid("progression",$p);
-						$prog->Save();
-// error_log("id:".$ii.",ref:".$ref."(".$i."_prog_ref):".$ref.",prog:".$p);
-					}
-					else if ($ii>0)
-					{
-						$prog->Delete();
-					}
-			}
-
-			$result["result"]="OK";
-			$result["status"]=200;
+			$ii=checkVar($i."_prog_id","numeric");
+				$prog=new exercice_prog_class($ii,$sql);
+				
+				$ref=checkVar($i."_prog_ref","varchar",10);
+				$p=checkVar($i."_prog_val","varchar",1);
+				if ($ref!="")
+				{
+					$prog->Valid("idexercice",$exo->id);
+					$prog->Valid("refffa",$ref);
+					$prog->Valid("progression",$p);
+					$prog->Save();
+				}
+				else if ($ii>0)
+				{
+					$prog->Delete();
+				}
 		}
+
+		$result["result"]="OK";
+		$result["status"]=200;
 	}
 	else if ($_SERVER['REQUEST_METHOD']=="GET")
 	{		
@@ -185,16 +184,18 @@
 	}
 	else if ($_SERVER['REQUEST_METHOD']=="DELETE")
 	{
+		if (!GetDroit("admin.exercice.delete"))
+		{ ApiForbiden("Forbidden access","admin.exercices.delete");  }
+
 		$result["status"]=200;
-		if (GetDroit("SupprimeExercice"))
+
+		$id=checkVar("id","numeric");
+		if ($id>0)
 		{
-			$id=checkVar("id","numeric");
-			if ($id>0)
-			{
-				$exo=new exercice_conf_class($id,$sql);
-				$exo->Delete();
-			}
+			$exo=new exercice_conf_class($id,$sql);
+			$exo->Delete();
 		}
+		
 	}
 
 	echo json_encode($result);

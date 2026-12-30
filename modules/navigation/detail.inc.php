@@ -59,7 +59,7 @@
 	  	$q="SELECT uid_creat FROM ".PREFIX_TBL."_navigation WHERE id='".$id."' LIMIT 1";
 	  	$res=$sql->QueryRow($q);
   	
-	  	if (($res["uid_creat"]==$uid) || (GetDroit("ModifNavigation")))
+	  	if (($res["uid_creat"]==$uid) || (GetDroit("navigation.detail.update")))
 	  	{
 		  	$q="UPDATE ".PREFIX_TBL."_navigation SET titre='".$form_titre."',vitesse='".$form_vitesse."',vitvent='".$form_vitvent."',dirvent='".$form_dirvent."',uid_modif='".$uid."',dte_modif='".now()."' WHERE id='".$id."'";
 		  	$sql->Update($q);
@@ -161,15 +161,15 @@
 	$tmpl_x->assign("tot_tps",AffHeures($tottps));
 
 
-	if ( ($id==0) && (GetDroit("CreeNavigation")) )
+	if ( ($id==0) && (GetDroit("navigation.navigation.create")) )
 	  {
 			$tmpl_x->parse("corps.aff_creer");
 		}
-	else if (($res["uid_creat"]==$uid) || (GetDroit("ModifNavigation")))
+	else if (($res["uid_creat"]==$uid) || (GetDroit("navigation.detail.update")))
 	  {
 			$tmpl_x->parse("corps.aff_update");
 		}
-	if ( (($res["uid_creat"]==$uid) || (GetDroit("ModifNavigation"))) && ($id>0))
+	if ( (($res["uid_creat"]==$uid) || (GetDroit("navigation.detail.update"))) && ($id>0))
 	  {
 			$tmpl_x->parse("corps.aff_sortable");
 			$tmpl_x->parse("corps.aff_ajout");

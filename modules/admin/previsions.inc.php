@@ -20,7 +20,8 @@
 	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesConfigPrevisions")) { FatalError("Accès non autorisé (AccesConfigPrevisions)"); }
+	if (!GetDroit("admin.prevision.read")) 
+	{ FatalError("Accès non autorisé (admin.prevision.read)"); }
 
 // ---- Vérifie les variables
 	$dte=checkVar("dte","varchar",4);

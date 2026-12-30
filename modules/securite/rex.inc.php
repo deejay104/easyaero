@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesRex")) { FatalError("Accès non autorisé (AccesRex)"); }
+	if (!GetDroit("securite.rex.read"))
+	{ FatalError("Accès non autorisé (securite.rex.read)"); }
 	
 	require_once (APP_ROOT."/class/rex.inc.php");
 
@@ -34,7 +35,7 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche le sous-menu
-	if (GetDroit("CreeRex"))
+	if (GetDroit("securite.rex.create"))
 	{
 		addPageMenu($corefolder,$mod,"Créer",geturl("securite","rexdetail","id=0"),"",false);
 	}

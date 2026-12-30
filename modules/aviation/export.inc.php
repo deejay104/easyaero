@@ -18,12 +18,12 @@
     {
         $uid=$gl_uid;
     }
-    if ((!GetDroit("AccesSynthese")) && ($uid!=$gl_uid))
+    if ((!GetDroit("aviation.synthese.read")) && ($uid!=$gl_uid))
     {
         $uid=$gl_uid;
     }
 
-    if ((GetDroit("AccesSynthese")) && ($id>0) && ($lid==0))
+    if ((GetDroit("aviation.synthese.read")) && ($id>0) && ($lid==0))
     {
         $lid=$id;
         $livret=new livret_class($lid,$sql);

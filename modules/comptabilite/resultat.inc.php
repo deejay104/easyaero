@@ -1,5 +1,6 @@
 <?php
-	if (!GetDroit("AccesComptaResultat")) { FatalError("Accès non autorisé (AccesComptaResultat)"); }
+	if (!GetDroit("comptabilite.resultat.read")) 
+	{ FatalError("Accès non autorisé (comptabilite.resultat.read)"); }
 
 // ---- Affiche le menu
 	$aff_menu="";

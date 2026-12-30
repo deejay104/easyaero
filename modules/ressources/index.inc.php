@@ -17,9 +17,13 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
-?>
 
-<?php
+// ---- Droit d'accès
+	if (!GetDroit("ressource.suivi_avion.read")) 
+	{ FatalError("Accès non authorisé (ressource.suivi_avion.read)"); }
+
+// ---- Chargement des librairies
+
 	require_once (APP_ROOT."/class/ressources.inc.php");
 	require_once (CORE_ROOT."/class/echeance.inc.php");
 	require_once (APP_ROOT."/class/echeance.inc.php");
@@ -34,13 +38,11 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche le sous-menu
-	if (GetDroit("CreeRessource"))
+	if (GetDroit("ressources.ressource.create"))
 	{
 		addPageMenu("","aviation","Ajouter",geturl("ressources","detail","id=0"),"",false);
 	}
 	
-// ---- Droit d'accès
-	if (!GetDroit("AccesAvions")) { FatalError("Accès non authorisé (AccesAvions)"); }
 
 // ---- Liste des ressources
 	$tabTitre=array();

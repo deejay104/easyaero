@@ -20,7 +20,7 @@
 	}
 
 	$tabTre=array();
-	$lst=ListActiveUsers($sql,"",array("NotifDecouvert"),"non");
+	$lst=ListActiveUsers($sql,"",array("suivi.decouvert.notify"),"non");
 	foreach($lst as $i=>$id)
 	{
 		$usr = new user_class($id,$sql,false,true);

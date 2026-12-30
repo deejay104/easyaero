@@ -9,8 +9,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaFactures")) 
-    { ApiForbiden("Forbidden access","AccesComptaFactures");  }
+    if (!GetDroit("comptabilite.factures.read")) 
+    { ApiForbiden("Forbidden access","comptabilite.factures.read");  }
 
 // ---- Paramètres
     $data=checkVar("data","array");
@@ -98,7 +98,9 @@
     }
     else if ($content=="multipart/form-data")
     {
-        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
+        if (!GetDroit("comptabilite.facture.update")) 
+        { ApiForbiden("Forbidden access","comptabilite.facture.update");  
+        }
         $result["type"]="file";
 
         if ($id>0)
@@ -119,7 +121,8 @@
     }
     else if (($_SERVER['REQUEST_METHOD']=="DELETE") && ($id>0))
     {
-        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
+        if (!GetDroit("comptabilite.facture.delete")) 
+        { ApiForbiden("Forbidden access","comptabilite.facture.delete");  }
 
         $fac=new facture_class($id,$sql);
         $fac->Delete();
@@ -127,7 +130,8 @@
     }
     else if (($_SERVER['REQUEST_METHOD']=="DELETE") && ($doc>0))
     {
-        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
+        if (!GetDroit("comptabilite.facture.delete")) 
+        { ApiForbiden("Forbidden access","comptabilite.facture.delete");  }
         
         $doc = new document_core($doc,$sql);
         $doc->Delete();
@@ -135,7 +139,8 @@
     }
     else if (($_SERVER['REQUEST_METHOD']=="POST") && ($id==0))
     {
-        if (!GetDroit("CreeFacture")) { ApiForbiden("Forbidden access","CreeFacture");  }
+        if (!GetDroit("comptabilite.facture.create")) 
+        { ApiForbiden("Forbidden access","comptabilite.facture.create");  }
 
         $data=checkVar("data","array");
 

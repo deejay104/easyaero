@@ -4,7 +4,7 @@
 		"icone"=>$MyOpt["host"]."/"."static/modules/reservations/img/icn32_titre.png",
 		"icone"=>"mdi-calendar",
 		"nom"=>$tabLang["lang_schedule"],
-		"droit"=>"AccesReservations",
+		"droit"=>"reservations.reservation.access",
 		"url"=>geturl("reservations","index","start=today"),
 		"submenu"=>array(
 			array("nom"=>"Calendrier","url"=>geturl("reservations","index","start=today"),"droit"=>""),
@@ -15,14 +15,14 @@
 		"icone"=>$MyOpt["host"]."/"."static/modules/aviation/img/icn32_baptemes.png",
 		"icone"=>"mdi-wallet-giftcard",
 		"nom"=>$tabLang["lang_bapteme"],
-		"droit"=>"AccesBaptemes",
+		"droit"=>"aviation.bapteme.read",
 		"url"=>geturl("aviation","baptemes",""),
 	);
 	$tabMenu["manifestattions"]=array(
 		"icone"=>$MyOpt["host"]."/"."static/modules/manifestations/img/icn32_titre.png",
 		"icone"=>"mdi-calendar-text",
 		"nom"=>$tabLang["lang_meeting"],
-		"droit"=>"AccesManifestations",
+		"droit"=>"manifestations.module.access",
 		"url"=>geturl("manifestations","index",""),
 	);
 	if ($MyOpt["module"]["comptes"]=="on")
@@ -31,12 +31,12 @@
 			"icone"=>$MyOpt["host"]."/"."static/modules/comptes/img/icn32_titre.png",
 			"icone"=>"mdi-wallet",
 			"nom"=>$tabLang["lang_account"],
-			"droit"=>"AccesCompte",
+			"droit"=>"comptes.compte.read",
 			"url"=>geturl("comptes","",""),
 			"submenu"=>array(
 				array("nom"=>$tabLang["lang_myaccount"],"url"=>geturl("comptes","index",""),"droit"=>""),
-				array("nom"=>$tabLang["lang_transfer"],"url"=>geturl("comptes","transfert",""),"droit"=>"AccesTransfert"),
-				array("nom"=>$tabLang["lang_credit"],"url"=>geturl("comptes","credite",""),"droit"=>"AccesCredite"),
+				array("nom"=>$tabLang["lang_transfer"],"url"=>geturl("comptes","transfert",""),"droit"=>"comptes.transfert.read"),
+				array("nom"=>$tabLang["lang_credit"],"url"=>geturl("comptes","credite",""),"droit"=>"comptes.credite.read"),
 			)
 		);
 	}
@@ -45,14 +45,14 @@
 		$tabMenu["comptabilite"]=array(
 			"icone"=>"mdi-receipt",
 			"nom"=>$tabLang["lang_comptabilite"],
-			"droit"=>"AccesComptabilite",
+			"droit"=>"comptabilite.module.access",
 			"url"=>geturl("comptabilite","",""),
 			"submenu"=>array(
-				array("nom"=>"Mouvement","url"=>geturl("comptabilite","mouvement",""),"droit"=>"AccesComptaMouvements"),
-				array("nom"=>"Extrait Comptes","url"=>geturl("comptabilite","extrait",""),"droit"=>"AccesComptaExtrait"),
-				array("nom"=>"Facturation","url"=>geturl("comptabilite","factures",""),"droit"=>"AccesComptaFactures"),
-				array("nom"=>"Résultat Comptable","url"=>geturl("comptabilite","resultat",""),"droit"=>"AccesComptaResultat"),
-				array("nom"=>"Bilan Comptable","url"=>geturl("comptabilite","bilan",""),"droit"=>"AccesComptaBilan"),
+				array("nom"=>"Mouvement","url"=>geturl("comptabilite","mouvement",""),"droit"=>"comptabilite.mouvement.read"),
+				array("nom"=>"Extrait Comptes","url"=>geturl("comptabilite","extrait",""),"droit"=>"comptabilite.extrait.read"),
+				array("nom"=>"Facturation","url"=>geturl("comptabilite","factures",""),"droit"=>"comptabilite.facture.read"),
+				array("nom"=>"Résultat Comptable","url"=>geturl("comptabilite","resultat",""),"droit"=>"comptabilite.resultat.read"),
+				array("nom"=>"Bilan Comptable","url"=>geturl("comptabilite","bilan",""),"droit"=>"comptabilite.bilan.read"),
 			),
 		);
 	}
@@ -64,12 +64,12 @@
 		"droit"=>"AccesSuivi",
 		"url"=>geturl("suivi","index",""),
 		"submenu"=>array(
-			array("nom"=>"Echéances","url"=>geturl("suivi","echeances",""),"droit"=>"AccesSuiviEcheances"),
-			array("nom"=>"Echéances membres","url"=>geturl("suivi","suiviecheances",""),"droit"=>"AccesSuiviEcheancesMembres"),
-			array("nom"=>"Vols","url"=>geturl("suivi","vols",""),"droit"=>"AccesSuiviVols"),
-			array("nom"=>"Taxe AT","url"=>geturl("suivi","taxeat",""),"droit"=>"AccesSuiviTaxeAT"),
-			array("nom"=>"Comptes membres","url"=>geturl("suivi","liste",""),"droit"=>"AccesSuiviListeComptes"),
-			array("nom"=>"Tableau de bord","url"=>geturl("suivi","tableaubord",""),"droit"=>"AccesSuiviTableauBord"),
+			array("nom"=>"Echéances","url"=>geturl("suivi","echeances",""),"droit"=>"suivi.echeances.access"),
+			array("nom"=>"Echéances membres","url"=>geturl("suivi","suiviecheances",""),"droit"=>"suivi.echeances.read"),
+			array("nom"=>"Vols","url"=>geturl("suivi","vols",""),"droit"=>"suivi.vols.read"),
+			array("nom"=>"Taxe AT","url"=>geturl("suivi","taxeat",""),"droit"=>"suivi.taxeat.access"),
+			array("nom"=>"Comptes membres","url"=>geturl("suivi","liste",""),"droit"=>"suivi.comptes.access"),
+			array("nom"=>"Tableau de bord","url"=>geturl("suivi","tableaubord",""),"droit"=>"suivi.tableaubord.access"),
 			array("nom"=>"Rapport Annuel","url"=>geturl("suivi","rapport",""),"droit"=>"AccesSuiviRapportAnnuel"),
 		)
 	);
@@ -78,14 +78,14 @@
 		$tabMenu["aviation"]=array(
 			"icone"=>"mdi-airplane-takeoff",
 			"nom"=>$tabLang["lang_flight"],
-			"droit"=>"AccesVols",
+			"droit"=>"aviation.vols.read",
 			"url"=>geturl("aviation","vols",""),
 			"submenu"=>array(
 				array("nom"=>"Mes vols","url"=>geturl("aviation","vols",""),"droit"=>""),
-				array("nom"=>"Suivi membres","url"=>geturl("aviation","suivivols",""),"droit"=>"AccesSuiviVolsMembres"),
+				array("nom"=>"Suivi membres","url"=>geturl("aviation","suivivols",""),"droit"=>"aviation.suivivols.access"),
 				array("nom"=>"Suivi annuel","url"=>geturl("aviation","suiviannuel",""),"droit"=>""),
 				array("nom"=>"Livret de progression","url"=>geturl("aviation","syntheses",""),"droit"=>""),
-				array("nom"=>"Suivi formations","url"=>geturl("aviation","formations",""),"droit"=>"AccesFormations"),
+				array("nom"=>"Suivi formations","url"=>geturl("aviation","formations",""),"droit"=>"aviation.formation.access"),
 				array("nom"=>"Terrains","url"=>geturl("aviation","terrains",""),"droit"=>""),
 			)
 		);
@@ -93,70 +93,57 @@
 			"icone"=>$MyOpt["host"]."/"."static/modules/ressources/img/icn32_titre.png",
 			"icone"=>"mdi-airplane",
 			"nom"=>$tabLang["lang_plane"],
-			"droit"=>"AccesAvions",
+			"droit"=>"ressource.suivi_avion.read",
 			"url"=>geturl("ressources","index",""),
 			"submenu"=>array(
-				array("nom"=>"Avions","url"=>geturl("ressources","index",""),"droit"=>"AccesAvions"),
+				array("nom"=>"Avions","url"=>geturl("ressources","index",""),"droit"=>"ressource.suivi_avion.read"),
 				array("nom"=>"Carnet de route","url"=>geturl("ressources","carnet",""),"droit"=>""),
-				array("nom"=>"Suivi Horamètres","url"=>geturl("ressources","horametre",""),"droit"=>"AccesSuiviHorametre"),
-				array("nom"=>"Fiches de maintenance","url"=>geturl("ressources","fiche",""),"droit"=>"AccesFichesMaintenance"),
-				array("nom"=>"Fiches à valider","url"=>geturl("ressources","validation",""),"droit"=>"AccesFichesValidation"),
-				array("nom"=>"Maintenances","url"=>geturl("ressources","liste",""),"droit"=>"AccesMaintenances")
+				array("nom"=>"Suivi Horamètres","url"=>geturl("ressources","horametre",""),"droit"=>"ressources.horametre.access"),
+				array("nom"=>"Fiches de maintenance","url"=>geturl("ressources","fiche",""),"droit"=>"ressource.signalement.read"),
+				array("nom"=>"Fiches à valider","url"=>geturl("ressources","validation",""),"droit"=>"ressource.signalement.read"),
+				array("nom"=>"Maintenances","url"=>geturl("ressources","liste",""),"droit"=>"ressources.maintenance.access")
 			)
 		);
 		$tabMenu["securite"]=array(
 			"icone"=>"mdi-alert",
 			"nom"=>$tabLang["lang_safety"],
-			"droit"=>"AccesSecurite",
+			"droit"=>"securite.module.access",
 			"url"=>geturl("securite","rex",""),
 			"submenu"=>array(
-				array("nom"=>"REX","url"=>geturl("securite","rex",""),"droit"=>"AccesRex"),
-				array("nom"=>"Evénements","url"=>geturl("securite","events",""),"droit"=>"AccesEvents"),
+				array("nom"=>"REX","url"=>geturl("securite","rex",""),"droit"=>"securite.rex.read"),
+				array("nom"=>"Evénements","url"=>geturl("securite","events",""),"droit"=>"securite.event.read"),
 			)
 		);
 
-		/*
-		$tabMenu["rex"]=array(
-			"icone"=>$MyOpt["host"]."/"."static/modules/aviation/img/icn32_rex.png",
-			"icone"=>"mdi-alert",
-			"nom"=>$tabLang["lang_rex"],
-			"droit"=>"AccesRex",
-			"url"=>geturl("aviation","rex",""),
-		);
-		*/
 		$tabMenu["indicateurs"]=array(
 			"icone"=>$MyOpt["host"]."/"."static/modules/aviation/img/icn32_indicateurs.png",
 			"icone"=>"mdi-trending-up",
 			"nom"=>$tabLang["lang_followup"],
-			"droit"=>"AccesIndicateurs",
+			"droit"=>"indicateurs.indicateur.read",
 			"url"=>geturl("indicateurs","index",""),
 		);
 	}
 // ---- Phone
-	// $tabMenuPhone["logs"]["icone"]="static/modules/logs/img/icn48_titre.png";
-	// $tabMenuPhone["logs"]["nom"]="";
-	// $tabMenuPhone["logs"]["droit"]="AccesVols";
-	// $tabMenuPhone["logs"]["url"]="mod=logs&rub=search";
-	
+
 	$tabMenuPhone["reservations"]=array(
 		"icone"=>$MyOpt["host"]."/"."static/modules/reservations/img/icn48_titre.png",
 		"icone"=>"mdi-calendar",
 		"nom"=>$tabLang["lang_schedule"],
-		"droit"=>"AccesReservations",
+		"droit"=>"reservations.reservation.access",
 		"url"=>geturl("reservations","","start=today"),
 	);
 	$tabMenuPhone["suivivols"]=array(
 		"icone"=>$MyOpt["host"]."/"."static/modules/aviation/img/icn48_suivivols.png",
 		"icone"=>"mdi-airplane-takeoff",
 		"nom"=>$tabLang["lang_flight"],
-		"droit"=>"AccesVols",
+		"droit"=>"aviation.vols.read",
 		"url"=>geturl("aviation","vols",""),
 	);
 	$tabMenuPhone["comptes"]=array(
 		"icone"=>$MyOpt["host"]."/"."static/modules/comptes/img/icn32_titre.png",
 		"icone"=>"mdi-wallet",
 		"nom"=>$tabLang["lang_account"],
-		"droit"=>"AccesCompte",
+		"droit"=>"comptes.compte.read",
 		"url"=>geturl("comptes","",""),
 	);
 

@@ -19,7 +19,8 @@
 */?>
 
 <?php
-	if (!GetDroit("AccesSuiviTaxeAT")) { FatalError("Accès non autorisé (AccesSuiviTaxeAT)"); }
+	if (!GetDroit("suivi.taxeat.access")) 
+	{ FatalError("Accès non autorisé (suivi.taxeat.access)"); }
 
 	require_once (APP_ROOT."/class/reservation.inc.php");
 	require_once (APP_ROOT."/class/compte.inc.php");
@@ -112,7 +113,7 @@
 	}
 	
 // ---- Liste des pilotes
-	$lst=ListActiveUsers($sql,"prenom,nom",array("TypePilote"),"");
+	$lst=ListActiveUsers($sql,"prenom,nom",array("type.pilote"),"");
 
 	foreach($lst as $i=>$id)
 	{

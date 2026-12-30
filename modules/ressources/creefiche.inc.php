@@ -24,7 +24,8 @@
 	require_once (APP_ROOT."/class/ressources.inc.php");
 
 // ---- Droit d'accès
-	if (!GetDroit("AccesFichesMaintenance")) { FatalError("Accès non authorisé (AccesFichesMaintenance)"); }
+	if (!GetDroit("ressource.signalement.read")) 
+	{ FatalError("Accès non authorisé (ressource.signalement.read)"); }
 
 // ---- Vérification des données
 	$uid_avion=checkVar("uid_avion","numeric");
@@ -110,7 +111,7 @@
 	$tmpl_x->assign("form_description", htmlentities($form_description));
 
 // ---- Affiche les liens
-	if (GetDroit("PlanifieMaintenance"))
+	if (GetDroit("ressources.maintenance.update"))
 	  {
 		$tmpl_x->parse("corps.aff_planif");
 	  }

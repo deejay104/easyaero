@@ -6,8 +6,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaExtrait")) 
-    { ApiForbiden("Forbidden access","AccesComptaExtrait");  }
+    if (!GetDroit("comptabilite.extrait.read")) 
+    { ApiForbiden("Forbidden access","comptabilite.extrait.read");  }
 
 // ---- Solde au début
 

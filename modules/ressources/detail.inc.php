@@ -41,7 +41,7 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Modifie les infos
-	if (($fonc=="modifier") && GetDroit("ModifRessource"))
+	if (($fonc=="modifier") && GetDroit("ressources.ressource.update"))
 	{
 		$typeaff="form";
 	}
@@ -56,7 +56,7 @@
 	{
 	  	$ress = new ress_class($id,$sql);
 	}
-	else if (GetDroit("CreeRessource"))
+	else if (GetDroit("ressources.ressource.create"))
 	{
 	  	$ress = new ress_class(0,$sql);
 		$typeaff="form";
@@ -67,7 +67,7 @@
 	}
 
 // ---- Supprimer la ressource
-	if (($fonc=="delete") && ($id>0) && (GetDroit("SupprimeRessource")))
+	if (($fonc=="delete") && ($id>0) && (GetDroit("ressources.ressource.delete")))
 	{
 		$ress->Delete();
 		header('Location: /ressources', true, 303);
@@ -77,13 +77,13 @@
 
 
 // ---- Active la ressource
-	if (($fonc=="active") && ($id>0) && (GetDroit("DesactiveRessource")))
+	if (($fonc=="active") && ($id>0) && (GetDroit("ressources.ressource.disable")))
 	{
 		$ress->Active();
 	}
 	
 // ---- Désactive la ressource
-	if (($fonc=="desactive") && ($id>0) && (GetDroit("DesactiveRessource")))
+	if (($fonc=="desactive") && ($id>0) && (GetDroit("ressources.ressource.disable")))
 	{
 		$ress->Desactive();
 	}
@@ -91,25 +91,25 @@
 // ---- Affiche le sous-menu
 	addPageMenu("","ressources","Liste",geturl("ressources","index",""),"mdi-keyboard-backspace");
 
-	if (GetDroit("CreeRessource"))
+	if (GetDroit("ressources.ressource.create"))
 	{
 		addPageMenu("","ressources","Ajouter",geturl("ressources","detail","id=0"),"");
 	}	
 
-	if (($id==$gl_uid) || (GetDroit("ModifRessource")))
+	if (($id==$gl_uid) || (GetDroit("ressources.ressource.update")))
 	{
 		addPageMenu("","ressources","Modifier",geturl("ressources","detail","id=".$id."&fonc=modifier"),"",($fonc=="modifier") ? true : false);
 	}
 
-	if ((GetDroit("DesactiveRessource")) && ($ress->data["actif"]=="oui"))
+	if ((GetDroit("ressources.ressource.disable")) && ($ress->data["actif"]=="oui"))
 	{
 		addPageMenu("","ressources","Désactiver",geturl("ressources","detail","id=".$id."&fonc=desactive"),"",false,"","","outline-danger");
 	}
-	if ((GetDroit("DesactiveRessource")) && ($ress->data["actif"]=="off"))
+	if ((GetDroit("ressources.ressource.disable")) && ($ress->data["actif"]=="off"))
 	{
 		addPageMenu("","ressources","Activer",geturl("ressources","detail","id=".$id."&fonc=active"),"");
 	}
-	if ((GetDroit("SupprimeRessource")) && ($ress->data["actif"]=="off"))
+	if ((GetDroit("ressources.ressource.delete")) && ($ress->data["actif"]=="off"))
 	{
 		addPageMenu("","ressources","Supprimer",geturl("ressources","detail","id=".$id."&fonc=delete"),"Voulez-vous supprimer cet avion ?",false,"","","outline-danger");
 	}	
@@ -122,7 +122,7 @@
 
 
 // ---- Sauvegarde les infos
-	if ( ($fonc=="Enregistrer") && (GetDroit("ModifRessourceSauve")) )
+	if ( ($fonc=="Enregistrer") && (GetDroit("ressources.ressource.update")) )
 	{
 		// Sauvegarde les données
 		if (count($form_data)>0)
@@ -214,7 +214,7 @@
 
 	$tmpl_x->parse("corps.caracteristique");
 
- 	if (GetDroit("ModifRessourceParametres"))
+ 	if (GetDroit("ressources.parametre.update"))
 	  { $tmpl_x->parse("corps.parametres"); }
 
 	$tmpl_x->assign("aff_tpsvol",$ress->AffTempsVol());

@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("ModifSynthese"))
-	{ ApiForbiden("","ModifSynthese"); }
+	if (!GetDroit("aviation.synthese.update"))
+	{ ApiForbiden("","aviation.synthese.update"); }
   
 
 // ----

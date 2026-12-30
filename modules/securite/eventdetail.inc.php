@@ -27,7 +27,8 @@
 	require_once (CORE_ROOT."/class/document.inc.php");
 
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesEvents")) { FatalError("Accès non autorisé (AccesEvents)"); }
+	if (!GetDroit("securite.event.read")) 
+	{ FatalError("Accès non autorisé (securite.event.read)"); }
 
 // ---- Vérifie les variables
 	$id=checkVar("id","numeric");
@@ -38,8 +39,14 @@
 	$msg_confirmation="";
 
 // ---- Sauvegarde
-	if (($fonc=="Enregistrer") && (GetDroit("ModifEvent")))
+	if ($fonc=="Enregistrer")
 	{
+		if ( ($id==0) && (!GetDroit("securite.event.create")) )
+		{ FatalError("Accès non autorisé (securite.rex.create)"); }
+
+		if ( ($id>0) && (!GetDroit("securite.event.update")) )
+		{ FatalError("Accès non autorisé (securite.rex.update)"); }
+
 		$event=new event_class($id,$sql);
 		if (count($form_data)>0)
 		{
@@ -93,7 +100,7 @@
 // ---- Type d'affichage
 
 	$typeaff="aff";
-	if ( (($id==0) || ($fonc=="editer")) && (GetDroit("ModifEvent")) )
+	if ( (($id==0) || ($fonc=="editer")) && ((GetDroit("securite.event.create")) || (GetDroit("securite.event.update"))) )
 	{
 		$typeaff="form";
 		$tmpl_x->parse("corps.form_submit");
@@ -133,17 +140,17 @@
 // ---- Menus
 	addPageMenu("","securite","Liste",geturl("securite","events",""),"mdi-keyboard-backspace",false);
 
-	if (GetDroit("ModifEvent"))
+	if (GetDroit("securite.event.update"))
 	{
 		addPageMenu("","securite","Modifier",geturl("securite","eventdetail","fonc=editer&id=".$id),"",($fonc=="editer") ? true : false);
 	}
 	/*
-	if (GetDroit("SupprimeEvent"))
+	if (GetDroit("securite.event.delete"))
 	{
 		addPageMenu("","securite","Supprimer",geturl("securite","eventdetail","fonc=supprimer&id=".$id),"",false,"","","outline-danger");
 	}	
 	*/
-	if (GetDroit("ModifBapteme"))
+	if (GetDroit("securite.event.update"))
 	{
 		addPageMenu("",$mod,"Commentaire","","",false,"","addComment()");
 	}

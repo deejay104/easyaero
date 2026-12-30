@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesTransfert")) { FatalError("Accès non autorisé (AccesTransfert)"); }
+	if (!GetDroit("comptes.transfert.read")) 
+	{ FatalError("Accès non autorisé (comptes.transfert.read)"); }
 
 	require_once (APP_ROOT."/class/compte.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");

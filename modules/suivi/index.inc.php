@@ -25,11 +25,11 @@
 	{
 	  	$affrub="mouvement";
 	}
-	else if (GetDroit("AccesSuiviEcheances"))
+	else if (GetDroit("suivi.echeances.access"))
 	{
 	  	$affrub="echeances";
 	}
-	else if ((GetDroit("AccesSuiviVols")) && ($theme!="phone"))
+	else if ((GetDroit("suivi.vols.read")) && ($theme!="phone"))
 	{
 	  	$affrub="vols";
 	}	
@@ -37,11 +37,11 @@
 	{
 	  	$affrub="suivi";
 	}
-	else if (GetDroit("AccesSuiviListeComptes"))
+	else if (GetDroit("suivi.comptes.access"))
 	{
 	  	$affrub="liste";
 	}
-	else if (GetDroit("AccesSuiviTableauBord"))
+	else if (GetDroit("suivi.tableaubord.access"))
 	{
 	  	$affrub="tableaubord";
 	}

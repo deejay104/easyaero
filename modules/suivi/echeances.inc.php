@@ -21,7 +21,8 @@
 
 <?php
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesSuiviEcheances")) { FatalError("Accès non autorisé (AccesSuiviEcheances)"); }
+	if (!GetDroit("suivi.echeances.access")) 
+	{ FatalError("Accès non autorisé (suivi.echeances.access)"); }
 
 // ---- Charge les dépendances
 	require_once (CORE_ROOT."/class/echeance.inc.php");

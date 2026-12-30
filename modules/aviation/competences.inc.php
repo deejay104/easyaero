@@ -17,10 +17,7 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
-?>
 
-<?php
-	// if (!GetDroit("AccesSynthese")) { FatalError("Accès non autorisé (AccesSynthese)"); }
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
 	require_once (APP_ROOT."/class/reservation.inc.php");
@@ -37,7 +34,7 @@
 	{
 		$uid=$gl_uid;
 	}
-	if ((!GetDroit("AccesSynthese")) && ($uid!=$gl_uid))
+	if ((!GetDroit("aviation.synthese.read")) && ($uid!=$gl_uid))
 	{
 		$uid=$gl_uid;
 	}
@@ -60,7 +57,7 @@
 	$tmpl_x->assign("url",geturl("aviation","competences","q=1"));
 	
 // ---- Liste des membres
-	if (GetDroit("AccesSynthese"))
+	if (GetDroit("aviation.synthese.read"))
 	{
 		$tmpl_x->assign("form_lstuser", AffListeMembres($sql,$uid,"form_id","","","std","non",array()));
 		$tmpl_x->parse("corps.users");

@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesSuiviHorametre")) { FatalError("Accès non authorisé (AccesSuiviHorametre)"); }
+	if (!GetDroit("ressources.horametre.access")) 
+	{ FatalError("Accès non authorisé (ressources.horametre.access)"); }
 
 	require_once (APP_ROOT."/class/reservation.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");

@@ -27,7 +27,7 @@
 ?>
 
 <?
-	if (!GetDroit("AccesAbonnements")) { FatalError("Acc�s non authoris� (AccesAbonnements)"); }
+	if (!GetDroit("facturation.abonnement.read")) { FatalError("Acc�s non authoris� (facturation.abonnement.read)"); }
 
 	require_once (CORE_ROOT."/class/abonnement.inc.php");
 

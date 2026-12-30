@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesMembres")) { FatalError($tabLang["lang_accessdenied"]." (AccesMembres)"); }
+	if (!GetDroit("membres.membre.list")) 
+	{ FatalError($tabLang["lang_accessdenied"]." (membres.membre.list)"); }
 
 	require_once (CORE_ROOT."/class/document.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
@@ -34,13 +35,13 @@
 	addPageMenu($corefolder,$mod,$tabLang["lang_emargement"],geturl("membres","list",""),"mdi-printer",false);
 
 
-	if (GetDroit("AccesMembresVirtuel"))
+	if (GetDroit("membres.virtuel.read"))
 	{
 		addPageMenu($corefolder,$mod,$tabLang["lang_normal"],geturl("membres","","fonc=".$fonc."&type="),"",($type!="virtuel") ? true : false);
 		addPageMenu($corefolder,$mod,$tabLang["lang_virtuals"],geturl("membres","","fonc=".$fonc."&type=virtuel"),"",($type=="virtuel") ? true : false);
 	}
 
-	if (GetDroit("CreeUser"))
+	if (GetDroit("membres.membre.create"))
 	{
 		addPageMenu($corefolder,$mod,$tabLang["lang_add"],geturl("membres","detail","id=0"),"icn32_ajouter.png");
 	}

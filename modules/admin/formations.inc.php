@@ -17,9 +17,10 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
-?>
 
-<?php
+    if (!GetDroit("admin.formation.access")) 
+    { FatalError("Accès non autorisé (admin.formation.access)"); }
+
 	$page=checkVar("page","varchar");
 	
 	addPageMenu("",$mod,"Formations",geturl("admin","formations","page=formationslst"),"",($page=="formationslst") ? true : false);

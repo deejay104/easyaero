@@ -19,7 +19,8 @@
 */?>
 
 <?php
-	if (!GetDroit("AccesSuiviVols")) { FatalError("Accès non autorisé (AccesSuiviVols)"); }
+	if (!GetDroit("suivi.vols.read")) 
+	{ FatalError("Accès non autorisé (suivi.vols.read)"); }
 
 	require_once (APP_ROOT."/class/reservation.inc.php");
 	require_once (APP_ROOT."/class/compte.inc.php");
@@ -467,12 +468,10 @@
 
 
 		// Liste des pilotes
-		// $lstPilotes=ListActiveUsers($sql,"prenom,nom",array("TypePilote"),"","",array("prenom","nom","idcpt"));
-		$lstPilotes=ListUsers($sql,array("prenom","nom","idcpt"),array("virtuel"=>"non"),array("TypePilote"),array("prenom","nom"));
+		$lstPilotes=ListUsers($sql,array("prenom","nom","idcpt"),array("virtuel"=>"non"),array("type.pilote"),array("prenom","nom"));
 
 		// Liste des instructeurs
-		// $lstInstructeurs=ListActiveUsers($sql,"prenom,nom",array("TypeInstructeur"),"");
-		$lstInstructeurs=ListUsers($sql,array("prenom","nom","idcpt"),array("virtuel"=>"non"),array("TypeInstructeur"),array("prenom","nom"));
+		$lstInstructeurs=ListUsers($sql,array("prenom","nom","idcpt"),array("virtuel"=>"non"),array("type.instructeur"),array("prenom","nom"));
 
 
 		// Liste vierge

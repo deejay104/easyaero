@@ -236,7 +236,7 @@ class fichemaint_class extends objet_core
 		$this->data["uid_planif"]=$id;
 		$this->Save();
 
-		return "";
+		return $id;
 	}
 }
 

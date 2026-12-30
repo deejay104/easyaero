@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
-	if  (!GetDroit("ModifEvent"))
-    { ApiForbiden("","ModifEvent"); }
+	if  (!GetDroit("securite.event.update"))
+    { ApiForbiden("","securite.event.update"); }
       
 
 // ----

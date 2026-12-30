@@ -27,7 +27,7 @@
 */
 ?>
 <?
-	if ((!GetDroit("AccesFactures")) && (!GetMyId($fac->uid)))
+	if ((!GetDroit("facturation.facture.read")) && (!GetMyId($fac->uid)))
 	  { FatalError("Accès non autorisé (AccesFactures)"); }
 
 
@@ -46,7 +46,7 @@
 
 
 // ---- Création d'une facture
-	if (($fonc=="Enregistrer") && GetDroit("EnregistreFacture"))
+	if (($fonc=="Enregistrer") && GetDroit("facturation.facture.update"))
 	{
 		$fac = new facture_class(0,$sql);
 		// Enregistre les valeurs
@@ -75,14 +75,14 @@
 	}
 
 // ---- Masque une ligne
-	if (($hideline>0) && GetDroit("EnregistreFacture"))
+	if (($hideline>0) && GetDroit("facturation.facture.update"))
 	{
 		$query="UPDATE ".PREFIX_TBL."_compte SET facture='NOFAC' WHERE id='".$hideline."'";
 		$sql->Update($query);
 	}
 
 // ---- Relance une facture
-	if (($fonc=="relance") && ($facid>0) && (GetDroit("PayerFacture")))
+	if (($fonc=="relance") && ($facid>0) && (GetDroit("facturation.facture.update")))
 	{
 		// $query ="SELECT factures.*, utilisateurs.id AS myid, utilisateurs.prenom, utilisateurs.nom, utilisateurs.mail FROM ".PREFIX_TBL."_factures AS factures LEFT JOIN ".PREFIX_TBL."_utilisateurs AS utilisateurs ON factures.uid=utilisateurs.id WHERE factures.id='$facid' ";
 		//$query.=" AND utilisateurs.id=162 ";
@@ -127,7 +127,7 @@
 	$fac->ChargeReglements();
 
 // ---- Paiement d'une facture
-	if ((($fonc=="Chèque") || ($fonc=="Virement") || ($fonc=="Prélèvement") || ($fonc=="Compte")) && ($facid!="") && GetDroit("PayerFacture") )
+	if ((($fonc=="Chèque") || ($fonc=="Virement") || ($fonc=="Prélèvement") || ($fonc=="Compte")) && ($facid!="") && GetDroit("facturation.facture.update") )
 	{
 		$restant=$fac->Restant();
 
@@ -227,7 +227,7 @@
 	}
 
 // ---- Liste des comptes
-	if (GetDroit("ListeFactures"))
+	if (GetDroit("facturation.facture.read"))
 	{
 		if (!isset($uid))
 		{
@@ -354,7 +354,7 @@
 		$tmpl_x->parse("corps.aff_pdf");
 	  }
 
-	if (($fac->paid!="Y") && ($facid>0) && (GetDroit("PayerFacture")))
+	if (($fac->paid!="Y") && ($facid>0) && (GetDroit("facturation.facture.update")))
 	  {
 		$tmpl_x->parse("corps.aff_payer");
 		$tmpl_x->parse("corps.aff_relance");

@@ -34,7 +34,7 @@
 
 
 // ---- Import des waypoint
-	if ( ($fonc=="Importer") && (GetDroit("ModifWaypoint")) )
+	if ( ($fonc=="Importer") && (GetDroit("navigation.import.update")) )
 	{
 		//Charge le GPX
 		$data = implode("",file($_FILES["form_gpx"]["tmp_name"]));

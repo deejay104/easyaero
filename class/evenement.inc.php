@@ -38,8 +38,8 @@ class event_class extends objet_core
 	protected $mod="securite";
 	protected $rub="eventdetail";
 
-	protected $droit=array("status"=>"ModifRexStatus","planaction"=>"ModifRexSynthese","synthese"=>"ModifRexSynthese");
-	// protected $type=array("titre"=>"varchar","status"=>"enum","description"=>"text","commentaire"=>"text","synthese"=>"text","planaction"=>"text","dte_rex"=>"date");
+	protected $droit=array("status"=>"securite.event_status.update","planaction"=>"securite.event.update","synthese"=>"securite.event.update");
+
 	protected $fields=array(
 		"title" => Array("type" => "varchar", "len"=>100 ),
 		"status" => Array("type" => "enum","default"=>"new","index"=>1, "show"=>"tag" ),
@@ -124,7 +124,7 @@ class event_class extends objet_core
 		{
 			if ($key=="owner")
 			{
-				$ret=AffListeMembres($sql,$this->val("owner"),"form_data[owner]","","","std","non",array("OwnerEvent"));
+				$ret=AffListeMembres($sql,$this->val("owner"),"form_data[owner]","","","std","non",array("type.event_owner"));
 			}
 			else if ($key=="rex_id")
 			{

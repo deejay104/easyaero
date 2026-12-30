@@ -35,7 +35,7 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche le sous-menu
-	if (GetDroit("CreeMaintenance"))
+	if (GetDroit("ressources.maintenance.create"))
 	{
 		addPageMenu("","ressources","Planifier une maintenance",geturl("ressources","detailmaint","id=0"),"");
 	}

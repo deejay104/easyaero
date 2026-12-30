@@ -215,14 +215,14 @@
 	
 
 	// Liste des pilotes
-	$tmpl_x->assign("form_lstpilote", AffListeMembres($sql,$resa["resa"]->uid_pilote,"form_uid_pilote","","","std","non",array("TypePilote"),""));
+	$tmpl_x->assign("form_lstpilote", AffListeMembres($sql,$resa["resa"]->uid_pilote,"form_uid_pilote","","","std","non",array("type.pilote"),""));
 
 	// Liste des pilotes débité	
 	$tmpl_x->assign("form_lstdebite", AffListeMembres($sql,$resa["resa"]->uid_debite,"form_uid_debite","","","std","",array(),"Pilote"));
 	
 	// Liste des instructeurs
 	$ok_inst=0;
-	$tmpl_x->assign("form_lstinstructeur", AffListeMembres($sql,$resa["resa"]->uid_instructeur,"form_uid_instructeur","","","std","non",array("TypeInstructeur"),(($ok_inst==0) ? "Aucun" : "")));
+	$tmpl_x->assign("form_lstinstructeur", AffListeMembres($sql,$resa["resa"]->uid_instructeur,"form_uid_instructeur","","","std","non",array("type.instructeur"),(($ok_inst==0) ? "Aucun" : "")));
 	$tmpl_x->parse("corps.aff_reservation.aff_instructeur");
 
 
@@ -277,7 +277,7 @@
 
 	// Blocker
 	$tmpl_x->assign("chk_blocker_".$resa["resa"]->val("blocker"), "checked='checked'");
-	if (!GetDroit("ModifResaBlocker"))
+	if (!GetDroit("reservations.blocker.update"))
 	{
 		$tmpl_x->assign("form_hide", "d-none");
 	}
@@ -377,7 +377,7 @@
 			$tmpl_x->parse("corps.aff_reservation.aff_syntheses");
 		}
 		// Ajoute une synthèse de vol
-		if ((GetDroit("CreeSynthese")) && (count($t)==0))
+		if ((GetDroit("aviation.synthese.create")) && (count($t)==0))
 		{
 			if ($id>0)
 			{

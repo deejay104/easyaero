@@ -18,7 +18,7 @@
 	
 // ---- Liste des membres à notifier
 	$tabUser=array();
-	$lst=ListActiveUsers($sql,"",array("NotifMaintenance"),"non");
+	$lst=ListActiveUsers($sql,"",array("ressources.maintenance.notify"),"non");
 	foreach($lst as $i=>$id)
 	{
 		$usr = new user_class($id,$sql,false,true);

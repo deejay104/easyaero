@@ -6,8 +6,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptabilite")) 
-    { ApiForbiden("Forbidden access","AccesComptabilite");  }
+    if (!GetDroit("comptabilite.module.access")) 
+    { ApiForbiden("Forbidden access","comptabilite.module.access");  }
 
 // ---- Paramètres
     $tier=checkVar("tier","varchar",1);

@@ -26,7 +26,8 @@
 	require_once (APP_ROOT."/class/evenement.inc.php");
 
 // ---- Vérifie le droit d'accès
-	if (!GetDroit("AccesRex")) { FatalError("Accès non autorisé (AccesRex)"); }
+	if (!GetDroit("securite.rex.read")) 
+	{ FatalError("Accès non autorisé (securite.rex.read)"); }
 
 // ---- Vérifie les variables
 	$id=checkVar("id","numeric");
@@ -38,6 +39,12 @@
 // ---- Sauvegarde
 	if ($fonc=="Enregistrer")
 	{
+		if (($id>0) && (!GetDroit("securite.rex.update")) && ($gl_uid!=$rex->uid_creat))
+		{ FatalError("Accès non autorisé (securite.rex.update)"); }
+
+		if (($id==0) && (!GetDroit("securite.rex.create")))
+		{ FatalError("Accès non autorisé (securite.rex.create)"); }
+
 		$rex=new rex_class($id,$sql);
 		$old_status=$rex->val("status");
 
@@ -50,57 +57,55 @@
 			$msg_confirmation.="Vos données ont été enregistrées.<BR>";
 		}
 
-		if ((GetDroit("ModifRex")) || ($gl_uid==$rex->uid_creat)) 
+		$rex->Save();
+		if ($id==0)
 		{
-			$rex->Save();
-			if ($id==0)
+			$id=$rex->id;
+
+			$msg_confirmation.="Notification valideur.<BR>";
+
+			$tabvar=array();
+			$tabvar["id"]=$id;
+
+			$lst=ListActiveUsers($sql,"",array("securite.rexstatus.update"),"non");
+			foreach($lst as $i=>$uid)
 			{
-				$id=$rex->id;
-
-				$msg_confirmation.="Notification valideur.<BR>";
-
-				$tabvar=array();
-				$tabvar["id"]=$id;
-
-				$lst=ListActiveUsers($sql,"",array("ModifRexStatus"),"non");
-				foreach($lst as $i=>$uid)
-				{
-					$usr = new user_class($uid,$sql,false,true);
-					if ($usr->data["mail"]!="")
-					{
-						$tabMail[]=$usr->data["mail"];
-						SendMailFromFile("",$usr->data["mail"],array(),"",$tabvar,"rex_create","");
-						$msg_confirmation.=$usr->data["mail"].", ";
-
-					}
-				}	
-			}
-
-			if (($rex->val("status")=="inprg") && ($rex->val("status")!=$old_status))
-			{
-				// Notification utilisateur	
-				$tabvar["id"]=$id;
-
-				$usr = new user_class($rex->uid_creat,$sql,false,true);
+				$usr = new user_class($uid,$sql,false,true);
 				if ($usr->data["mail"]!="")
 				{
 					$tabMail[]=$usr->data["mail"];
-					SendMailFromFile("",$usr->data["mail"],array(),"",$tabvar,"rex_inprg","");
+					SendMailFromFile("",$usr->data["mail"],array(),"",$tabvar,"rex_create","");
+					$msg_confirmation.=$usr->data["mail"].", ";
+
 				}
+			}	
+		}
+
+		if (($rex->val("status")=="inprg") && ($rex->val("status")!=$old_status))
+		{
+			// Notification utilisateur	
+			$tabvar["id"]=$id;
+
+			$usr = new user_class($rex->uid_creat,$sql,false,true);
+			if ($usr->data["mail"]!="")
+			{
+				$tabMail[]=$usr->data["mail"];
+				SendMailFromFile("",$usr->data["mail"],array(),"",$tabvar,"rex_inprg","");
 			}
 		}
+		
 		header('Location: /securite/rexdetail?id='.$id, true, 303);
     	exit;
 	}
 // ---- Annuler
-	if ($fonc=="Annuler")
+	if (($fonc=="Annuler")
 	{
 		header('Location: /securite/rexdetail?id='.$id, true, 303);
 		exit;
 	}
 
 // ---- Notifier
-	if ($fonc=="notifier")
+	if (($fonc=="notifier") && (GetDroit("securite.rex.update")))
 	{
 		$rex=new rex_class($id,$sql);
 		$tabvar=array(
@@ -112,7 +117,7 @@
 	}
 
 // ---- Suppression
-	if ($fonc=="supprimer")
+	if (($fonc=="supprimer") && (GetDroit("securite.rex.delete")))
 	{
 		$rex=new rex_class($id,$sql);
 		$rex->Delete();
@@ -133,7 +138,7 @@
 // ---- Type d'affichage
 
 	$typeaff="aff";
-	if ( ($id==0) || ( ($fonc=="editer") && ((GetDroit("ModifRex")) || (($gl_uid==$rex->uid_creat) && ($rex->val("status")=="new"))) ) )
+	if ( ($id==0) || ( ($fonc=="editer") && ((GetDroit("securite.rex.update")) || (($gl_uid==$rex->uid_creat) && ($rex->val("status")=="new"))) ) )
 	{
 		$typeaff="form";
 		$tmpl_x->parse("corps.form_submit");
@@ -143,7 +148,7 @@
 
 	foreach($rex->data as $k=>$v)
 	{
-		if (($k=="status") && (!GetDroit("ModifRex")))
+		if (($k=="status") && (!GetDroit("securite.rexstatus.update")))
 		{
 			$tmpl_x->assign("form_".$k,$rex->Aff($k,"read"));
 		}
@@ -158,11 +163,11 @@
 	$tmpl_x->assign("form_avion",$ress->Aff("immatriculation"));
 
 // ---- Affiche les blocs
-	if (GetDroit("ModifRexSynthese"))
+	if (GetDroit("securite.rexsynthese.update"))
 	{
 		$tmpl_x->parse("corps.evaluation");
 	}
-	if ((GetDroit("ModifRexSynthese")) || ($rex->val("status")!="new"))
+	if ((GetDroit("securite.rexsynthese.update")) || ($rex->val("status")!="new"))
 	{
 		$lst=$rex->GetLinkedEvents();
 		foreach($lst as $i=>$d)
@@ -189,11 +194,11 @@
 
 	addPageMenu("","securite","Liste",geturl("securite","rex",""),"mdi-keyboard-backspace",false);
 
-	if ((GetDroit("ModifRex")) || (($gl_uid==$rex->uid_creat) && ($rex->val("status")=="new")) )
+	if ((GetDroit("securite.rex.update")) || (($gl_uid==$rex->uid_creat) && ($rex->val("status")=="new")) )
 	{
 		addPageMenu("","securite","Modifier",geturl("securite","rexdetail","fonc=editer&id=".$id),"",($fonc=="editer") ? true : false);
 	}
-	if (GetDroit("SupprimeRex"))
+	if (GetDroit("securite.rex.delete"))
 	{
 		addPageMenu("","securite","Supprimer",geturl("securite","rexdetail","fonc=supprimer&id=".$id),"",false,"","","outline-danger");
 	}	
@@ -202,7 +207,7 @@
 	{
 		addPageMenu("","securite","Notifier",geturl("securite","rexdetail","fonc=notifier&id=".$id),"",false);
 	}
-	if (GetDroit("CreeEvent"))
+	if (GetDroit("securite.event.create"))
 	{
 		addPageMenu("","securite","Associer un événement",geturl("securite","eventdetail","&id=0&idrex=".$id),"",false);
 	}

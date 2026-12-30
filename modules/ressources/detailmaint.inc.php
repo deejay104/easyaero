@@ -71,7 +71,7 @@
 		}
 	}
 
-	if (GetDroit("ModifMaintenance") && ($fonc=="Enregistrer") )
+	if (GetDroit("ressources.maintenance.update") && ($fonc=="Enregistrer") )
 	{
 		$ok=$maint->Save();
 		if ($ok<>1)
@@ -121,7 +121,7 @@
 		header('Location: /ressources/liste', true, 303);
 		exit;
 	}
-	else if (GetDroit("SupprimeMaintenance") && ($fonc=="Supprimer"))
+	else if (GetDroit("ressources.maintenance.delete") && ($fonc=="Supprimer"))
 	{
 	  	$msg_erreur=$maint->Delete();
 		header('Location: /ressources/liste', true, 303);
@@ -167,7 +167,7 @@
 	addPageMenu("","ressources","Liste",geturl("ressources","liste",""),"");
 	addPageMenu("","ressources","Imprimer",geturl("ressources","detailmaint","id=".$id."&fonc=imprimer"),"");
 		
-	if (GetDroit("SupprimeMaintenance"))
+	if (GetDroit("ressources.maintenance.delete"))
 	{
 		addPageMenu("","ressources","Supprimer la maintenance",geturl("ressources","detailmaint","id=".$id."&fonc=Supprimer"),"",false,"Voulez-vous supprimer cette maintenance ?","","outline-danger");
 	}
@@ -176,7 +176,7 @@
 // ---- Charge les templates
 	$tmpl_x->assign("id", $maint->id);
 
-	if (($maint->data["status"]!="cloture") && ($maint->actif=="oui") && (GetDroit("ModifMaintenance")))
+	if (($maint->data["status"]!="cloture") && ($maint->actif=="oui") && (GetDroit("ressources.maintenance.update")))
 	  { $typeaff="form"; }
 	else
 	  { $typeaff="html"; }
@@ -360,7 +360,7 @@
 
 	$tmpl_x->assign("aff_fiche",AfficheTableau($tabValeur,$tabTitre,$order,$trie,"id=".$id));
 
-	if (($maint->data["status"]!="cloture") && (GetDroit("ModifMaintenance")) && ($maint->actif=="oui"))
+	if (($maint->data["status"]!="cloture") && (GetDroit("ressources.maintenance.update")) && ($maint->actif=="oui"))
 	  {
 			$tmpl_x->parse("corps.form_submit.aff_bouttons");
 	  }

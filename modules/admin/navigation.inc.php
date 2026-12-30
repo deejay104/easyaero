@@ -21,7 +21,8 @@
 
 <?php
 	require_once (APP_ROOT."/class/navigation.inc.php");
-	if (!GetDroit("AccesConfigNavigation")) { FatalError("Accès non autorisé (AccesConfigNavigation)"); }
+	if (!GetDroit("admin.navigation.read")) 
+	{ FatalError("Accès non autorisé (admin.navigation.read)"); }
 
 // ---- Affiche le menu
 	$aff_menu="";

@@ -107,7 +107,7 @@
 	  }
 
 	// Affiche la liste des places de l'avion
-	$lst=ListActiveUsers($sql,"prenom,nom",array("TypePilote"));
+	$lst=ListActiveUsers($sql,"prenom,nom",array("type.pilote"));
 
 
 	$tot=0;

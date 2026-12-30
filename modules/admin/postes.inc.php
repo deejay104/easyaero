@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesConfigPostes")) { FatalError("Accès non autorisé (AccesConfigPostes)"); }
+	if (!GetDroit("admin.poste.read")) 
+	{ FatalError("Accès non autorisé (admin.poste.read)"); }
 
 
 // ---- Affiche le menu

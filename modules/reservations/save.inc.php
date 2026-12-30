@@ -112,7 +112,7 @@
 		}
 
 		// Vérifie si le pilote est autorisé
-		if (!$resa["pilote"]->CheckDroit("TypePilote"))
+		if (!$resa["pilote"]->CheckDroit("type.pilote"))
 		{ 
 		  	$msg_err="<u>".$tabLang["lang_forbiden"]."</u><br />";
 			$msg_err.=$tabLang["lang_forbiden_msg"]."<BR>";
@@ -122,7 +122,7 @@
 
 		if ($MyOpt["AllowUpdateAllCalendar"]=="off")
 		{
-			if (!GetDroit("ModifReservations"))
+			if (!GetDroit("reservations.reservation.update"))
 			{
 				if (($form_uid_pilote!=$gl_uid) && ($form_uid_instructeur!=$gl_uid))
 				{

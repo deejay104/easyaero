@@ -49,7 +49,7 @@
 // ---- Enregistrer
 	$msg_erreur="";
 	$msg_confirmation="";
-	if (($fonc=="Enregistrer") && (GetDroit("ModifSynthese")))
+	if (($fonc=="Enregistrer") && (GetDroit("aviation.synthese.update")))
 	{
 		$form_data=checkVar("form_data","array");
 		$form_comp=checkVar("form_comp","array");
@@ -191,13 +191,13 @@
 // ---- Charge la fiche de synthèse
 	$fiche=new synthese_class($id,$sql);
 
-	if ((!GetDroit("AccesSynthese")) && ($fiche->val("uid_pilote")!=$gl_uid))
+	if ((!GetDroit("aviation.synthese.read")) && ($fiche->val("uid_pilote")!=$gl_uid))
 	{
-		FatalError("Accès non autorisé (AccesSynthese)");
+		FatalError("Accès non autorisé (aviation.synthese.read)");
 	}
 
 // ---- Supprimer
-	if ( ($fonc=="supprimer") && ($id>0)  && (GetDroit("ModifSynthese")) )
+	if ( ($fonc=="supprimer") && ($id>0)  && (GetDroit("aviation.synthese.delete")) )
 	{
 		$fiche->Delete();
 		// Supprime les exercices
@@ -358,12 +358,12 @@
 
 
 	$ok=false;
-	if (GetDroit("SupprimeSynthese"))
+	if (GetDroit("aviation.synthese.delete"))
 	{
 		$ok=true;
 	}
 
-	if ((GetDroit("SignSynthese")) && (!$signed))
+	if ((GetDroit("aviation.synthese.sign")) && (!$signed))
 	{
 		$ok=true;
 	}
@@ -475,7 +475,7 @@
 
 		if ($c_conf->val("type")=="panne")
 		{
-			if ((GetDroit("SupprimeExercice")) && (!$signed))
+			if ((GetDroit("aviation.exercice.delete")) && (!$signed))
 			{
 				$tmpl_x->parse("corps.lst_panne.lst_panne_delete");
 			}
@@ -483,7 +483,7 @@
 		}
 		else if ($c_conf->val("type")=="exercice")
 		{
-			if ((GetDroit("SupprimeExercice")) && (!$signed))
+			if ((GetDroit("aviation.exercice.delete")) && (!$signed))
 			{
 				$tmpl_x->parse("corps.lst_exercice.lst_exercice_delete");
 			}
@@ -491,7 +491,7 @@
 		}
 		else
 		{
-			if ((GetDroit("SupprimeExercice")) && (!$signed))
+			if ((GetDroit("aviation.exercice.delete")) && (!$signed))
 			{
 				$tmpl_x->parse("corps.lst_pedagogique.lst_delete");
 			}
@@ -537,7 +537,7 @@
 
 // ---- Signature
 
-	if ((GetDroit("SignSynthese")) && ($fiche->val("skey_instructeur")=="") && ($id>0))
+	if ((GetDroit("aviation.synthese.sign")) && ($fiche->val("skey_instructeur")=="") && ($id>0))
 	{
 		$tmpl_x->parse("corps.signinst"); 
 	}
@@ -557,7 +557,7 @@
 		$tmpl_x->parse("corps.signedinst"); 
 	}
 	
-	if ((GetDroit("SignSynthese") || ($fiche->val("uid_pilote")==$gl_uid)) && ($fiche->val("skey_pilote")=="") && ($id>0) && ($fiche->val("skey_instructeur")!="") )
+	if ((GetDroit("aviation.synthese.sign") || ($fiche->val("uid_pilote")==$gl_uid)) && ($fiche->val("skey_pilote")=="") && ($id>0) && ($fiche->val("skey_instructeur")!="") )
 	{
 		$tmpl_x->parse("corps.signeleve"); 
 	}

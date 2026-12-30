@@ -22,8 +22,8 @@
 <?php
 	$id=checkVar("id","numeric");
 
-	if ( (!GetDroit("AccesDisponibilites")) && (!GetMyId($id)) )
-	  { FatalError("Accès non autorisé (AccesDisponibilites)"); }
+	if ( (!GetDroit("membre.disponibilite.read")) && (!GetMyId($id)) )
+	{ FatalError("Accès non autorisé (membre.disponibilite.read)"); }
 
 // ---- Affiche le menu
   	require_once (APP_ROOT."/class/user.inc.php");

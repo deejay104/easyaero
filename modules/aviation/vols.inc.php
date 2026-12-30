@@ -20,7 +20,8 @@
 ?>
 
 <?
-	if (!GetDroit("AccesVols")) { FatalError("Accès non authorisé (AccesVols)"); }
+	if (!GetDroit("aviation.vols.read")) 
+	{ FatalError("Accès non authorisé (aviation.vols.read)"); }
 
 	require_once (APP_ROOT."/class/reservation.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");
@@ -38,13 +39,13 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche la liste des membres
-	if (GetDroit("ListeVols"))
+	if (GetDroit("aviation.vols.all.read"))
 	{
 		if ($id==0)
 		  { $id=$gl_uid; }
 
 		$tmpl_x->assign("form_lstuser", AffListeMembres($sql,$id,"form_uid_user","","","std","non",array()));
-		$tmpl_x->parse("corps.listeVols");
+		$tmpl_x->parse("corps.aviation.vols.all.read");
 	}
 	else
 	{

@@ -33,7 +33,7 @@
 
 	if ($MyOpt["AllowUpdateAllCalendar"]=="off")
 	{
-		if (($resa->uid_pilote!=$gl_uid) && ($resa->uid_instructeur!=$gl_uid) && (!GetDroit("ModifReservations")))
+		if (($resa->uid_pilote!=$gl_uid) && ($resa->uid_instructeur!=$gl_uid) && (!GetDroit("reservations.reservation.update")))
 		{
 			$r["status"]=401;
 			$r["value"]="Modification non autorisée";

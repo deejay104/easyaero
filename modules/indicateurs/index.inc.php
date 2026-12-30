@@ -18,7 +18,8 @@
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
-	if (!GetDroit("AccesIndicateurs")) { FatalError("Accès non autorisé (AccesEvents)"); }
+	if (!GetDroit("indicateurs.indicateur.read")) 
+    { FatalError("Accès non autorisé (indicateurs.indicateur.read)"); }
 	
 
 

@@ -36,7 +36,7 @@ class rex_class extends objet_core
 	protected $mod="securite";
 	protected $rub="rexdetail";
 
-	protected $droit=array("status"=>"ModifRexStatus","planaction"=>"ModifRexSynthese","synthese"=>"ModifRexSynthese");
+	protected $droit=array("status"=>"securite.rexstatus.update","planaction"=>"securite.rexsynthese.update","synthese"=>"securite.rexsynthese.update");
 	// protected $type=array("titre"=>"varchar","status"=>"enum","description"=>"text","commentaire"=>"text","synthese"=>"text","planaction"=>"text","dte_rex"=>"date");
 	protected $fields=array(
 		"titre" => Array("type" => "varchar", "len"=>100 ),

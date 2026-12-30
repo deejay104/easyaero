@@ -7,8 +7,8 @@
 	if ((!isset($token)) || ($token==""))
 	{ ApiUnauthorized(); }
 
-	if (!GetDroit("AccesBaptemes"))
-	{ ApiForbiden("","AccesBaptemes"); }
+	if (!GetDroit("aviation.bapteme.read"))
+	{ ApiForbiden("","aviation.bapteme.read"); }
 
 
 // ---- Récupère les variables

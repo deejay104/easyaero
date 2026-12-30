@@ -107,21 +107,21 @@ class user_class extends user_core
 			
 	);
 	protected $droit_loc=array(
-		"dte_inscription"=>"ModifUserDteInscription",
-		"decouvert"=>"ModifUserDecouvert",
-		"idcpt"=>"ModifUserIdCpt",
-		"tarif"=>"ModifUserTarif",
-		"lache"=>"ModifUserLache",
-		"sexe"=>array("ownerid","ModifUserInfos"),
-		"tel_fixe"=>array("ownerid","ModifUserInfos"),
-		"tel_portable"=>array("ownerid","ModifUserInfos"),
-		"tel_bureau"=>array("ownerid","ModifUserInfos"),
-		"adresse1"=>array("ownerid","ModifUserInfos"),
-		"adresse2"=>array("ownerid","ModifUserInfos"),
-		"ville"=>array("ownerid","ModifUserInfos"),
-		"codepostal"=>array("ownerid","ModifUserInfos"),
-		"dte_naissance"=>array("ownerid","ModifUserInfos"),
-		"poids"=>array("ownerid","ModifUserInfos"),
+		"dte_inscription"=>"membres.inscription.update",
+		"decouvert"=>"membres.decouvert.update",
+		"idcpt"=>"membres.idcpt.update",
+		"tarif"=>"membres.tarif.update",
+		"lache"=>"membres.lache.update",
+		"sexe"=>array("ownerid","membres.infos.update"),
+		"tel_fixe"=>array("ownerid","membres.infos.update"),
+		"tel_portable"=>array("ownerid","membres.infos.update"),
+		"tel_bureau"=>array("ownerid","membres.infos.update"),
+		"adresse1"=>array("ownerid","membres.infos.update"),
+		"adresse2"=>array("ownerid","membres.infos.update"),
+		"ville"=>array("ownerid","membres.infos.update"),
+		"codepostal"=>array("ownerid","membres.infos.update"),
+		"dte_naissance"=>array("ownerid","membres.infos.update"),
+		"poids"=>array("ownerid","membres.infos.update"),
 	);
 
 	// protected $type=array("description"=>"text","status"=>"enum","module"=>"enum");
@@ -301,7 +301,7 @@ class user_class extends user_core
 			if ($key=="nom")
 			{
 				$nom=strtoupper($this->data[$key]);
-				if ($this->TstDroit("TypeFournisseur"))
+				if ($this->TstDroit("type.fournisseur"))
 				{
 					$ret="<i class='mdi mdi-truck mdi-compte'></i> ".$nom;	
 				}
@@ -619,7 +619,7 @@ class user_class extends user_core
 
 	function AffTel()
 	{
-		if (($this->data["aff_infos"]=="non") && (!GetDroit("ModifUserInfos")))
+		if (($this->data["aff_infos"]=="non") && (!GetDroit("membres.infos.update")))
 		{
 			return "-";
 		}

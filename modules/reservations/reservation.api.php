@@ -172,7 +172,7 @@
 	}
 
 	// Vérifie si le pilote est autorisé
-	if (!$pilote->CheckDroit("TypePilote"))
+	if (!$pilote->CheckDroit("type.pilote"))
 	{ 
 		$ret=array();
 		$ret["title"]=$tabLang["lang_forbiden"];
@@ -190,7 +190,7 @@
 	$result["upd_instructeur"]="oui";
 	if ($MyOpt["AllowUpdateAllCalendar"]=="off")
 	{
-		if (GetDroit("ModifReservations"))
+		if (GetDroit("reservations.reservation.update"))
 		{
 			$result["upd_pilote"]="oui";
 		}

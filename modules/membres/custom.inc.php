@@ -47,7 +47,7 @@
 		$usrcus->Save();		
 	}
 	// Sauvegarde le lache
-	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("ModifUserLache")))
+	if (($fonc==$tabLang["lang_save"]) && ($id>0) && (GetDroit("membres.lache.update")))
 	{
 		$msg_erreur.=$usrcus->SaveLache($form_lache);
 		$usrcus->LoadLache();
@@ -61,16 +61,16 @@
 		$tmpl_custom->assign("form_$k", $usrcus->aff($k,$typeaff));
 	}
 
-	if (((GetDroit("ModifUserDecouvert")) || (GetMyId($id))) && (GetModule("comptabilite")))
+	if (((GetDroit("membres.decouvert.update")) || (GetMyId($id))) && (GetModule("comptabilite")))
 	{
 		$tmpl_custom->parse("left.decouvert");
 	}
-	if ((GetDroit("AccesComptaMouvements")) && (GetModule("comptabilite")))
+	if ((GetDroit("comptabilite.mouvement.read")) && (GetModule("comptabilite")))
 	{
 		$tmpl_custom->parse("left.rubrique");
 	}
 
-	if ((((GetDroit("ModifUserTarif")) || (GetMyId($id))) && (GetModule("comptabilite"))) && (GetModule("aviation")))
+	if ((((GetDroit("membres.tarif.update")) || (GetMyId($id))) && (GetModule("comptabilite"))) && (GetModule("aviation")))
 	{
 		$tmpl_custom->parse("left.tarif");
 	}
@@ -80,7 +80,7 @@
 	  	$tmpl_custom->parse("left.mod_aviation_lache");
 	}
 
-	if (($usrcus->TstDroit("TypeInstructeur")) && (GetDroit("ModifUserDisponibilite")))
+	if (($usrcus->TstDroit("type.instructeur")) && (GetDroit("membres.disponibilite.update")))
 	{
 		$tmpl_custom->assign("form_id", $id);
 	  	$tmpl_custom->parse("left.disponibilite");
@@ -91,7 +91,7 @@
 	$tmpl_custom->assign("unitPoids", $MyOpt["unitPoids"]);
 
 
-  	if (((GetDroit("AccesSuiviListeComptes")) || (GetMyId($id))) && (GetModule("comptabilite")))
+  	if (((GetDroit("suivi.comptes.access")) || (GetMyId($id))) && (GetModule("comptabilite")))
 	{
 		$tmpl_custom->assign("aff_solde", $usrcus->AffSolde());
 	  	$tmpl_custom->parse("right.compta");

@@ -1,5 +1,6 @@
 <?php
-    if (!GetDroit("AccesFormations")) { FatalError("Accès non autorisé (AccesFormations)"); }
+    if (!GetDroit("aviation.formation.access")) 
+	{ FatalError("Accès non autorisé (aviation.formation.access)"); }
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");

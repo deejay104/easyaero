@@ -103,7 +103,7 @@
   <div v-else>
     <!-- Filtres et actions -->
     <div class="card">
-      <div class="card-body fa-filtres">
+      <div class="card-header fa-filtres">
         <select class="form-control form-control-sm" v-model="filtre.fournisseur" aria-label="Fournisseur" @change="changerFiltre">
           <option value="">Tous les fournisseurs</option>
           <option v-for="f in fournisseurs" :key="'fo' + f.id" :value="f.id">{{ f.affiche }}</option>
@@ -136,7 +136,6 @@
           Les factures cochées sont de plusieurs fournisseurs : un paiement se fait pour un seul fournisseur.
         </div>
       </div>
-    </div>
 
     <!-- Règlements arrivés avant leur facture -->
     <div v-if="nonLettresAffiches.length" class="alert alert-warning fa-alerte">
@@ -148,7 +147,7 @@
     </div>
 
     <!-- Liste -->
-    <div class="card">
+
       <div class="card-body">
         <div class="table-responsive">
           <table class="table table-hover dataTable no-footer fa-table" :class="{ 'fa-recharge': rechargement }">
@@ -759,7 +758,7 @@
         api: {
           factures: '/api/v1/comptabilite/facture',
           fournisseur: '/api/v1/comptabilite/fournisseur',
-          membres: '/api/v1/membres/liste?type=virtuel&role=TypeFournisseur',
+          membres: '/api/v1/membres/liste?type=virtuel&role=type.fournisseur',
           postes: '/api/v1/comptabilite/poste',
           mouvement: '/api/v1/comptabilite/mouvement'
         },

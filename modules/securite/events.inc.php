@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesEvents")) { FatalError("Accès non autorisé (AccesEvents)"); }
+	if (!GetDroit("securite.event.read")) 
+	{ FatalError("Accès non autorisé (securite.event.read)"); }
 	
 	require_once (APP_ROOT."/class/evenement.inc.php");
 
@@ -34,7 +35,7 @@
 	$tmpl_x->assign("aff_menu",$aff_menu);
 
 // ---- Affiche le sous-menu
-	if (GetDroit("CreeEvent"))
+	if (GetDroit("securite.event.create"))
 	{
 		addPageMenu($corefolder,$mod,"Créer",geturl("securite","eventdetail","id=0"),"",false);
 	}

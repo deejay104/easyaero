@@ -177,7 +177,7 @@ function notifyTeam(object $intent): void
             "type"=>$btm->Aff("type"),
         );
         $tabUser=array();
-        $lst=ListActiveUsers($sql,"",array("NotifBapteme"),"non");
+        $lst=ListActiveUsers($sql,"",array("aviation.bapteme.notify"),"non");
 
         foreach($lst as $i=>$id)
         {

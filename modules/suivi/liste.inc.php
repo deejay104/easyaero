@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesSuiviListeComptes")) { FatalError("Accès non autorisé (AccesSuiviListeComptes)"); }
+	if (!GetDroit("suivi.comptes.access")) 
+	{ FatalError("Accès non autorisé (suivi.comptes.access)"); }
 
 	require_once (APP_ROOT."/class/compte.inc.php");
 	require_once (APP_ROOT."/class/user.inc.php");

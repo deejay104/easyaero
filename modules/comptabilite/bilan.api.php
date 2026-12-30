@@ -4,8 +4,9 @@
 // ---- Refuse l'accès en direct
 	if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
-	if (!GetDroit("AccesComptaBilan"))
-	{ ApiForbiden("","AccesComptaBilan"); }
+    
+	if (!GetDroit("comptabilite.bilan.read"))
+	{ ApiForbiden("","comptabilite.bilan.read"); }
   
 
 

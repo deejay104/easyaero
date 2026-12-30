@@ -11,11 +11,8 @@
 	$usrcus = new user_class($id,$sql,true);
 	$usrcus->LoadRoles();
 
-	if (($usrcus->TstDroit("TypeInstructeur")) && ((GetMyId($id)) || (GetDroit("ModifUserDisponibilite"))))
+	if (($usrcus->TstDroit("type.instructeur")) && ((GetMyId($id)) || (GetDroit("membres.disponibilite.update"))))
 	{
 	  	// $tmpl_menu->parse("infos.disponibilite");
 		addPageMenu("",$mod,"Disponibilités",geturl("membres","disponibilite","id=".$id),"",($rub=="disponibilite") ? true : false);
 	}
-
-
-?>

@@ -65,16 +65,8 @@
 	if (!isset($uid))
 	  { $uid=$myuser->idcpt; }
 
-	if (GetDroit("ListeFactures"))
-	{		
-		// if (($myuser->data["type"]!=$FacturationMembre) && ($FacturationMembre!=""))
-		  // {
-			// $tmpl_x->assign("id_compte", "0");
-			// $tmpl_x->assign("chk_compte", "") ;
-			// $tmpl_x->assign("nom_compte", "-");
-			// $tmpl_x->parse("corps.aff_compte.lst_compte");
-		  // }
-
+	if (GetDroit("facturation.facture.read"))
+	{
 		$lst=ListActiveUsers($sql,"std",$MyOpt["restrict"]["facturation"]);
 
 		$tmpl_x->assign("id_compte", "");

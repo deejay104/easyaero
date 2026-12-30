@@ -76,7 +76,7 @@
 
 
 // ---- Facture la manifestation aux participants
-	if (($fonc=="facture") && ($id>0) && GetDroit("FactureManips"))
+	if (($fonc=="facture") && ($id>0) && GetDroit("manifestations.facture.update"))
 	{
 		$query="SELECT * FROM ".PREFIX_TBL."_manips WHERE id='$id'";
 		$res=$sql->QueryRow($query);
@@ -154,7 +154,7 @@
 	}
 
 // ---- Inscription à la manifestation
-	if ( (!GetDroit("ModifParticipant")) || ($idusr==0) )
+	if ( (!GetDroit("manifestations.participants.update")) || ($idusr==0) )
 	{
 		$idusr=$gl_uid;
 	}
@@ -200,11 +200,11 @@
 	}
 
 	$typeaff="html";
-	if (($fonc=="modifier") && (($manip->uid_creat==$gl_uid) || (GetDroit("ModifManifestation"))))
+	if (($fonc=="modifier") && (($manip->uid_creat==$gl_uid) || (GetDroit("manifestations.manifestation.update"))))
 	{
 		$typeaff="form";
 	}
-	if (($id==0) && (GetDroit("CreeManifestation")))
+	if (($id==0) && (GetDroit("manifestations.manifestation.create")))
 	{
 		$typeaff="form";
 	}
@@ -220,12 +220,12 @@
 	{
 		addPageMenu("",$mod,"Retour",geturl("manifestations","",""),"icn32_retour.png",false);
 
-		if (($id>0) && (($manip->uid_creat==$gl_uid) || (GetDroit("ModifManifestation"))))
+		if (($id>0) && (($manip->uid_creat==$gl_uid) || (GetDroit("manifestations.manifestation.update"))))
 		{
 			addPageMenu("",$mod,"Modifier",geturl("manifestations","detail","fonc=modifier&id=".$id),"icn32_modifier.png",($fonc=="modifier") ? true : false);
 		}
 
-		if (($id>0) && (($manip->uid_creat==$gl_uid) || (GetDroit("SupprimeManifestation"))))
+		if (($id>0) && (($manip->uid_creat==$gl_uid) || (GetDroit("manifestations.manifestation.delete"))))
 		{
 			addPageMenu("",$mod,"Supprimer",geturl("manifestations","detail","fonc=supprimer&id=".$id),"icn32_supprimer.png",false,"Voulez-vous supprimer cette manifestation ?","","outline-danger");
 		}
@@ -236,7 +236,7 @@
 			addPageMenu("",$mod,"Absent",geturl("manifestations","detail","fonc=nok&id=".$id),"icn32_absent.png",false);
 		}
 
-		if (($manip->data["facture"]=="non") && (date_diff_txt($manip->data["dte_manip"],date("Y-m-d"))>=0) && ($manip->data["cout"]<>0) && GetDroit("FactureManips"))
+		if (($manip->data["facture"]=="non") && (date_diff_txt($manip->data["dte_manip"],date("Y-m-d"))>=0) && ($manip->data["cout"]<>0) && GetDroit("manifestations.facture.update"))
 		{
 			addPageMenu("",$mod,"Facturer la manifestation",geturl("manifestations","detail","fonc=facture&id=".$id),"icn32_facture.png",false);
 		}
@@ -280,7 +280,7 @@
 			if ($sql->data["participe"]=="Y")
 			  {
 			  	$txt_ok.="<p>".AffFullname($sql->data["prenom"],$sql->data["nom"])." ".(($sql->data["nb"]>1) ? "(".$sql->data["nb"].")" :"");
-					if (GetDroit("ModifParticipant"))
+					if (GetDroit("manifestations.participants.update"))
 					  {
 					  	$txt_ok.=" <a href='".geturl("manifestations","detail","id=".$id."&idusr=".$sql->data["id"]."&fonc=nok")."'><img src='".$MyOpt["host"]."/static/modules/$mod/img/icn12_absent.png' border=0/></a>";
 					  }
@@ -290,14 +290,14 @@
 			else if ($sql->data["participe"]=="N")
 			  {
 			  	$txt_nok.="<p>".AffFullname($sql->data["prenom"],$sql->data["nom"])." ".(($sql->data["nb"]>1) ? "(".$sql->data["nb"].")" :"");
-					if (GetDroit("ModifParticipant"))
+					if (GetDroit("manifestations.participants.update"))
 					  {
 					  	$txt_nok.=" <a href='".geturl("manifestations","detail","id=".$id."&idusr=".$sql->data["id"]."&fonc=ok")."'><img src='".$MyOpt["host"]."/static/modules/$mod/img/icn12_participe.png' border=0/></a>";
 					  }
 			  	$txt_nok.="</p>";
 			  	$nbnok=$nbnok+$sql->data["nb"];
 			  }
-			else if (GetDroit("ModifParticipant"))
+			else if (GetDroit("manifestations.participants.update"))
 			  {
 			  	$txt_na.="<p>".AffFullname($sql->data["prenom"],$sql->data["nom"])." ".(($sql->data["nb"]>1) ? "(".$sql->data["nb"].")" :"");
 			  	$txt_na.=" <a href='".geturl("manifestations","detail","id=".$id."&idusr=".$sql->data["id"]."&fonc=ok")."'><img src='".$MyOpt["host"]."/static/modules/$mod/img/icn12_participe.png' border=0/></a>&nbsp;";
@@ -320,7 +320,7 @@
 				$tmpl_x->parse("corps.absents");
 		  }
 
-		if (GetDroit("ModifParticipant") && ($txt_na!=""))
+		if (GetDroit("manifestations.participants.update") && ($txt_na!=""))
 		  {
 				$tmpl_x->assign("aff_na_manip",$txt_na);
 				$tmpl_x->parse("corps.na");

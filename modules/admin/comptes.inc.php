@@ -20,8 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesConfigComptes")) 
-	{ FatalError("Accès non autorisé (AccesConfigComptes)"); }
+	if (!GetDroit("admin.compte.read")) 
+	{ FatalError("Accès non autorisé (admin.compte.read)"); }
 
 
 // ---- Affiche le menu

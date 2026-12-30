@@ -5,8 +5,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaMouvements")) 
-    { ApiForbiden("Forbidden access","AccesComptaMouvements");  }
+    if (!GetDroit("comptabilite.mouvement.read")) 
+    { ApiForbiden("Forbidden access","comptabilite.mouvement.read");  }
 
 // ---- Charge les librairies
 
@@ -82,7 +82,8 @@
     }
     else if ($_SERVER['REQUEST_METHOD']=="POST")
 	{
-        if (!GetDroit("CreeMouvement")) { ApiForbiden("Forbidden access","CreeMouvement");  }
+        if (!GetDroit("comptabilite.mouvement.create")) 
+        { ApiForbiden("Forbidden access","comptabilite.mouvement.create");  }
 
         $result["count"]["temp"]=0;
         $result["count"]["mouvement"]=0;

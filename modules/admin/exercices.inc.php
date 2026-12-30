@@ -17,10 +17,10 @@
     along with this program; if not, write to the Free Software
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
-?>
 
-<?php
-	if (!GetDroit("AccesConfigExercices")) { FatalError("Accès non autorisé (AccesConfigExercices)"); }
+
+	if (!GetDroit("admin.exercice.read")) 
+	{ FatalError("Accès non autorisé (admin.exercice.read)"); }
 
 	require_once (APP_ROOT."/class/synthese.inc.php");
 

@@ -3,8 +3,8 @@
 	if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
-	if  (!GetDroit("ModifBapteme"))
-    { ApiForbiden("","ModifBapteme"); }
+	if  (!GetDroit("aviation.bapteme.update"))
+    { ApiForbiden("","aviation.bapteme.update"); }
   
 // ----
    

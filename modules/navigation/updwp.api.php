@@ -16,7 +16,7 @@
 	$q="SELECT uid_creat FROM ".PREFIX_TBL."_navigation WHERE id=? LIMIT 1";
 	$res=$sql->QueryRowPrep($q,array($nid));
 
-	if (($res["uid_creat"]==$uid) || (GetDroit("ModifNavigation")))
+	if (($res["uid_creat"]==$uid) || (GetDroit("navigation.detail.update")))
 	  {
 
 		if (is_array($_POST['id']))

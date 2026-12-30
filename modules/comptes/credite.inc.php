@@ -20,7 +20,8 @@
 ?>
 
 <?php
-	if (!GetDroit("AccesCredite")) { FatalError("Accès non autorisé (AccesCredite)"); }
+	if (!GetDroit("comptes.credite.read")) 
+	{ FatalError("Accès non autorisé (comptes.credite.read)"); }
 
 
 	require_once (APP_ROOT."/class/compte.inc.php");

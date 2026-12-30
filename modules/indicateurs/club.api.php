@@ -4,8 +4,8 @@
     if ((!isset($token)) || ($token==""))
     { ApiUnauthorized(); }
 
-    if (!GetDroit("AccesIndicateurs")) 
-    { ApiForbiden("Forbidden access","AccesIndicateurs");  }
+    if (!GetDroit("indicateurs.indicateur.read")) 
+    { ApiForbiden("Forbidden access","indicateurs.indicateur.read");  }
 
 
 // ---- Affiche les données club

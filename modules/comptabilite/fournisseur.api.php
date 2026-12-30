@@ -4,8 +4,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-    if (!GetDroit("AccesComptaFactures")) 
-    { ApiForbiden("Forbidden access","AccesComptaFactures");  }
+    if (!GetDroit("comptabilite.fournisseur.read")) 
+    { ApiForbiden("Forbidden access","comptabilite.fournisseur.read");  }
 
 // ---- Charge les librairies
     require_once (APP_ROOT."/class/user.inc.php");
@@ -26,9 +26,7 @@
 
     }
     else if ($_SERVER['REQUEST_METHOD']=="POST")
-    {
-        if (!GetDroit("CreeFournisseur")) { ApiForbiden("Forbidden access","CreeFournisseur");  }
-
+    {    
         $data=checkVar("data","array");
 
         if (count($data)>0)
@@ -37,6 +35,12 @@
             foreach($data as $i=>$d)
             {
                 $id=$d["id"] ?? 0;
+
+                if (($id>0) && (!GetDroit("comptabilite.fournisseur.update"))) 
+                { ApiForbiden("Forbidden access","comptabilite.fournisseur.update");  }
+                if (($id==0) && (!GetDroit("comptabilite.fournisseur.create"))) 
+                { ApiForbiden("Forbidden access","comptabilite.fournisseur.create");  }
+
                 $usr = new user_class($id,$sql,false);
 
                 foreach($d as $k=>$v)

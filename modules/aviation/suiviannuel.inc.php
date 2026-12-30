@@ -129,9 +129,9 @@
 
 
 // ---- Liste des membres
-	if (GetDroit("AccesSuiviAnnuel"))
+	if (GetDroit("aviation.suiviannuel.access"))
 	{
-		$lstusr=ListActiveUsers($sql,"std",array("TypePilote","TypeInstructeur"),"regular","all");
+		$lstusr=ListActiveUsers($sql,"std",array("type.pilote","type.instructeur"),"regular","all");
 	}
 	else
 	{

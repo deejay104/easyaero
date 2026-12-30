@@ -5,8 +5,8 @@
     { ApiUnauthorized(); }
 
 // ---- Permissions d'accès
-	if (!GetDroit("AccesComptaResultat"))
-	{ ApiForbiden("","AccesComptaResultat"); }
+	if (!GetDroit("comptabilite.resultat.read"))
+	{ ApiForbiden("","comptabilite.resultat.read"); }
   
 
 // ---- Paramètres
