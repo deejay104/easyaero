@@ -67,7 +67,7 @@ class rex_class extends objet_core
 	);
 
 	protected $color=array(
-		"status"=>array("new"=>"red","inprg"=>"orange","close"=>"green","cancel"=>"gray-light"),
+		"status"=>array("new"=>"orange","inprg"=>"yellow","close"=>"green","cancel"=>"gray"),
 		"risque"=>array("0"=>"gray-light","1"=>"green","2"=>"green","3"=>"yellow","4"=>"orange","5"=>"red"),
 		"risk"=>array("0"=>"gray-light","1"=>"green","2"=>"green","3"=>"orange","4"=>"orange","6"=>"red","9"=>"red"),
 	);
@@ -150,9 +150,9 @@ class rex_class extends objet_core
 			$tabGrav[3]="Elevée";
 
 			$tabBg["0"]="#888888";
-			$tabBg["1"]="#00ff00"; $tabBg["2"]="#00ff00"; $tabBg["3"]="#ffc529";
-			$tabBg["2"]="#00ff00"; $tabBg["4"]="#ffc529"; $tabBg["6"]="#ff0000";
-			$tabBg["3"]="#ffc529"; $tabBg["6"]="#ff0000"; $tabBg["9"]="#ff0000";
+			$tabBg["1"]="#43a047"; $tabBg["2"]="#43a047"; $tabBg["3"]="#f5a43a";
+			$tabBg["2"]="#43a047"; $tabBg["4"]="#f5a43a"; $tabBg["6"]="#e53935";
+			$tabBg["3"]="#f5a43a"; $tabBg["6"]="#e53935"; $tabBg["9"]="#e53935";
 			if ($render=="form")
 			{
 				$render="html";
@@ -180,12 +180,12 @@ class rex_class extends objet_core
 			$tabLig[6]="Annomalie";
 			$tabLig[7]="Non défini";
 	
-			$tabBg["11"]="#ff0000"; $tabBg["12"]="#ff0000"; $tabBg["13"]="#ff0000"; $tabBg["14"]="#ffff00"; $tabBg["15"]="#ffffff";
-			$tabBg["21"]="#ff0000"; $tabBg["22"]="#ff0000"; $tabBg["23"]="#ff0000"; $tabBg["24"]="#ffff00"; $tabBg["25"]="#ffffff";
-			$tabBg["31"]="#ff0000"; $tabBg["32"]="#ff0000"; $tabBg["33"]="#ffc529"; $tabBg["34"]="#ffff00"; $tabBg["35"]="#ffffff";
-			$tabBg["41"]="#ff0000"; $tabBg["42"]="#ffc529"; $tabBg["43"]="#ffff00"; $tabBg["44"]="#00ff00"; $tabBg["45"]="#ffffff";
-			$tabBg["51"]="#ffc529"; $tabBg["52"]="#ffff00"; $tabBg["53"]="#ffff00"; $tabBg["54"]="#00ff00"; $tabBg["55"]="#ffffff";
-			$tabBg["61"]="#ffff00"; $tabBg["62"]="#00ff00"; $tabBg["63"]="#00ff00"; $tabBg["64"]="#00ff00"; $tabBg["65"]="#ffffff";
+			$tabBg["11"]="#e53935"; $tabBg["12"]="#e53935"; $tabBg["13"]="#e53935"; $tabBg["14"]="#f5dc45"; $tabBg["15"]="#ffffff";
+			$tabBg["21"]="#e53935"; $tabBg["22"]="#e53935"; $tabBg["23"]="#e53935"; $tabBg["24"]="#f5dc45"; $tabBg["25"]="#ffffff";
+			$tabBg["31"]="#e53935"; $tabBg["32"]="#e53935"; $tabBg["33"]="#f5a43a"; $tabBg["34"]="#f5dc45"; $tabBg["35"]="#ffffff";
+			$tabBg["41"]="#e53935"; $tabBg["42"]="#f5a43a"; $tabBg["43"]="#f5dc45"; $tabBg["44"]="#43a047"; $tabBg["45"]="#ffffff";
+			$tabBg["51"]="#f5a43a"; $tabBg["52"]="#f5dc45"; $tabBg["53"]="#f5dc45"; $tabBg["54"]="#43a047"; $tabBg["55"]="#ffffff";
+			$tabBg["61"]="#f5dc45"; $tabBg["62"]="#43a047"; $tabBg["63"]="#43a047"; $tabBg["64"]="#43a047"; $tabBg["65"]="#ffffff";
 			$tabBg["71"]="#ffffff"; $tabBg["72"]="#ffffff"; $tabBg["73"]="#ffffff"; $tabBg["74"]="#ffffff"; $tabBg["75"]="#ffffff";
 	
 			$tabRisque["11"]="5"; $tabRisque["12"]="5"; $tabRisque["13"]="5"; $tabRisque["14"]="3"; $tabRisque["15"]="0";
@@ -204,12 +204,12 @@ class rex_class extends objet_core
 			if ($key=="risque")
 			{
 				$txt=$tabRisque[$this->val($key)];
-				$ret="<div class='tagsinput'><span class='tag ".((isset($this->color[$key][$txt])) ? "bg-".$this->color[$key][$txt] : "")."'>".$txt."</span></div>";
+				$ret="<span class='badge ".((isset($this->color[$key][$txt])) ? "bg-".$this->color[$key][$txt] : "")."'>".$txt."</span>";
 			}
 			else if ($key=="risk")
 			{
 				$risk=$this->data["probability"]*$this->data["gravity"];
-				$ret="<div class='tagsinput'><span class='tag ".((isset($this->color[$key][$risk])) ? "bg-".$this->color[$key][$risk] : "")."'>".$risk."</span></div>";
+				$ret="<span class='badge ".((isset($this->color[$key][$risk])) ? "bg-".$this->color[$key][$risk] : "")."'>".$risk."</span>";
 			}
 		}
 		else if ($render=="form")

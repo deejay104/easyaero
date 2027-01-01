@@ -46,9 +46,9 @@ class maint_class extends objet_core
 	);
 
 	protected $color=array(
-		"status"=>array("planifie"=>"orange","confirme"=>"teal","effectue"=>"green","cloture"=>"gray","supprime"=>"gray-light"),
+		"status"=>array("planifie"=>"indigo","confirme"=>"blue","effectue"=>"yellow","cloture"=>"green","supprime"=>"gray"),
 	);
-
+	
 	# Constructor
 	// function __construct($id=0,$sql)
 	// {
@@ -202,8 +202,8 @@ function GetAllMaintenance($sql,$ress)
 class fichemaint_class extends objet_core
 {
 	protected $table="maintfiche";
-	protected $mod="";
-	protected $rub="";
+	protected $mod="ressources";
+	protected $rub="signalement";
 
 	protected $droit=array();
 
@@ -214,11 +214,33 @@ class fichemaint_class extends objet_core
 		"description" => Array("type" => "text", ),
 		"uid_valid" => Array("type" => "number", "default" => "0", ),
 		"dte_valid" => Array("type" => "datetime", "default" => "0000-00-00 00:00:00"),
-		"traite" => Array("type" => "enum('oui','non','ann','ref')", "default" => "non", ),
+		"uid_clos" => Array("type" => "number", "default" => "0", ),
+		"dte_clos" => Array("type" => "datetime", "default" => "0000-00-00 00:00:00"),
+		"traite" => Array("type" => "enum", "default" => "non", ),
 		"uid_planif" => Array("type" => "number", ),
+		"uid_vol" => Array("type" => "number", ),
+		"level" => array("type"=>"enum","default"=>"1", "show"=>"tag"),
+		"status" => array("type"=>"enum","index"=>1,"default"=>"new", "show"=>"tag"),
+		"commentaire" => array("type"=>"text"),
 	);
 	
 	protected $tabList=array(
+		"traite"=>array('oui'=>"Oui",'non'=>"Non",'ann'=>"Annulé",'ref'=>"Refusé"),
+		"status"=>array(
+			"fr"=>array("new"=>"Nouveau","confirmed"=>"Confirmé","wait"=>"En attente maintenance","assigned"=>"Assigné à une maintenance","cancelled"=>"Annulé","closed"=>"Clos"),
+			"en"=>array("new"=>"Nouveau","confirmed"=>"Confirmé","wait"=>"En attente maintenance","assigned"=>"Assigné à une maintenance","cancelled"=>"Annulé","closed"=>"Clos"),
+			"ca"=>array("new"=>"Nouveau","confirmed"=>"Confirmé","wait"=>"En attente maintenance","assigned"=>"Assigné à une maintenance","cancelled"=>"Annulé","closed"=>"Clos"),
+		),
+		"level"=>array(
+			"fr"=>array("1"=>"Information","2"=>"A surveiller","3"=>"Critique"),
+			"en"=>array("1"=>"Information","2"=>"A surveiller","3"=>"Critique"),
+			"ca"=>array("1"=>"Information","2"=>"A surveiller","3"=>"Critique"),
+		),
+	);
+
+	protected $color=array(
+		"level"=>array("1"=>"indigo","2"=>"orange","3"=>"red"),
+		"status"=>array("new"=>"orange","confirmed"=>"indigo","wait"=>"yellow","assigned"=>"blue","closed"=>"green","cancelled"=>"grey"),
 	);
 
 	# Constructor
@@ -233,7 +255,7 @@ class fichemaint_class extends objet_core
 	{ global $gl_uid;
 		$sql=$this->sql;
 
-		$this->data["uid_planif"]=$id;
+		$this->valid("uid_planif",$id);
 		$this->Save();
 
 		return $id;
@@ -245,7 +267,7 @@ function GetActiveFiche($sql,$ress=0,$maint=0)
 { global $MyOpt;
 	$query ="SELECT fiche.id FROM ".PREFIX_TBL."_maintfiche AS fiche ";
 	$query.="LEFT JOIN ".PREFIX_TBL."_ressources AS ress ON fiche.uid_avion=ress.id ";
-	$query.="WHERE fiche.actif='oui' AND fiche.uid_valid>0 AND (fiche.traite='non' ".(($maint>0) ? " OR fiche.uid_planif='$maint'" : "").") ".(($ress>0) ? " AND fiche.uid_avion='$ress'" : "")." AND ress.actif='oui' ORDER BY fiche.dte_creat DESC";
+	$query.="WHERE fiche.actif='oui' ".(($ress>0) ? " AND fiche.uid_avion='$ress'" : "")." ORDER BY fiche.dte_creat DESC";
 	$lstfiche=array();
 	$sql->Query($query);
 	for($i=0; $i<$sql->rows; $i++)

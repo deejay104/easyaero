@@ -42,12 +42,8 @@
 				</div>
 			</div>
 			<div class="modal-footer">
-				<div class="row">
-					<div>
-						<button class="btn btn-primary" id="save">Enregistrer</button>&nbsp;
-						<button class="btn btn-light" id="cancel">Annuler</button>	
-					</div>
-				</div>
+				<button class="btn btn-light" id="cancel">Annuler</button>	
+				<button class="btn btn-primary" id="save">Enregistrer</button>&nbsp;
 			</div>
 		</div>
 	</div>
@@ -56,8 +52,9 @@
 <div class="row" id="page-content">
 	<div class="col grid-margin stretch-card">
 		<div class="card">	
-			<div class="card-header">	
-				Liste des formations <button id="new" type="button" class="btn btn-light" onclick="editFormation(0);">Ajouter</button>
+			<div class="card-header d-flex flex-wrap justify-content-between align-items-center">	
+				Liste des formations 
+				<div class="d-flex align-items-center"><button id="new" type="button" class="btn btn-light" onclick="editFormation(0);">Ajouter</button></div>
 			</div>
 			<div class="card-body">	
 				{aff_tableau}
@@ -73,43 +70,56 @@
 	function editFormation(id)
 	{
 		console.log("edit:"+id);
-		$.ajax({
-			type: 'GET',
-			url: '{path_root}/api/v1/admin/formationlst?id='+id,
-			dataType: 'JSON',
+		if (id>0)
+		{
+			$.ajax({
+				type: 'GET',
+				url: '{path_root}/api/v1/admin/formationlst?id='+id,
+				dataType: 'JSON',
 
-			success: function(response) {
-				
-				$('#id').val(id);
-				$('#description').val(response.data.description);
-				$('#version').val(response.data.version);
-				$('#status').val(response.data.status);
-				if (response.data.enac=="oui") 
-				{
-					$('#enac').prop('checked', true);
-				}
-				else
-				{
-					$('#enac').prop('checked', false);
-				}
+				success: function(response) {	
+					$('#id').val(id);
+					$('#description').val(response.data.description);
+					$('#version').val(response.data.version);
+					$('#status').val(response.data.status);
+					if (response.data.enac=="oui") 
+					{
+						$('#enac').prop('checked', true);
+					}
+					else
+					{
+						$('#enac').prop('checked', false);
+					}
 
-				if (response.data.status!="draft")
-				{
-					$('#description').prop('disabled', true);
-				}
-				else
-				{
-					$('#description').prop('disabled', false);
-				}
+					if (response.data.status!="draft")
+					{
+						$('#description').prop('disabled', true);
+					}
+					else
+					{
+						$('#description').prop('disabled', false);
+					}
 
-				$('#dialogForm').modal('show');
+					$('#dialogForm').modal('show');
 
-			},
-			error: function(response) {
-				console.log("error");
-				console.log(response);
-			}
-		});  
+				},
+				error: function(response) {
+					console.log("error");
+					console.log(response);
+				}
+			}); 			
+		}
+		else
+		{
+			$('#id').val(0);
+			$('#description').val("");
+			$('#version').val(1);
+			$('#status').val("draft");
+			$('#enac').prop('checked', false);
+
+			$('#dialogForm').modal('show');
+		}
+ 
 
 	}
 

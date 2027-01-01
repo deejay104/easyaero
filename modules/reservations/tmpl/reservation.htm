@@ -14,9 +14,14 @@
 		padding: 15px;
 		border: 1px solid var(--p67-primary-light);
 	}
+	#signalements{border-left: 2px solid var(--p67-border); padding: 10px;}
+	#signalements:empty{display:none;}
+	#imgdispo{border-left: 2px solid var(--p67-border); padding-left: 10px;}
+	#imgdispo:empty{display:none;}
 </style>
-    <div class="info-cartouche-wrap">
-      <div class="info-cartouche">
+
+	<div class="info-cartouche-wrap">
+		<div class="info-cartouche">
         <div class="info-cartouche-icon">
           <i class="mdi mdi-clock-outline"></i>
         </div>
@@ -74,46 +79,43 @@
 				<div class="card-body">
 					<div class="form-group row">
 						<label for="avion" class="col-lg-3 col-form-label">Avion</label>
-						<div class="col-lg-6">
-							<SELECT id="avion" class='form-control form-input' name="form_uid_ress" >
-							<!-- BEGIN: lst_avion -->
-							<OPTION value="{uid_avion}" {chk_avion}>{nom_avion}</OPTION>
-							<!-- END: lst_avion -->
-							</SELECT>
-						</div>
-						<div class="col-lg-1">
-							<span class="resaInfos">
-								<a href="/ressources/fiche?uid_avion={uid_avionrmq}"><i class="mdi mdi-screwdriver" style="font-size:24px;" title="Voir les fiches de maintenance de l'avion"></i></a>
-							</span>
+						<div class="col-lg-7">
+							<div>
+								<SELECT id="avion" class='form-control form-input' name="form_uid_ress" >
+									<!-- BEGIN: lst_avion -->
+									<OPTION value="{uid_avion}" {chk_avion}>{nom_avion}</OPTION>
+									<!-- END: lst_avion -->
+								</SELECT>		
+							</div>
+							<div id="signalements"></div>
 						</div>
 					</div>
 					<div class="form-group row">
 						<label for="form_uid_pilote" class="col-lg-3 col-form-label">Pilote</label>
-						<div class="col-lg-6">
+						<div class="col-lg-7">
 							{form_lstpilote}
 						</div>
 					</div>
 					<div class="form-group row">
 						<label for="form_uid_debite" class="col-lg-3 col-form-label" title="{lang_explainaccount}">{lang_account}</label>
-						<div class="col-lg-6">
+						<div class="col-lg-7">
 							{form_lstdebite}
 						</div>
 					</div>
 					<!-- BEGIN: aff_instructeur -->
 					<div class="form-group row">
 						<label for="form_uid_instructeur" class="col-lg-3 col-form-label">Instructeur</label>
-						<div class="col-lg-6">
-							{form_lstinstructeur}
-						</div>
-						<div class="col-lg-1" >
-							<div id="imgdispo" class="mdi" style="font-size:24px;"></div>
+						<div class="col-lg-7">
+							<div>{form_lstinstructeur}</div>
+							<div id="imgdispo" class="form-group row"></div>
 						</div>
 					</div>
+
 					<!-- END: aff_instructeur -->
 					<!-- BEGIN: aff_tarif -->
 					<div class="form-group row">
 						<label for="tarif" class="col-lg-3 col-form-label">Tarif</label>
-						<div class="col-lg-6">
+						<div class="col-lg-7">
 							<SELECT id="tarif" class='form-control form-input' name="form_tarif">
 								<!-- BEGIN: lst_tarif -->
 								<OPTION value="{tarif}" {chk_tarif}>{nom_tarif}</OPTION>
@@ -124,14 +126,14 @@
 					<!-- END: aff_tarif -->
 					<div class="form-group row">
 						<label for="destination" class="col-lg-3 col-form-label" title="Préciser la destination ou LOCAL pour un vol local.">Destination</label>
-						<div class="col-lg-6">
+						<div class="col-lg-7">
 							<INPUT id="destination" class='form-control form-input' name="form_destination" value="{form_destination}">
 							{form_taxe}
 						</div>
 					</div>
 					<div class="form-group row">
 						<label for="tpsestime" class="col-lg-3 col-form-label" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Le temps de vol estimé correspond au temps durant lequel vous avez prévu de voler. Ce champs est obligatoire.">Temps de vol estimé</label>
-						<div class="col-lg-6">
+						<div class="col-lg-7">
 							<INPUT id="tpsestime" class='form-control form-input' name="form_tpsestime" value="{form_tpsestime}" type="number" placeholder='60'> (en minutes)
 						</div>
 					</div>
@@ -310,14 +312,15 @@
 $(document).ready(function() {
 	showNone=false;
 	checkData();
-	checkDispo()
-	console.log($("#id").val());
-	
+	checkDispo();
+	loadSignalement();
+	console.log($("#id").val());	
 });
 
 
 $("#avion").change(function(){
 	checkData();
+	loadSignalement();
 });
 $("#form_uid_pilote").change(function(){
 	checkData();
@@ -368,6 +371,11 @@ function goCentrage()
 	r=checkData(true);
 }
 
+function goSignalement()
+{
+	$("#fonc").val("centrage");
+	window.location.replace("/ressources/signalement?fonc=new&rid="+$("#avion").val()+"&vid="+$("#id").val());
+}
 
 
 function checkDispo()
@@ -388,8 +396,48 @@ function checkDispo()
 		$.get("/api/v1/membres/checkdispo?mid="+mid+"&deb="+Math.round(deb.getTime()/1000)+"&fin="+Math.round(fin.getTime()/1000) ).done(function(data)
 		{
 			console.log(data);
-			$("#imgdispo").html("<i class='mdi "+data.icon+"' title='"+data.text+"'></i>");
+			if (data.dispo=="nok")
+			{
+				$("#imgdispo").html("<div class='col-lg-7'><i class='mdi mdi-account-off text-warning' title='"+data.text+"' style='font-size:24px;'></i> Instructeur "+data.text+"</div>");				
+			}
+			else
+			{
+				$("#imgdispo").html("");
+			}
 		});
+}
+
+function loadSignalement()
+{
+	var rid=$("#avion").val();
+
+	$("#signalements").html("");
+	$.get("/api/v1/ressources/signalement?status=open&rid="+rid)
+	.done(function(data)
+	{
+		niveaux= [
+          { code: '1', texte: 'Information', couleur: 'bg-indigo', aide: 'Bon à savoir avant le vol, sans effet sur l\'utilisation de l\'avion.' },
+          { code: '2', texte: 'À surveiller', couleur: 'bg-orange', aide: 'Défaut à vérifier avant et pendant le vol.' },
+          { code: '3', texte: 'Vol déconseillé', couleur: 'bg-red', aide: 'L\'avion ne devrait pas voler avant un avis du bureau ou de l\'atelier.' }
+        ];
+
+		if (data.status==200)
+		{
+			(data.data || []).forEach(function (s) {
+				const niveau = niveaux.find(function (n) { return n.code === String(s.level); })
+					|| { texte: 'Niveau inconnu', couleur: 'bg-gray', aide: '' };
+
+				$('<div style="margin-top:4px;">')
+					.append($('<span>').addClass('tag ' + niveau.couleur).attr('title', niveau.aide).text(niveau.texte))
+					.append(' <a href="/ressources/signalement?id='+s.id+'">'+s.description+'</a>')
+					.appendTo('#signalements');
+			});	
+			if ($("#signalements").html()!="")
+			{
+				$("#signalements").prepend("<div>Signalement(s) sur cet avion :</div>");
+			}
+		}
+	});	
 }
 
 $("#destination").autocomplete({

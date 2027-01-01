@@ -63,7 +63,7 @@ class event_class extends objet_core
 	);
 
 	protected $color=array(
-		"status"=>array("new"=>"red","inprg"=>"orange","close"=>"green","cancel"=>"gray-light"),
+		"status"=>array("new"=>"orange","inprg"=>"yellow","close"=>"green","cancel"=>"gray"),
 		"risk"=>array("0"=>"gray-light","1"=>"green","2"=>"green","3"=>"orange","4"=>"orange","6"=>"red","9"=>"red"),
 	);
 
@@ -110,9 +110,9 @@ class event_class extends objet_core
 			$tabGrav[3]="Elevée";
 
 			$tabBg["0"]="#888888";
-			$tabBg["1"]="#00ff00"; $tabBg["2"]="#00ff00"; $tabBg["3"]="#ffc529";
-			$tabBg["2"]="#00ff00"; $tabBg["4"]="#ffc529"; $tabBg["6"]="#ff0000";
-			$tabBg["3"]="#ffc529"; $tabBg["6"]="#ff0000"; $tabBg["9"]="#ff0000";
+			$tabBg["1"]="#43a047"; $tabBg["2"]="#43a047"; $tabBg["3"]="#f5a43a";
+			$tabBg["2"]="#43a047"; $tabBg["4"]="#f5a43a"; $tabBg["6"]="#e53935";
+			$tabBg["3"]="#f5a43a"; $tabBg["6"]="#e53935"; $tabBg["9"]="#e53935";
 
 			if ($render=="form")
 			{
@@ -152,7 +152,7 @@ class event_class extends objet_core
 			if ($key=="risk")
 			{
 				$risk=$this->data["probability"]*$this->data["gravity"];
-				$ret="<div class='tagsinput'><span class='tag ".((isset($this->color[$key][$risk])) ? "bg-".$this->color[$key][$risk] : "")."'>".$risk."</span></div>";
+				$ret="<span class='badge ".((isset($this->color[$key][$risk])) ? "bg-".$this->color[$key][$risk] : "")."'>".$risk."</span>";
 			}
 			else if ($key=="dte_due")
 			{

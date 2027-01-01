@@ -381,29 +381,32 @@
 		{
 			if ($id>0)
 			{
-				addPageMenu("",$mod,"Ajouter Synthèse",geturl("aviation","synthese","id=0&idvol=".$id),"",false,"","");
+				addPageMenu("",$mod,"Ajouter Synthèse",geturl("aviation","synthese","id=0&idvol=".$id),"mdi-teach",false,"","");
 			}
 		}
 	}
 
 // ---- Menu
+	if (GetDroit("ressources.maintenance.read"))
+	{
+		addPageMenu("",$mod,"Nouveau signalement",geturl("ressources","signalement",""),"mdi-clipboard-alert-outline",false,"","goSignalement();");
+	}
 
+	if ($resa["resa"]->edite=="non")
+	{
+		addPageMenu("",$mod,"Devis de masse",geturl("aviation","centrage","id=".$id),"mdi-scale-balance",false,"","");
+	}
+	else
+	{
+		addPageMenu("",$mod,"Devis de masse",geturl("reservations","reservation#",""),"mdi-scale-balance",false,"","goCentrage();");
+	}
 
 	// Affiche le boutton supprimer
 	if ($resa["resa"]->edite!="non")
 	{
 		addPageMenu("",$mod,"Supprimer",geturl("reservations","save","fonc=delete&id=".$id),"mdi-delete",false,"Souhaitez-vous supprimer cette réservation ?","","outline-danger");
 	}
-
-	if ($resa["resa"]->edite=="non")
-	{
-		addPageMenu("",$mod,"Devis de masse",geturl("aviation","centrage","id=".$id),"",false,"","");
-	}
-	else
-	{
-		addPageMenu("",$mod,"Devis de masse",geturl("reservations","reservation#",""),"",false,"","goCentrage();");
-	}
-
+	
 // ---- Affichage		
 	if ($ok_aff==0)
 	{ 

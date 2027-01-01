@@ -16,13 +16,16 @@
 <div class="row" id="page-content">
 	<div class="col grid-margin stretch-card">
 		<div class="card">	
-			<div class="card-header">	
-				Formation :
-				<select id="form_formation" name="fid" class="form-control form-width" OnChange="document.location='{url}&fid='+document.getElementById('form_formation').value;">
-					<!-- BEGIN: lst_formation -->
-					<option value="{id_formation}" {chk_formation}>{nom_formation}</OPTION>
-					<!-- END: lst_formation -->
-				</select>
+			<div class="card-header d-flex flex-wrap justify-content-between align-items-center">
+				<span>List des vols</span>
+				<div class="d-flex align-items-center">
+					<label class="small text-muted mb-0 me-2 mr-2">Formation : </label>
+					<select id="form_formation" name="fid" class="form-control form-width" OnChange="document.location='{url}&fid='+document.getElementById('form_formation').value;">
+						<!-- BEGIN: lst_formation -->
+						<option value="{id_formation}" {chk_formation}>{nom_formation}</OPTION>
+						<!-- END: lst_formation -->
+					</select>	
+				</div>
 			</div>
 			<div class="card-body">	
 				{aff_tableau}

@@ -23,14 +23,13 @@
   .fa-page .fa-tri .mdi { font-size: 0.9em; }
   .fa-page .fa-tri-inactif { opacity: 0.3; }
   .fa-page tr.fa-cochee td { background: var(--p67-primary-light); }
+  .fa-page tr.fa-clic { cursor: pointer; }
+  .fa-page tr.fa-clic:focus-visible { outline: 2px solid var(--p67-primary); outline-offset: -2px; }
   .fa-page .fa-actions { white-space: nowrap; text-align: right; }
   .fa-page .fa-actions .btn { padding: 0 6px; }
   .fa-page .fa-actions a { font-size: 1.2rem; vertical-align: middle; margin-right: 4px; }
   .fa-page .fa-petit { font-size: 0.78rem; }
   .fa-page .fa-retard { color: var(--p67-danger); font-weight: 600; }
-  .fa-page .fa-badge-danger { background: var(--p67-danger); color: #fff; }
-  .fa-page .fa-badge-avalider { background: var(--p67-warning-soft); color: var(--p67-warning); border: 1px solid var(--p67-warning); }
-  .fa-page .fa-badge-attente { background: var(--p67-primary-light); color: var(--p67-primary); border: 1px solid var(--p67-primary-border); }
   .fa-page .fa-total td { font-weight: 600; }
   .fa-page .bor-large-top td { border-top: 2px solid var(--p67-primary); }
   .fa-page .fa-alerte div { font-size: 0.85rem; }
@@ -44,8 +43,7 @@
   .fa-page .fa-dialogue { width: min(540px, 92vw); }
   .fa-page .fa-modal .modal-body { overflow-y: auto; }
   .fa-page .modal-header .close { background: none; border: 0; font-size: 1.4rem; line-height: 1; opacity: 0.6; }
-  .fa-page .modal-header .badge { margin-left: 8px; }
-  .fa-page .modal-footer .fa-gauche { margin-right: auto; }
+  .fa-page .modal-header .tag { margin-left: 8px; }
   .fa-page .fa-etat { padding: 6px 10px; font-size: 0.85rem; }
 
   .fa-page .fa-grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 12px; }
@@ -101,8 +99,8 @@
   </div>
 
   <div v-else>
-    <!-- Filtres et actions -->
     <div class="card">
+      <!-- Filtres à gauche, actions à droite (action principale tout à droite) -->
       <div class="card-header fa-filtres">
         <select class="form-control form-control-sm" v-model="filtre.fournisseur" aria-label="Fournisseur" @change="changerFiltre">
           <option value="">Tous les fournisseurs</option>
@@ -137,18 +135,16 @@
         </div>
       </div>
 
-    <!-- Règlements arrivés avant leur facture -->
-    <div v-if="nonLettresAffiches.length" class="alert alert-warning fa-alerte">
-      <i class="mdi mdi-alert"></i>
-      {{ nonLettresAffiches.length }} règlement(s) sans facture : ils seront proposés à la saisie de la facture du fournisseur.
-      <div v-for="n in nonLettresAffiches" :key="'nl' + n.id">
-        {{ afficherDate(n.date) || n.dateBrute }} · {{ nomCompte(n.fournisseur) }} · {{ n.commentaire }} · {{ euros(-n.montant) }}
-      </div>
-    </div>
-
-    <!-- Liste -->
-
       <div class="card-body">
+        <!-- Règlements arrivés avant leur facture -->
+        <div v-if="nonLettresAffiches.length" class="alert alert-warning fa-alerte">
+          <i class="mdi mdi-alert"></i>
+          {{ nonLettresAffiches.length }} règlement(s) sans facture : ils seront proposés à la saisie de la facture du fournisseur.
+          <div v-for="n in nonLettresAffiches" :key="'nl' + n.id">
+            {{ afficherDate(n.date) || n.dateBrute }} · {{ nomCompte(n.fournisseur) }} · {{ n.commentaire }} · {{ euros(-n.montant) }}
+          </div>
+        </div>
+
         <div class="table-responsive">
           <table class="table table-hover dataTable no-footer fa-table" :class="{ 'fa-recharge': rechargement }">
             <thead>
@@ -171,8 +167,11 @@
                   {{ filtre.ouvertes ? 'Aucune facture à payer.' : 'Aucune facture.' }}
                 </td>
               </tr>
-              <tr v-for="f in facturesAffichees" :key="'f' + f.id" :class="{ 'fa-cochee': estCochee(f) }">
-                <td class="fa-coche">
+              <!-- Toute la ligne ouvre la facture ; la case, les pièces jointes et les boutons gardent leur propre action -->
+              <tr v-for="f in facturesAffichees" :key="'f' + f.id" class="fa-clic" :class="{ 'fa-cochee': estCochee(f) }"
+                  tabindex="0" :title="(f.statut === 'brouillon' ? 'Modifier' : 'Voir') + ' la facture ' + f.numero"
+                  @click="editer(f)" @keydown.enter.self="editer(f)">
+                <td class="fa-coche" @click.stop>
                   <input type="checkbox" :checked="estCochee(f)" :disabled="!payable(f)"
                          :aria-label="'Choisir la facture ' + f.numero" @change="cocher(f, $event.target.checked)">
                 </td>
@@ -180,7 +179,7 @@
                   {{ f.date ? afficherDate(f.date) : f.dateBrute }}
                 </td>
                 <td>{{ f.fournisseurNom }}</td>
-                <td><a href="#" @click.prevent="editer(f)">{{ f.numero || '(sans numéro)' }}</a></td>
+                <td>{{ f.numero || '(sans numéro)' }}</td>
                 <td>{{ f.poste }}</td>
                 <td class="text-right" :class="{ 'text-danger': f.montant < 0 }">{{ euros(f.montant) }}</td>
                 <td class="text-right">
@@ -194,18 +193,16 @@
                   <div v-if="enRetard(f)" class="fa-petit">en retard</div>
                 </td>
                 <td>
-                  <span class="badge" :class="statut(f).classe">{{ statut(f).texte }}</span>
+                  <span class="tag" :class="statut(f).classe">{{ statut(f).texte }}</span>
                   <div v-if="f.avoirDe" class="fa-petit text-muted">sur {{ numeroFacture(f.avoirDe) }}</div>
                 </td>
                 <td class="fa-actions">
                   <a v-for="d in f.pieces" :key="'pj' + d.cle" :href="d.url" target="_blank" rel="noopener" class="fa-doc" :title="d.name"
-                     @click="d.read = true"><i class="mdi" :class="iconeDoc(d)" :style="{ color: d.color }"></i></a>
+                     @click.stop="d.read = true"><i class="mdi" :class="iconeDoc(d)" :style="{ color: d.color }"></i></a>
                   <button v-if="f.statut === 'brouillon'" type="button" class="btn btn-sm btn-light" title="Valider"
-                          :disabled="occupe" @click="validerDepuisListe(f)"><i class="mdi mdi-check-bold"></i></button>
+                          :disabled="occupe" @click.stop="validerDepuisListe(f)"><i class="mdi mdi-check-bold"></i></button>
                   <button v-if="payable(f)" type="button" class="btn btn-sm btn-light" title="Payer"
-                          :disabled="occupe" @click="ouvrirPaiement([f])"><i class="mdi mdi-bank-transfer-out"></i></button>
-                  <button type="button" class="btn btn-sm btn-light" :title="f.statut === 'brouillon' ? 'Modifier' : 'Voir'" :disabled="occupe"
-                          @click="editer(f)"><i class="mdi" :class="f.statut === 'brouillon' ? 'mdi-pencil' : 'mdi-eye'"></i></button>
+                          :disabled="occupe" @click.stop="ouvrirPaiement([f])"><i class="mdi mdi-bank-transfer-out"></i></button>
                 </td>
               </tr>
               <tr v-if="facturesAffichees.length" class="fa-total bor-large-top">
@@ -230,7 +227,7 @@
     <div class="modal-content fa-modal" role="dialog" aria-modal="true" :aria-label="titreSaisie">
       <div class="modal-header">
         <span class="modal-title">{{ titreSaisie }}</span>
-        <span v-if="saisie.id" class="badge" :class="saisie.validee ? 'badge-success' : 'fa-badge-avalider'">{{ saisie.validee ? 'Validée' : 'À valider' }}</span>
+        <span v-if="saisie.id" class="tag" :class="saisie.validee ? 'bg-indigo' : 'bg-orange'">{{ saisie.validee ? 'Validée' : 'À valider' }}</span>
         <button type="button" class="close" aria-label="Fermer" @click="fermerSaisie">&times;</button>
       </div>
 
@@ -377,7 +374,7 @@
                 <td>{{ r.commentaire || r.poste }}</td>
                 <td class="text-right">{{ euros(-r.montant) }}</td>
                 <td>
-                  <span class="badge" :class="r.type === 'temp' ? 'badge-warning' : (r.pointe ? 'badge-success' : 'badge-light')">
+                  <span class="tag" :class="r.type === 'temp' ? 'bg-blue' : (r.pointe ? 'bg-green' : 'bg-indigo')">
                     {{ r.type === 'temp' ? 'En attente' : (r.pointe ? 'Pointé' : 'Validé') }}
                   </span>
                 </td>
@@ -409,8 +406,9 @@
       </div>
 
       <div class="modal-footer">
-        <button v-if="saisieSupprimable" type="button" class="btn btn-danger fa-gauche" :disabled="occupe"
+        <button v-if="saisieSupprimable" type="button" class="btn btn-danger me-auto mr-auto" :disabled="occupe"
                 @click="supprimerFacture"><i class="mdi mdi-delete"></i> Supprimer</button>
+        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerSaisie">Annuler</button>
         <template v-if="!saisie.validee">
           <button type="button" class="btn btn-outline-primary" :disabled="occupe" @click="enregistrerFacture">
             <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> Enregistrer
@@ -421,7 +419,6 @@
         <button v-else type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrerFacture">
           <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> Enregistrer
         </button>
-        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerSaisie">Annuler</button>
       </div>
     </div>
   </div>
@@ -503,10 +500,10 @@
       </div>
 
       <div class="modal-footer">
+        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerPaiement">Annuler</button>
         <button type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrerPaiement">
           <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> Paiement effectué
         </button>
-        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerPaiement">Annuler</button>
       </div>
     </div>
   </div>
@@ -574,10 +571,10 @@
         <div v-if="fiche.erreurApi" class="alert alert-danger" style="margin-top:10px">{{ fiche.erreurApi }}</div>
       </div>
       <div class="modal-footer">
+        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerFiche">Annuler</button>
         <button type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrerFiche">
           <i v-if="occupe" class="mdi mdi-spin mdi-loading"></i> {{ fiche.idcpt ? 'Enregistrer' : 'Créer' }}
         </button>
-        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerFiche">Annuler</button>
       </div>
     </div>
   </div>
@@ -595,8 +592,8 @@
                   @click="repondre(b.valeur)">{{ b.texte }}</button>
         </template>
         <template v-else>
-          <button type="button" class="btn" :class="dialogue.classeBouton" @click="repondre(true)">{{ dialogue.bouton }}</button>
           <button type="button" class="btn btn-light" @click="repondre(false)">Retour</button>
+          <button type="button" class="btn" :class="dialogue.classeBouton" @click="repondre(true)">{{ dialogue.bouton }}</button>
         </template>
       </div>
     </div>
@@ -758,7 +755,7 @@
         api: {
           factures: '/api/v1/comptabilite/facture',
           fournisseur: '/api/v1/comptabilite/fournisseur',
-          membres: '/api/v1/membres/liste?type=virtuel&role=type.fournisseur',
+          membres: '/api/v1/membres/liste?type=virtuel',
           postes: '/api/v1/comptabilite/poste',
           mouvement: '/api/v1/comptabilite/mouvement'
         },
@@ -1017,15 +1014,17 @@
       }
       const iconeDoc = (d) => (d.icon ? 'mdi-file-' + d.icon : 'mdi-file');
       const STATUTS = {
-        brouillon: { texte: 'À valider', classe: 'fa-badge-avalider' },
-        a_payer: { texte: 'À payer', classe: 'badge-warning' },
-        partielle: { texte: 'Partielle', classe: 'badge-info' },
-        attente: { texte: 'Paiement en attente', classe: 'fa-badge-attente' },
-        payee: { texte: 'Payée', classe: 'badge-success' },
-        trop_paye: { texte: 'Trop payé', classe: 'fa-badge-danger' },
-        avoir: { texte: 'Avoir', classe: 'badge-secondary' }
+        // Couleurs des tags du site (01/01/2027) : chaud = le club doit agir, froid = ça suit son cours, vert ou gris = fini.
+        // À valider : personne ne l'a encore traitée ; à payer : validée, le club doit encore payer ; en attente : la banque.
+        brouillon: { texte: 'À valider', classe: 'bg-orange' },
+        a_payer: { texte: 'À payer', classe: 'bg-yellow' },
+        partielle: { texte: 'Partielle', classe: 'bg-yellow' },
+        attente: { texte: 'Paiement en attente', classe: 'bg-blue' },
+        payee: { texte: 'Payée', classe: 'bg-green' },
+        trop_paye: { texte: 'Trop payé', classe: 'bg-red' },
+        avoir: { texte: 'Avoir', classe: 'bg-gray' }
       };
-      const statut = (f) => STATUTS[f.statut] || { texte: f.statut || '?', classe: 'badge-light' };
+      const statut = (f) => STATUTS[f.statut] || { texte: f.statut || '?', classe: 'bg-gray' };
       const aRegler = (f) => (f.reste === null ? 0 : f.reste - f.enAttente);     // reste, moins les règlements en attente
       const payable = (f) => f.statut !== 'brouillon' && f.montant > 0 && aRegler(f) > 0;
       const enRetard = (f) => !!f.echeance && f.echeance < aujourdhui() && f.reste !== null && f.reste > 0;

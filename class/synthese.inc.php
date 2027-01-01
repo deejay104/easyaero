@@ -104,11 +104,11 @@ class livret_class extends objet_core
 		),
 	);
 	protected $color=array(
-		"status"=>array("active"=>"green","standby"=>"orange","closed"=>"gray","canceled"=>"gray-light"),
-		"phase"=>array("MNA"=>"blue","NAV"=>"purple","TST"=>"gray","END"=>"green"),
-		"theory"=>array("no"=>"red","yes"=>"blue","ok"=>"green"),
+		"status"=>array("active"=>"blue","standby"=>"orange","closed"=>"green","canceled"=>"gray"),
+		"phase"=>array("MNA"=>"indigo","NAV"=>"blue","TST"=>"orange","END"=>"green"),
+		"theory"=>array("no"=>"orange","yes"=>"blue","ok"=>"green"),
 	);
-
+	
 	function aff($key,$typeaff="html",$formname="form_data",&$render="",$formid="",$link=true)
 	{
 		if ($this->id>0)
@@ -303,7 +303,7 @@ class synthese_class extends objet_core
 	);
 
 	protected $color=array(
-		"status"=>array("edit"=>"orange","signed"=>"white","cancel"=>"white"),
+		"status"=>array("edit"=>"orange","signed"=>"green","cancel"=>"white"),
 		"conclusion"=>array("nok"=>"red","ok"=>"green"),
 	);
 

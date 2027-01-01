@@ -98,7 +98,7 @@
     	exit;
 	}
 // ---- Annuler
-	if (($fonc=="Annuler")
+	if ($fonc=="Annuler")
 	{
 		header('Location: /securite/rexdetail?id='.$id, true, 303);
 		exit;

@@ -63,7 +63,7 @@ class bapteme_class extends objet_core
 	);
 
 	protected $color=array(
-		"status"=>array("0"=>"red","1"=>"orange","2"=>"purple","3"=>"teal","4"=>"green","5"=>"gray","6"=>"gray-light","7"=>"blue","8"=>"gray-light","9"=>"red"),
+		"status"=>array("0"=>"orange","1"=>"blue","2"=>"orange","3"=>"yellow","4"=>"indigo","5"=>"green","6"=>"gray","7"=>"blue","8"=>"blue","9"=>"red"),
 	);
 
 	# Constructor

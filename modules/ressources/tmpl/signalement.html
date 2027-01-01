@@ -1,0 +1,687 @@
+<!-- BEGIN: icone -->
+<img src="{%path_module%}/img/icn48_titre.png" alt="" border=0 />
+<!-- END: icone -->
+<!-- BEGIN: infos -->
+{aff_menu}
+<!-- END: infos -->
+
+<!-- BEGIN: corps -->
+<script src='{%path_root%}/{%path_core%}/external/vuejs/vue.global.v3544.js'></script>
+<style>
+  [v-cloak] { display: none; }
+
+  .si-page .card-header span { min-width: 0; }
+  .si-page .si-filtres { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .si-page .si-filtres select { width: auto; min-width: 12rem; }
+  .si-page .si-espace { flex: 1 1 auto; }
+
+  .si-page table.dataTable tbody td { padding: 4px; vertical-align: middle; }
+  .si-page table.dataTable thead th { padding: 4px; white-space: nowrap; }
+  .si-page .si-table.si-recharge { opacity: 0.5; }
+  .si-page .si-tri { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; }
+  .si-page .si-tri .mdi { font-size: 0.9em; }
+  .si-page .si-tri-inactif { opacity: 0.3; }
+  .si-page .si-nowrap { white-space: nowrap; }
+  .si-page .si-table td.si-description { min-width: 14rem; white-space: normal; overflow-wrap: anywhere; }
+  .si-page .si-lien { background: none; border: 0; padding: 0; font: inherit; color: var(--p67-primary); text-align: left; cursor: pointer;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .si-page .si-lien:hover { text-decoration: underline; }
+  .si-page .si-ligne { cursor: pointer; }
+  .si-page .si-date-illisible { color: var(--p67-danger); }
+  .si-page .si-vide { padding: 24px; text-align: center; color: var(--p67-text-muted, var(--muted)); }
+
+  /* Tags du site (niveau, statut) : à la taille de leur texte, pour les mettre dans une ligne ou un titre */
+  .si-page .tagsinput { display: inline-block; width: auto; vertical-align: middle; }
+  .si-page .tagsinput .tag { white-space: nowrap; }
+
+  /* Choix du niveau : boutons radio présentés en tags, en couleur une fois choisis */
+  .si-page .si-choix { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .si-page .si-choix label { margin: 0; cursor: pointer; position: relative; }
+  .si-page .si-choix input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .si-page .si-choix .tag.si-non-choisi { color: #333; }
+  .si-page .si-choix input:focus-visible + .tagsinput { outline: 2px dashed var(--p67-primary); outline-offset: 2px; }
+
+  /* Modal */
+  .si-page .si-voile { position: fixed; inset: 0; z-index: 1060; background: rgba(0, 0, 0, 0.35);
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 5vh; }
+  .si-page .si-voile.si-niveau-haut { z-index: 1070; padding-top: 12vh; }
+  .si-page .si-modal { width: min(680px, 96vw); max-height: 90vh; display: flex; flex-direction: column; }
+  .si-page .si-dialogue { width: min(540px, 92vw); }
+  .si-page .si-modal .modal-body { overflow-y: auto; }
+  .si-page .modal-header .close { background: none; border: 0; font-size: 1.4rem; line-height: 1; opacity: 0.6; }
+  .si-page .modal-footer { flex-wrap: wrap; }
+  .si-page .modal-footer .si-gauche { margin-right: auto; }
+  .si-page .si-champ { margin-bottom: 14px; }
+  .si-page .si-titre-champ { display: block; font-size: 0.8rem; color: var(--p67-text-muted, var(--muted)); margin-bottom: 4px; }
+  .si-page .si-texte { white-space: pre-line; overflow-wrap: anywhere; }
+  .si-page textarea.form-control { height: auto; resize: vertical; }
+  .si-page .si-aide { font-size: 0.78rem; color: var(--p67-text-muted, var(--muted)); margin-top: 4px; }
+  .si-page .si-invalide { border-color: var(--p67-danger) !important; background: var(--p67-danger-soft) !important; }
+  .si-page .si-deja { font-size: 0.85rem; margin-bottom: 14px; }
+  .si-page .si-deja ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 11rem; overflow-y: auto; }
+  .si-page .si-deja li { padding: 4px 0; overflow-wrap: anywhere; }
+</style>
+
+<div id="app" class="si-page" v-cloak>
+  <div v-if="loading" class="card" style="padding:40px;text-align:center;color:var(--muted);">
+    <i class="mdi mdi-spin mdi-loading" style="font-size:1.5rem;color:var(--accent)"></i>
+    <div style="margin-top:8px">{{ loadingMessage }}</div>
+  </div>
+
+  <div v-else>
+    <div v-for="(m, i) in messages" :key="'msg' + i" class="alert" :class="'alert-' + m.type">
+      {{ m.texte }}
+      <div v-for="(d, j) in m.details" :key="j">{{ d }}</div>
+    </div>
+
+    <div class="card">
+      <div class="card-header si-filtres">
+        <select class="form-control form-control-sm" aria-label="Avion" v-model="filtre.avion" @change="chargerListe">
+          <option value="">Tous les avions</option>
+          <option v-for="a in avions" :key="a.id" :value="a.id">{{ a.nom }}</option>
+        </select>
+        <div class="btn-group" role="group" aria-label="Signalements affichés">
+          <button v-for="v in vues" :key="v.code" type="button" class="btn btn-sm"
+                  :class="filtre.vue === v.code ? 'btn-primary' : 'btn-outline-primary'"
+                  :aria-pressed="filtre.vue === v.code ? 'true' : 'false'" @click="changerVue(v.code)">{{ v.titre }}</button>
+        </div>
+        <span class="si-espace"></span>
+        <button v-if="peutCreer" type="button" class="btn btn-sm btn-primary" :disabled="occupe" @click="ouvrirNouveau">
+          <i class="mdi mdi-plus"></i> Nouveau signalement
+        </button>
+      </div>
+
+      <div class="card-body">
+        <div v-if="erreurListe" class="alert alert-danger">
+          {{ erreurListe }}
+          <button type="button" class="btn btn-sm btn-light" @click="chargerListe">Réessayer</button>
+        </div>
+        <div v-else-if="!affiches.length" class="si-vide">{{ texteVide }}</div>
+        <div v-else class="table-responsive">
+          <table class="table table-hover dataTable no-footer si-table" :class="{ 'si-recharge': rechargement }">
+            <thead>
+              <tr class="t-header">
+                <th v-for="c in colonnes" :key="c.cle" :aria-sort="ariaTri(c.cle)">
+                  <button type="button" class="si-tri" :title="'Trier par ' + c.titre.toLowerCase()" @click="trier(c.cle)">
+                    {{ c.titre }} <i class="mdi" :class="iconeTri(c.cle)"></i>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="s in affiches" :key="'s' + s.id" class="si-ligne" :title="peutEditer ? 'Modifier' : 'Voir'" @click="surLigne(s)">
+                <td><div class="tagsinput"><span class="tag" :class="niveau(s.level).couleur">{{ niveau(s.level).texte }}</span></div></td>
+                <td class="si-nowrap">{{ nomAvion(s) }}</td>
+                <td class="si-description"><button type="button" class="si-lien">{{ s.description || '(sans description)' }}</button></td>
+                <td class="si-nowrap" :class="{ 'si-date-illisible': s.dateBrute && !s.date }">{{ s.date ? afficherDate(s.date) : s.dateBrute }}</td>
+                <td>{{ s.auteur }}</td>
+                <td><div class="tagsinput"><span class="tag" :class="statut(s.status).couleur">{{ statut(s.status).texte }}</span></div></td>
+                <td class="si-nowrap"><a v-if="s.planifId" :href="lienMaintenance(s)" title="Voir la maintenance" @click.stop>{{ s.planifDate || 'Voir' }}</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal signalement : création, lecture ou modification -->
+  <div v-if="saisie" class="si-voile" @mousedown.self="fermerSaisie">
+    <div class="modal-content si-modal" role="dialog" aria-modal="true" :aria-label="titreSaisie">
+      <div class="modal-header">
+        <div class="modal-title">{{ titreSaisie }} <div v-if="saisie.id" class="tagsinput"><span class="tag" :class="statut(saisie.initial.status).couleur">{{ statut(saisie.initial.status).texte }}</span></div></div>
+        <button type="button" class="close" aria-label="Fermer" :disabled="occupe" @click="fermerSaisie">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div v-if="saisie.erreurApi" class="alert alert-danger">{{ saisie.erreurApi }}</div>
+        <div v-if="saisie.tente && erreurs.length" class="alert alert-warning">
+          <div v-for="e in erreurs" :key="e.champ">{{ e.texte }}</div>
+        </div>
+
+        <ul v-if="historique.length" class="historique" aria-label="Historique">
+          <li v-for="h in historique" :key="h.action">
+            <i class="mdi mdi-clock-outline"></i>{{ h.action }}<template v-if="h.nom"> par <a v-if="h.lien" :href="h.lien">{{ h.nom }}</a><span v-else>{{ h.nom }}</span></template><template v-if="h.date"> le {{ h.date }}</template>
+          </li>
+        </ul>
+
+        <div class="si-champ">
+          <label class="si-titre-champ" for="si-avion">Avion</label>
+          <select v-if="avionModifiable" id="si-avion" class="form-control form-control-sm" :class="{ 'si-invalide': enErreur('avion') }"
+                  v-model="saisie.avion" :disabled="occupe" @change="chargerDeja">
+            <option value="">Choisir…</option>
+            <option v-for="a in avionsSaisie" :key="a.id" :value="a.id">{{ a.nom }}</option>
+          </select>
+          <strong v-else id="si-avion">{{ nomAvionSaisie }}</strong>
+          <div v-if="!saisie.id && volJoint" class="si-aide">Le signalement sera rattaché à votre vol.</div>
+        </div>
+
+        <div v-if="!saisie.id && deja.length" class="alert alert-info si-deja">
+          <strong>Déjà signalé sur cet avion :</strong>
+          <ul>
+            <li v-for="d in deja" :key="'d' + d.id">
+              <div class="tagsinput"><span class="tag" :class="niveau(d.level).couleur">{{ niveau(d.level).texte }}</span></div>
+              {{ d.description }} <span class="text-muted">{{ afficherDate(d.date) }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="si-champ">
+          <label class="si-titre-champ" for="si-description">Description</label>
+          <textarea v-if="modifiable" id="si-description" class="form-control" rows="4" :class="{ 'si-invalide': enErreur('description') }"
+                    v-model="saisie.description" :disabled="occupe" placeholder="Ce que vous avez constaté, et dans quelles circonstances"></textarea>
+          <div v-else id="si-description" class="si-texte">{{ saisie.description }}</div>
+        </div>
+
+        <div class="si-champ">
+          <span class="si-titre-champ">Niveau</span>
+          <fieldset v-if="modifiable" class="si-choix" aria-label="Niveau" :disabled="occupe">
+            <label v-for="n in niveaux" :key="n.code">
+              <input type="radio" name="si-niveau" :value="n.code" v-model="saisie.level">
+              <div class="tagsinput"><span class="tag" :class="saisie.level === n.code ? n.couleur : 'bg-gray-lighter si-non-choisi'">{{ n.texte }}</span></div>
+            </label>
+          </fieldset>
+          <div v-else class="tagsinput"><span class="tag" :class="niveau(saisie.level).couleur">{{ niveau(saisie.level).texte }}</span></div>
+          <div v-if="saisie.level" class="si-aide">{{ niveau(saisie.level).aide }}</div>
+        </div>
+
+        <div v-if="saisie.id && peutEditer" class="si-champ">
+          <label class="si-titre-champ" for="si-statut">Statut</label>
+          <select id="si-statut" class="form-control form-control-sm" v-model="saisie.status" :disabled="occupe">
+            <option v-for="o in statutsProposes" :key="o.code" :value="o.code">{{ o.texte }}</option>
+          </select>
+          <div class="si-aide">{{ statut(saisie.status).aide }}</div>
+        </div>
+
+        <div v-if="peutEditer || saisie.commentaire" class="si-champ">
+          <label class="si-titre-champ" for="si-commentaire">Commentaire (suivi du bureau ou de l'atelier)</label>
+          <textarea v-if="peutEditer" id="si-commentaire" class="form-control" rows="3" v-model="saisie.commentaire" :disabled="occupe"></textarea>
+          <div v-else id="si-commentaire" class="si-texte">{{ saisie.commentaire }}</div>
+        </div>
+
+        <template v-if="saisie.planifId">
+          <div class="modal-divider"></div>
+          <a :href="lienMaintenance(saisie)"><i class="mdi mdi-wrench"></i> {{ saisie.planifDate ? 'Maintenance du ' + saisie.planifDate : 'Voir la maintenance' }}</a>
+        </template>
+      </div>
+
+      <div class="modal-footer">
+        <button v-if="peutClasser" type="button" class="btn btn-danger si-gauche" :disabled="occupe" @click="terminer('cancelled')">Classer sans suite</button>
+        <button type="button" class="btn btn-light" :disabled="occupe" @click="fermerSaisie">{{ modifiable ? 'Annuler' : 'Fermer' }}</button>
+        <button v-if="peutClore" type="button" class="btn btn-outline-primary" :disabled="occupe" @click="terminer('closed')">Clore</button>
+        <button v-if="modifiable" type="button" class="btn" :class="peutApprouver ? 'btn-outline-primary' : 'btn-primary'" :disabled="occupe" @click="enregistrer()">Enregistrer</button>
+        <button v-if="peutApprouver" type="button" class="btn btn-primary" :disabled="occupe" @click="enregistrer('confirmed')">Approuver</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation -->
+  <div v-if="dialogue" class="si-voile si-niveau-haut" @mousedown.self="fermerDialogue">
+    <div class="modal-content si-dialogue" role="dialog" aria-modal="true" :aria-label="dialogue.titre">
+      <div class="modal-header"><span class="modal-title">{{ dialogue.titre }}</span></div>
+      <div class="modal-body">
+        <p v-for="(d, i) in dialogue.lignes" :key="i" :class="'text-' + d.type">{{ d.texte }}</p>
+        <div v-if="dialogue.champ">
+          <label class="si-titre-champ" for="si-motif">{{ dialogue.champ }}</label>
+          <textarea id="si-motif" class="form-control" rows="2" v-model="dialogue.valeur"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light" @click="repondre(false)">Retour</button>
+        <button type="button" class="btn" :class="dialogue.classeBouton" :disabled="dialogue.obligatoire && !dialogue.valeur.trim()" @click="repondre(true)">{{ dialogue.bouton }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Valeurs posées par le PHP. Entre apostrophes : une valeur vide ne bloque pas la page.
+  const is_creator = '{%is_creator%}';   // 1 : peut créer un signalement
+  const is_editor = '{%is_editor%}';     // 1 : peut modifier un signalement
+  const id = '{%id%}';                   // signalement : si > 0, ouvert au chargement (passe avant fonc)
+  const rid = '{%rid%}';                 // avion : si > 0, liste filtrée sur cet avion
+  const fonc = '{%fonc%}';               // new : ouvre un nouveau signalement (sur l'avion rid s'il est donné)
+  const vid = '{%vid%}';                 // vol : si > 0, ajouté à la création
+
+  const { createApp, ref, computed, onMounted, onBeforeUnmount } = Vue;
+
+  createApp({
+    setup() {
+      // ---- Réglages ----
+      const CONFIG = {
+        api: {
+          signalement: '/api/v1/ressources/signalement',
+          avions: '/api/v1/ressources/ressource'
+        },
+        // Champs lus dans /ressources/ressource : le premier qui est rempli est pris
+        champsAvion: { id: ['id', 'uid'], nom: ['immatriculation', 'immat', 'name', 'nom'] },
+        lienMaintenance: '/ressources/detailmaint?id=',
+        lienMembre: '/membres/detail?id=',
+        niveaux: [
+          { code: '1', texte: 'Information', couleur: 'bg-indigo', aide: 'Bon à savoir avant le vol, sans effet sur l\'utilisation de l\'avion.' },
+          { code: '2', texte: 'À surveiller', couleur: 'bg-orange', aide: 'Défaut à vérifier avant et pendant le vol.' },
+          { code: '3', texte: 'Vol déconseillé', couleur: 'bg-red', aide: 'L\'avion ne devrait pas voler avant un avis du bureau ou de l\'atelier.' }
+        ],
+        statuts: [
+          { code: 'new', texte: 'Nouveau', couleur: 'bg-orange', aide: 'Pas encore vérifié par le bureau ou un instructeur.' },
+          { code: 'confirmed', texte: 'Confirmé', couleur: 'bg-indigo', aide: 'Vérifié. Les pilotes doivent le savoir, rien n\'est demandé à l\'atelier.' },
+          { code: 'wait', texte: 'À traiter', couleur: 'bg-yellow', aide: 'À traiter par l\'atelier lors d\'une prochaine maintenance.' },
+          { code: 'assigned', texte: 'En maintenance', couleur: 'bg-blue', aide: 'Rattaché à une maintenance (depuis la page Maintenances).' },
+          { code: 'closed', texte: 'Clos', couleur: 'bg-green', aide: 'Le problème est réglé.' },
+          { code: 'cancelled', texte: 'Sans suite', couleur: 'bg-gray', aide: 'Erreur, doublon ou signalement sans objet.' }
+        ]
+      };
+
+      // ---- Helpers API ----
+      async function getApi(path, options = {}) {
+        const multipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
+        let res;
+        try {
+          res = await fetch(path, {
+            credentials: 'same-origin',
+            ...options,
+            headers: {
+              Accept: 'application/json',
+              ...(multipart ? {} : { 'Content-Type': 'application/json' }),   // le navigateur pose lui-même celui du multipart
+              ...(options.headers || {})
+            }
+          });
+        } catch (e) {
+          throw new Error('API ' + path + ' : serveur injoignable');
+        }
+        let json = null;
+        try { json = await res.json(); } catch (e) { /* réponse vide ou non JSON */ }
+        const statut = json && json.status !== undefined && json.status !== null ? Number(json.status) : res.status;
+        if (!res.ok || statut >= 400) {
+          throw new Error((json && (json.message || json.error)) || 'API ' + path + ' : ' + res.status);
+        }
+        return json || {};
+      }
+      const postApi = (path, corps) => getApi(path, { method: 'POST', body: JSON.stringify(corps) });
+      function avecParams(path, params) {
+        const q = Object.keys(params)
+          .filter((k) => params[k] !== null && params[k] !== undefined && params[k] !== '')
+          .map((k) => encodeURIComponent(k) + '=' + encodeURIComponent(params[k]))
+          .join('&');
+        return q ? path + (path.includes('?') ? '&' : '?') + q : path;
+      }
+      const premier = (d) => (Array.isArray(d) ? d[0] || {} : d || {});
+
+      // ---- Outils ----
+      const texte = (v) => (v === null || v === undefined ? '' : String(v));
+      const oui = (v) => ['1', 'true', 'oui'].includes(texte(v).trim().toLowerCase());
+      const idPositif = (v) => (Number(v) > 0 ? String(Number(v)) : '');     // '' si absent, nul ou à 0
+      const premierRempli = (o, champs) => texte(o[champs.find((c) => texte(o[c]).trim() !== '')]).trim();
+
+      // Dates gardées en AAAA-MM-JJ, affichées en JJ/MM/AAAA
+      const deux = (n) => String(n).padStart(2, '0');
+      function dateValide(a, m, j) {
+        const d = new Date(a, m - 1, j);
+        return d.getFullYear() === a && d.getMonth() === m - 1 && d.getDate() === j ? a + '-' + deux(m) + '-' + deux(j) : '';
+      }
+      const dateVide = (v) => !v || /^0000-00-00/.test(texte(v));
+      function lireDate(v) {
+        if (dateVide(v)) return '';
+        if (typeof v === 'object') return lireDate(v.date);      // DateTime PHP sérialisé
+        const t = String(v).trim();
+        let m = t.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})/);
+        if (m) return dateValide(+m[3], +m[2], +m[1]);
+        m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+        return m ? dateValide(+m[1], +m[2], +m[3]) : '';
+      }
+      function afficherDate(iso) {
+        const p = texte(iso).split('-');
+        return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : texte(iso);
+      }
+      // Avec l'heure quand l'API la donne : « 26/12/2026 à 21:58 »
+      function dateHeure(v) {
+        const h = texte(v && typeof v === 'object' ? v.date : v).match(/[T ](\d{2}:\d{2})/);
+        return dateLisible(v) + (h && h[1] !== '00:00' ? ' à ' + h[1] : '');
+      }
+      const dateLisible = (v) => (dateVide(v) ? '' : afficherDate(lireDate(v)) || texte(v));
+
+      // Les anciennes fiches peuvent contenir du HTML (<p>…</p>) : on n'en garde que le texte.
+      function lireTexte(v) {
+        const t = texte(v);
+        if (!/<\/?(p|br|div|span|b|strong|i|em|u|ul|ol|li|a)\b[^>]*>/i.test(t)) return t.trim();
+        const lignes = t.replace(/<br\s*\/?>|<\/(p|div|li)>/gi, '\n');
+        return new DOMParser().parseFromString(lignes, 'text/html').body.textContent.replace(/\n{3,}/g, '\n\n').trim();
+      }
+
+      // ---- État global ----
+      const loading = ref(true);
+      const loadingMessage = ref('Chargement…');
+      const messages = ref([]);
+      const occupe = ref(false);
+      const rechargement = ref(false);
+      const erreurListe = ref('');
+
+      const peutCreer = oui(is_creator);
+      const peutEditer = oui(is_editor);
+      const avionImpose = idPositif(rid);
+      const volImpose = idPositif(vid);
+      const signalementDemande = idPositif(id);
+
+      const avions = ref([]);         // { id, nom }
+      const signalements = ref([]);
+      const filtre = ref({ avion: avionImpose, vue: 'ouverts' });
+      const tri = ref({ colonne: '', sens: 1 });
+      const saisie = ref(null);       // modal signalement
+      const deja = ref([]);           // signalements ouverts de l'avion choisi, à la création
+      const dialogue = ref(null);
+
+      // ---- Lecture de l'API ----
+      function lireAvions(liste) {
+        const vus = new Set();
+        const res = [];
+        (Array.isArray(liste) ? liste : Object.values(liste || {})).forEach((a) => {
+          const id = idPositif(premierRempli(a, CONFIG.champsAvion.id));
+          if (!id || vus.has(id)) return;
+          vus.add(id);
+          res.push({ id, nom: premierRempli(a, CONFIG.champsAvion.nom) || 'Avion ' + id });
+        });
+        return res.sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+      }
+      function lireSignalement(s) {
+        return {
+          id: texte(s.id), avion: idPositif(s.uid_avion), immatriculation: texte(s.immatriculation),
+          description: lireTexte(s.description), commentaire: lireTexte(s.commentaire),
+          level: texte(s.level), status: texte(s.status) || 'new',
+          date: lireDate(s.dte_creat), dateBrute: dateVide(s.dte_creat) ? '' : texte(s.dte_creat), auteur: texte(s.auteur_nom), auteurId: idPositif(s.uid_creat), creeLe: dateHeure(s.dte_creat),
+          validPar: texte(s.valid_nom), validId: idPositif(s.uid_valid), validLe: dateHeure(s.dte_valid),
+          closLe: dateHeure(s.dte_clos), closPar: texte(s.clos_nom), closId: idPositif(s.uid_clos),
+          planifId: idPositif(s.uid_planif), planifDate: dateLisible(s.planif_date)
+        };
+      }
+      const lireListe = (r) => (Array.isArray(r.data) ? r.data : []).map(lireSignalement);
+
+      // ---- Affichage ----
+      const niveaux = CONFIG.niveaux;
+      const niveau = (code) => niveaux.find((n) => n.code === code) || { texte: 'Non précisé', couleur: 'bg-gray', aide: '' };
+      const statut = (code) => CONFIG.statuts.find((x) => x.code === code) || { texte: code || '?', couleur: 'bg-gray', aide: '' };
+      const estOuvert = (code) => !['closed', 'cancelled'].includes(code);
+      const nomAvionParId = (id) => (avions.value.find((a) => a.id === id) || {}).nom || '';
+      const nomAvion = (s) => s.immatriculation || nomAvionParId(s.avion) || (s.avion ? 'Avion ' + s.avion : '');
+      const lienMaintenance = (s) => CONFIG.lienMaintenance + encodeURIComponent(s.planifId);
+
+      // ---- Liste : vues et tri ----
+      const nbNouveaux = computed(() => signalements.value.filter((s) => s.status === 'new').length);
+      const vues = computed(() => [
+        { code: 'ouverts', titre: 'En cours' },
+        ...(peutEditer ? [{ code: 'nouveaux', titre: 'À valider' + (nbNouveaux.value ? ' (' + nbNouveaux.value + ')' : '') }] : []),
+        { code: 'tous', titre: 'Tous' }
+      ]);
+      const texteVide = computed(() => (filtre.value.vue === 'nouveaux' ? 'Aucun signalement à valider.'
+        : filtre.value.vue === 'ouverts' ? 'Aucun signalement en cours.' : 'Aucun signalement.'));
+      const colonnes = [
+        { cle: 'level', titre: 'Niveau' }, { cle: 'avion', titre: 'Avion' }, { cle: 'description', titre: 'Description' },
+        { cle: 'date', titre: 'Date' }, { cle: 'auteur', titre: 'Auteur' }, { cle: 'status', titre: 'Statut' }, { cle: 'planif', titre: 'Maintenance' }
+      ];
+      const VALEURS_TRI = {
+        level: (s) => Number(s.level) || 0, avion: nomAvion, description: (s) => s.description, date: (s) => s.date, auteur: (s) => s.auteur,
+        status: (s) => CONFIG.statuts.findIndex((x) => x.code === s.status), planif: (s) => lireDate(s.planifDate)
+      };
+      const comparer = (a, b) => (typeof a === 'number' ? a - b : a.localeCompare(b, 'fr', { numeric: true, sensitivity: 'base' }));
+      // Sans choix : le plus grave d'abord, puis le plus récent (seulement le plus récent dans « Tous »)
+      const affiches = computed(() => {
+        const vue = filtre.value.vue;
+        const { colonne, sens } = tri.value;
+        const valeur = VALEURS_TRI[colonne];
+        const recent = (a, b) => b.date.localeCompare(a.date) || Number(b.id) - Number(a.id);
+        const parDefaut = (a, b) => (vue === 'tous' ? 0 : Number(b.level) - Number(a.level)) || recent(a, b);
+        return signalements.value.filter((s) => vue !== 'nouveaux' || s.status === 'new')
+          .sort((a, b) => (valeur ? sens * comparer(valeur(a), valeur(b)) : 0) || parDefaut(a, b));
+      });
+      function trier(colonne) {
+        tri.value = { colonne, sens: tri.value.colonne === colonne ? -tri.value.sens : 1 };
+      }
+      const iconeTri = (c) => (tri.value.colonne !== c ? 'mdi-swap-vertical si-tri-inactif' : (tri.value.sens > 0 ? 'mdi-arrow-up' : 'mdi-arrow-down'));
+      const ariaTri = (c) => (tri.value.colonne !== c ? 'none' : (tri.value.sens > 0 ? 'ascending' : 'descending'));
+
+      // ---- Messages et confirmations ----
+      // showToast(titre, message, type) du site ; bandeaux dans la page s'il n'est pas chargé.
+      const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function annoncer(type, titre, texteMessage, details) {
+        if (typeof window.showToast === 'function') {
+          window.showToast(titre, [texteMessage].concat(details || []).map(echapper).join('<br>'), type);
+        } else {
+          messages.value.push({ type: type === 'error' ? 'danger' : type, texte: texteMessage, details: details || [] });
+        }
+      }
+      // Réponse : false, ou true ; avec un champ de saisie, false ou { valeur }
+      const demander = (d) => new Promise((resoudre) => {
+        dialogue.value = { classeBouton: 'btn-primary', champ: '', valeur: '', obligatoire: false, ...d, resoudre };
+      });
+      function repondre(accord) {
+        const d = dialogue.value;
+        dialogue.value = null;
+        if (d) d.resoudre(accord && d.champ ? { valeur: d.valeur.trim() } : accord);
+      }
+      const fermerDialogue = () => repondre(false);
+
+      // ---- Chargement ----
+      let demandeListe = 0;           // seule la dernière demande est affichée
+      async function chargerListe() {
+        const n = ++demandeListe;
+        rechargement.value = true;
+        try {
+          const r = await getApi(avecParams(CONFIG.api.signalement, {
+            rid: filtre.value.avion, status: filtre.value.vue === 'tous' ? '' : 'open'
+          }));
+          if (n !== demandeListe) return;
+          signalements.value = lireListe(r);
+          erreurListe.value = '';
+        } catch (e) {
+          if (n === demandeListe) erreurListe.value = 'Les signalements n\'ont pas pu être chargés. ' + e.message;
+        } finally {
+          if (n === demandeListe) rechargement.value = false;
+        }
+      }
+      // « En cours » et « À valider » viennent de la même demande : on ne recharge que pour entrer dans « Tous » ou en sortir
+      function changerVue(code) {
+        const avant = filtre.value.vue;
+        if (avant === code) return;
+        filtre.value.vue = code;
+        if (avant === 'tous' || code === 'tous') chargerListe();
+      }
+      async function chargerDeja() {
+        const s = saisie.value;
+        deja.value = [];
+        if (!s || s.id || !s.avion) return;
+        const avion = s.avion;
+        try {
+          const r = await getApi(avecParams(CONFIG.api.signalement, { rid: avion, status: 'open' }));
+          if (saisie.value === s && s.avion === avion) deja.value = lireListe(r);
+        } catch (e) { /* simple aide à la saisie : son absence ne bloque rien */ }
+      }
+
+      // ---- Modal signalement ----
+      function poserSaisie(s) {
+        const initial = { avion: s.avion, description: s.description, level: s.level, status: s.status, commentaire: s.commentaire };
+        deja.value = [];
+        saisie.value = { ...s, initial, tente: false, erreurApi: '' };
+      }
+      // avionFige : ouvert par fonc=new sur un avion précis, un membre ne peut pas en changer
+      function creer(avion, avionFige) {
+        poserSaisie({ id: '', avion, avionFige, immatriculation: '', description: '', level: '', status: 'new', commentaire: '', planifId: '' });
+        chargerDeja();
+      }
+      const ouvrirNouveau = () => creer(filtre.value.avion, false);
+      async function ouvrir(ligne) {
+        if (occupe.value) return;
+        occupe.value = true;
+        try {
+          const r = await getApi(avecParams(CONFIG.api.signalement, { id: ligne.id }));
+          const d = premier(r.data);
+          if (!d.id) throw new Error('Signalement ' + ligne.id + ' introuvable.');
+          // Les libellés absents du détail sont repris de la liste
+          const x = lireSignalement(d);
+          ['immatriculation', 'auteur', 'validPar', 'closPar', 'planifDate'].forEach((k) => { x[k] = x[k] || ligne[k]; });
+          poserSaisie(x);
+        } catch (e) {
+          annoncer('error', 'Chargement', 'Le signalement n\'a pas pu être ouvert.', [e.message]);
+        } finally {
+          occupe.value = false;
+        }
+      }
+
+      // Toute la ligne ouvre le signalement. Le bouton de la description sert au clavier : son clic remonte à la ligne.
+      function surLigne(s) {
+        if (!String(window.getSelection() || '')) ouvrir(s);      // pas quand on sélectionne du texte à copier
+      }
+
+      const modifiable = computed(() => !!saisie.value && (saisie.value.id ? peutEditer : peutCreer));
+      const avionModifiable = computed(() => modifiable.value && (peutEditer || !saisie.value.avionFige));
+      // L'avion du signalement reste proposé même s'il n'est plus dans la liste (avion vendu, liste non chargée)
+      const avionsSaisie = computed(() => {
+        const s = saisie.value;
+        if (!s || !s.initial.avion || nomAvionParId(s.initial.avion)) return avions.value;
+        return avions.value.concat({ id: s.initial.avion, nom: s.immatriculation || 'Avion ' + s.initial.avion });
+      });
+      const nomAvionSaisie = computed(() => (saisie.value ? nomAvion(saisie.value) : ''));
+      const titreSaisie = computed(() => {
+        const s = saisie.value;
+        if (!s) return '';
+        return s.id ? 'Signalement ' + s.id + ' · ' + nomAvion({ immatriculation: s.immatriculation, avion: s.initial.avion }) : 'Nouveau signalement';
+      });
+      // Le vol n'est joint que pour l'avion de ce vol
+      const volJoint = computed(() => (saisie.value && !saisie.value.id && (!avionImpose || saisie.value.avion === avionImpose) ? volImpose : ''));
+      // « En maintenance » est posé par la page Maintenances : proposé seulement s'il est déjà en place
+      const statutsProposes = computed(() => CONFIG.statuts.filter((x) => x.code !== 'assigned' || (saisie.value && saisie.value.initial.status === 'assigned')));
+      const historique = computed(() => {
+        const s = saisie.value;
+        if (!s || !s.id) return [];
+        const st = s.initial.status;
+        const ligne = (action, uid, nom, date) => ({ action, nom, lien: nom && uid ? CONFIG.lienMembre + uid : '', date });
+        return [
+          ligne('Signalé', s.auteurId, s.auteur, s.creeLe),
+          ligne('Vérifié', s.validId, s.validPar, s.validLe),
+          ...(estOuvert(st) ? [] : [ligne(st === 'closed' ? 'Clos' : 'Classé sans suite', s.closId, s.closPar, s.closLe)])
+        ].filter((h) => h.nom || h.date);
+      });
+
+      const erreurs = computed(() => {
+        const s = saisie.value;
+        const e = [];
+        if (!s) return e;
+        if (!s.avion) e.push({ champ: 'avion', texte: 'Choisir l\'avion.' });
+        if (!s.description.trim()) e.push({ champ: 'description', texte: 'Décrire ce qui a été constaté.' });
+        // Une ancienne fiche peut ne pas avoir de niveau : il n'est exigé qu'à la création
+        if (!s.id && !s.level) e.push({ champ: 'level', texte: 'Choisir le niveau.' });
+        return e;
+      });
+      const enErreur = (champ) => !!saisie.value && saisie.value.tente && erreurs.value.some((e) => e.champ === champ);
+      const changements = computed(() => {
+        const s = saisie.value;
+        return s ? Object.keys(s.initial).filter((k) => s[k] !== s.initial[k]) : [];
+      });
+
+      const peutApprouver = computed(() => modifiable.value && peutEditer && saisie.value.status === 'new');
+      const surOuvert = computed(() => !!saisie.value && !!saisie.value.id && peutEditer && estOuvert(saisie.value.initial.status) && estOuvert(saisie.value.status));
+      const peutClasser = computed(() => surOuvert.value);
+      const peutClore = computed(() => surOuvert.value && saisie.value.status !== 'new');
+
+      // ---- Actions ----
+      const CHAMPS_API = { avion: 'uid_avion', description: 'description', level: 'level', status: 'status', commentaire: 'commentaire' };
+      const FAIT = { confirmed: 'approuvé', closed: 'clos', cancelled: 'classé sans suite' };
+      // nouveauStatut : statut posé par un bouton ; sinon celui de la liste déroulante.
+      // Création : tous les champs. Modification : seulement ceux qui ont changé.
+      async function enregistrer(nouveauStatut, ajoutCommentaire) {
+        const s = saisie.value;
+        if (!s || occupe.value || !modifiable.value) return;
+        s.tente = true;
+        s.erreurApi = '';
+        if (erreurs.value.length) return;
+        const valeurs = {
+          avion: s.avion, description: s.description.trim(), level: s.level, status: nouveauStatut || s.status,
+          commentaire: [s.commentaire.trim(), ajoutCommentaire].filter(Boolean).join('\n')
+        };
+        const corps = { id: s.id || 0 };
+        Object.keys(CHAMPS_API).forEach((k) => {
+          if (k === 'commentaire' && !peutEditer) return;
+          if (!s.id || valeurs[k] !== s.initial[k]) corps[CHAMPS_API[k]] = valeurs[k];
+        });
+        if (volJoint.value) corps.uid_vol = volJoint.value;
+        if (s.id && Object.keys(corps).length === 1) { saisie.value = null; return; }
+        occupe.value = true;
+        try {
+          await postApi(CONFIG.api.signalement, { data: [corps] });
+        } catch (e) {
+          s.erreurApi = 'Le signalement n\'a pas été enregistré. ' + e.message;
+          return;
+        } finally {
+          occupe.value = false;
+        }
+        annoncer('success', 'Signalement', 'Signalement sur ' + (nomAvionParId(s.avion) || nomAvion(s)) + ' '
+          + (FAIT[nouveauStatut] || (s.id ? 'enregistré' : 'créé')) + '.');
+        saisie.value = null;
+        await chargerListe();
+      }
+      // Clore ou classer sans suite : le motif est ajouté au commentaire
+      async function terminer(code) {
+        const s = saisie.value;
+        if (!s || occupe.value) return;
+        s.tente = true;
+        if (erreurs.value.length) return;
+        const clos = code === 'closed';
+        const lignes = [{ type: 'muted', texte: clos ? 'Le problème est réglé : le signalement ne sera plus affiché aux pilotes.' : 'Erreur, doublon ou signalement sans objet : il ne sera plus affiché aux pilotes.' }];
+        if (s.planifId) lignes.push({ type: 'warning', texte: 'Ce signalement est rattaché à une maintenance.' });
+        const rep = await demander({
+          titre: clos ? 'Clore le signalement' : 'Classer sans suite', lignes,
+          champ: clos ? 'Ce qui a été fait (facultatif)' : 'Motif', obligatoire: !clos,
+          bouton: clos ? 'Clore' : 'Classer sans suite', classeBouton: clos ? 'btn-primary' : 'btn-danger'
+        });
+        if (rep) await enregistrer(code, rep.valeur ? (clos ? 'Clos : ' : 'Classé sans suite : ') + rep.valeur : '');
+      }
+      async function fermerSaisie() {
+        if (!saisie.value || occupe.value || dialogue.value) return;
+        if (changements.value.length && !(await demander({
+          titre: 'Abandonner ?', lignes: [{ type: 'warning', texte: 'Les modifications du signalement seront perdues.' }],
+          bouton: 'Abandonner', classeBouton: 'btn-danger'
+        }))) return;
+        saisie.value = null;
+      }
+
+      // ---- Clavier et sortie de page ----
+      function surToucheGlobale(e) {
+        if (e.key !== 'Escape' || e.defaultPrevented) return;
+        if (dialogue.value) fermerDialogue();
+        else fermerSaisie();
+      }
+      function avantDepart(e) {
+        if (changements.value.length) { e.preventDefault(); e.returnValue = ''; }
+      }
+
+      // ---- Initialisation ----
+      onMounted(async () => {
+        document.addEventListener('keydown', surToucheGlobale);
+        window.addEventListener('beforeunload', avantDepart);
+        loadingMessage.value = 'Chargement des signalements…';
+        await Promise.all([
+          chargerListe(),
+          getApi(CONFIG.api.avions).then((r) => { avions.value = lireAvions(r.data); })
+            .catch((e) => annoncer('error', 'Chargement', 'La liste des avions n\'a pas pu être chargée.', [e.message]))
+        ]);
+        if (avionImpose && !nomAvionParId(avionImpose)) avions.value = avions.value.concat({ id: avionImpose, nom: 'Avion ' + avionImpose });
+        loading.value = false;
+        if (signalementDemande) ouvrir(signalements.value.find((s) => s.id === signalementDemande) || { id: signalementDemande });
+        else if (fonc.trim() === 'new' && peutCreer) creer(avionImpose, !!avionImpose);
+      });
+      onBeforeUnmount(() => {
+        document.removeEventListener('keydown', surToucheGlobale);
+        window.removeEventListener('beforeunload', avantDepart);
+      });
+
+      return {
+        loading, loadingMessage, messages, occupe, rechargement, erreurListe, peutCreer, peutEditer,
+        avions, filtre, vues, changerVue, chargerListe, affiches, texteVide, colonnes, trier, iconeTri, ariaTri,
+        niveaux, niveau, statut, nomAvion, afficherDate, lienMaintenance,
+        saisie, deja, titreSaisie, modifiable, avionModifiable, avionsSaisie, nomAvionSaisie, volJoint, statutsProposes, historique,
+        erreurs, enErreur, chargerDeja, ouvrirNouveau, surLigne, enregistrer, terminer, fermerSaisie,
+        peutApprouver, peutClasser, peutClore,
+        dialogue, repondre, fermerDialogue
+      };
+    }
+  }).mount('#app');
+</script>
+<!-- END: corps -->

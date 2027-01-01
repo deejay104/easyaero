@@ -65,6 +65,7 @@
 	{
 		$tmpl_x->parse("corps.btn_ajouter");
 		$tmpl_x->parse("corps.btn_supprimer");
+		$tmpl_x->parse("corps.btn_enregistrer");
 	}
 
 // ---- Affiche la page demandée

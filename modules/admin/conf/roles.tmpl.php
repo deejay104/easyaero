@@ -143,6 +143,7 @@ $tabRolesEA["SupprimeRessource"]="ressources.ressource.delete";
 $tabRolesEA["ModifWaypoint"]="navigation.import.update";
 $tabRolesEA["ModifNavigation"]="navigation.detail.update";
 
+$tabRoles["ressources.ressource.read"]="Affiche les ressources (avion)";
 $tabRoles["ressources.ressource.create"]="Créer une nouvelle ressource (avion)";
 $tabRoles["ressources.ressource.update"]="Modifier les ressources (avion)";
 $tabRoles["ressources.parametre.update"]="Modification des paramètres d'une ressource";
@@ -229,11 +230,16 @@ $tabRoles["aviation.vols.all.read"]="Autorise l'affichage des vols des membres";
 $tabRoles["aviation.terrains.read"]="Autorise l'affichage des terrains visités par les des membres";
 
 $tabRoles["ressource.suivi_avion.read"]="Accès au suivi des avions";
+
 $tabRoles["ressource.signalement.read"]="Accès à la page de saisi des signalements";
 $tabRoles["ressource.signalement.validate"]="Autorise la validation des signalements";
+$tabRoles["ressource.signalement.create"]="Autorise la création des signalements";
+$tabRoles["ressource.signalement.update"]="Autorise la modification des signalements";
+$tabRoles["ressource.signalement.delete"]="Autorise la suppression des signalements";
 
-$tabRoles["ressources.maintenance.create"]="Création d'une fiche de maintenance";
-$tabRoles["ressources.maintenance.update"]="Modification d'une fiche de maintenance";
+$tabRoles["ressources.maintenance.read"]="Lire les maintenances";
+$tabRoles["ressources.maintenance.create"]="Création d'une maintenance";
+$tabRoles["ressources.maintenance.update"]="Modification d'une maintenance";
 $tabRoles["ressources.maintenance.delete"]="Suppression d'une maintenance";
 
 
@@ -270,6 +276,8 @@ $tabRolesEA["CreeFacture"]="comptabilite.facture.create";
 $tabRolesEA["CreeFournisseur"]="comptabilite.fournisseur.create";
 
 
+
+$tabRoles["facturation.abonnement.read"]="Lister l'ensemble des factures";
 $tabRoles["facturation.facture.read"]="Lister l'ensemble des factures";
 $tabRoles["facturation.facture.update"]="Modifier des factures";
 $tabRoles["manifestations.facture.update"]="Facture une manifestation";

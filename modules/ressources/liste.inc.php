@@ -24,6 +24,10 @@
 	require_once (APP_ROOT."/class/maintenance.inc.php");
 	require_once (APP_ROOT."/class/ressources.inc.php");
 
+	if (!GetDroit("ressources.maintenance.read")) 
+	{ FatalError("Accès non authorisé (ressources.horametre.access)"); }
+
+
 // ---- Vérifie les variables
 	$ress=checkVar("trie","numeric");
 	$order=checkVar("order","varchar");

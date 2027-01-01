@@ -78,10 +78,10 @@
 	if ($theme!="phone")
 	{
 		$tabTitre["poste"]["aff"]=$tabLang["lang_movement"];
-		$tabTitre["poste"]["width"]=350;
+		$tabTitre["poste"]["width"]=250;
 		// $tabTitre["mouvement"]["mobile"]="no";
 		$tabTitre["commentaire"]["aff"]=$tabLang["lang_comment"];
-		$tabTitre["commentaire"]["width"]=350;
+		//$tabTitre["commentaire"]["width"]=250;
 	}
 	else
 	{
@@ -89,7 +89,7 @@
 		$tabTitre["commentaire"]["width"]=250;
 	}
 	$tabTitre["montant"]["aff"]=$tabLang["lang_amount"];
-	$tabTitre["montant"]["width"]=100;
+	$tabTitre["montant"]["width"]=140;
 	$tabTitre["montant"]["calign"]="right";
 	if ((GetDroit("comptes.signature.read")) && ($theme!="phone"))
 	{
@@ -98,7 +98,7 @@
 	}
 
 	$tabTitre["solde"]["aff"]=$tabLang["lang_balance"];
-	$tabTitre["solde"]["width"]=110;
+	$tabTitre["solde"]["width"]=140;
 	$tabTitre["solde"]["calign"]="right";
 	$tabTitre["solde"]["order"]="no";
 

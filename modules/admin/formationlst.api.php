@@ -58,7 +58,7 @@
         {
             $ref=new formation_class($d["id"],$sql);
 
-            if ($ref->search($search["value"]))
+            if ($ref->search($search["value"] ?? ''))
 			{
                 $result["data"][$ii]["id"]=$d["id"];
 

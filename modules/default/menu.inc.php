@@ -99,8 +99,7 @@
 				array("nom"=>"Avions","url"=>geturl("ressources","index",""),"droit"=>"ressource.suivi_avion.read"),
 				array("nom"=>"Carnet de route","url"=>geturl("ressources","carnet",""),"droit"=>""),
 				array("nom"=>"Suivi Horamètres","url"=>geturl("ressources","horametre",""),"droit"=>"ressources.horametre.access"),
-				array("nom"=>"Fiches de maintenance","url"=>geturl("ressources","fiche",""),"droit"=>"ressource.signalement.read"),
-				array("nom"=>"Fiches à valider","url"=>geturl("ressources","validation",""),"droit"=>"ressource.signalement.read"),
+				array("nom"=>"Signalement avions","url"=>geturl("ressources","signalement",""),"droit"=>"ressource.signalement.read"),
 				array("nom"=>"Maintenances","url"=>geturl("ressources","liste",""),"droit"=>"ressources.maintenance.access")
 			)
 		);

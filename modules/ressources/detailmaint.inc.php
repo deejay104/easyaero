@@ -25,6 +25,9 @@
 	require_once (APP_ROOT."/class/user.inc.php");
 	require_once (APP_ROOT."/class/ressources.inc.php");
 
+	if (!GetDroit("ressources.maintenance.read")) 
+	{ FatalError("Accès non authorisé (ressources.horametre.access)"); }
+
 // ---- Vérifie les variables
 	$id=checkVar("id","numeric");
 	$update=checkVar("update","numeric");
@@ -70,7 +73,7 @@
 			affInformation($msg_erreur,"error");
 		}
 	}
-
+	
 	if (GetDroit("ressources.maintenance.update") && ($fonc=="Enregistrer") )
 	{
 		$ok=$maint->Save();
@@ -84,9 +87,10 @@
 		{
 			$id=$maint->id;
 		}
-		
+
 		$lstFiche=GetActiveFiche($sql,$maint->data["uid_ressource"],$maint->id);
-	
+		print_r($form_fiche);
+
 		if (count($lstFiche)>0)
 		{
 			foreach($lstFiche as $i=>$fid)
@@ -95,20 +99,22 @@
 
 				if ((isset($form_fiche[$fid])) && ($form_fiche[$fid]!=""))
 				{
-				  	$fiche->data["uid_planif"]=$id;
-					if ($maint->data["status"]=='cloture')
+					$fiche->Valid("uid_planif",$id);
+					if ($maint->Val("status")=='cloture')
 					{
-					  	$fiche->data["traite"]="oui";
+					  	$fiche->Valid("status","closed");
+					  	$fiche->Valid("uid_clos",$gl_uid);
+					  	$fiche->Valid("dte_clos",now());
+					  	$fiche->Valid("commentaire","Clos par maintenance ".$id);
 					}
 				  	$fiche->Save();
 				}
-				else if ($fiche->data["uid_planif"]==$id)
+				else if ($fiche->Val("uid_planif")==$id)
 				{
 				  	$fiche->Affecte(0);
 				}
 			}
 		}
-
 
 		if ($msg_erreur=="")
 		{
@@ -284,16 +290,24 @@
 	$tabTitre=array();
 	$tabTitre["chk"]["aff"]="";
 	$tabTitre["chk"]["width"]=30;
+	$tabTitre["niveau"]["aff"]="Niveau";
+	$tabTitre["niveau"]["width"]=70;
+	$tabTitre["niveau"]["mobile"]="no";
 	$tabTitre["ress"]["aff"]="Avion";
 	$tabTitre["ress"]["width"]=70;
 	$tabTitre["ress"]["mobile"]="no";
+	$tabTitre["description"]["aff"]="Description";
+	$tabTitre["description"]["width"]=350;
+
+	$tabTitre["dtecreat"]["aff"]="Date";
+	$tabTitre["dtecreat"]["width"]=100;
+	$tabTitre["dtecreat"]["mobile"]="no";
 	$tabTitre["auteur"]["aff"]="Auteur";
 	$tabTitre["auteur"]["width"]=200;
 	$tabTitre["auteur"]["mobile"]="no";
-	$tabTitre["dtecreat"]["aff"]="Date";
-	$tabTitre["dtecreat"]["width"]=100;
-	$tabTitre["description"]["aff"]="Description";
-	$tabTitre["description"]["width"]=380;
+	$tabTitre["status"]["aff"]="Status";
+	$tabTitre["status"]["width"]=200;
+
 	$tabTitre["maint"]["aff"]="";
 	$tabTitre["maint"]["width"]=20;
 
@@ -302,40 +316,56 @@
 	$lstFiche=GetActiveFiche($sql,$maint->data["uid_ressource"],$maint->id);
 
 	if (count($lstFiche)>0)
-	  {
+	{
 		foreach($lstFiche as $i=>$fid)
-		  {
+		{
 			$fiche = new fichemaint_class($fid,$sql);
 
-			if ((($maint->data["status"]!="cloture") && (GetDroit("EnregistreMaintenance") && ($maint->actif=="oui"))) || ($maint->id==$fiche->data["uid_planif"]))
-			  {
+			if ($fiche->val("status")=="cancelled")
+			{
+				continue;
+			}
+			if (($fiche->val("status")=="closed") && ($fiche->val("uid_planif")!=$maint->id))
+			{
+				continue;
+			}
 
-				$tabValeur[$i]["chk"]["val"]=(($fiche->data["uid_planif"]==$maint->id) ? "1" : "0");
-				if (($maint->data["status"]!="cloture") && ($maint->actif=="oui") && ($typeaff=="form"))
-				  {
-					$tabValeur[$i]["chk"]["aff"]="<input type='checkbox' name='form_fiche[".$fid."]' ".(($fiche->data["uid_planif"]==$maint->id) ? "checked" : "").">";
-				} else {
-					$tabValeur[$i]["chk"]["aff"]=($fiche->data["uid_planif"]==$maint->id) ? "<i class='mdi mdi-check'></i>" : "";
-				  }
-				
-				$ress = new ress_class($fiche->data["uid_avion"],$sql,false);
-				$tabValeur[$i]["ress"]["val"]=$ress->val("immatriculation");
-				$tabValeur[$i]["ress"]["aff"]=$ress->aff("immatriculation");
-				
-				$usr = new user_class($fiche->uid_creat,$sql,false);
-				$tabValeur[$i]["auteur"]["val"]=$usr->aff("fullname","val");
-				$tabValeur[$i]["auteur"]["aff"]=$usr->aff("fullname");
+			if (($maint->val("status")=="cloture") && ($fiche->val("uid_planif")!=$maint->id))
+			{
+				continue;
+			}
+
+			$tabValeur[$i]["chk"]["val"]=(($fiche->data["uid_planif"]==$maint->id) ? "1" : "0");
+			if (($maint->data["status"]!="cloture") && ($maint->actif=="oui") && ($typeaff=="form"))
+			{
+				$tabValeur[$i]["chk"]["aff"]="<input type='checkbox' name='form_fiche[".$fid."]' ".(($fiche->data["uid_planif"]==$maint->id) ? "checked" : "").">";
+			} 
+			else 
+			{
+				$tabValeur[$i]["chk"]["aff"]=($fiche->data["uid_planif"]==$maint->id) ? "<i class='mdi mdi-check'></i>" : "";
+			}
+			$tabValeur[$i]["niveau"]["val"]=$fiche->val("level");
+			$tabValeur[$i]["niveau"]["aff"]=$fiche->aff("level");
+			$tabValeur[$i]["status"]["val"]=$fiche->val("status");
+			$tabValeur[$i]["status"]["aff"]=$fiche->aff("status");
+			
+			$ress = new ress_class($fiche->data["uid_avion"],$sql,false);
+			$tabValeur[$i]["ress"]["val"]=$ress->val("immatriculation");
+			$tabValeur[$i]["ress"]["aff"]=$ress->aff("immatriculation");
+			
+			$usr = new user_class($fiche->uid_creat,$sql,false);
+			$tabValeur[$i]["auteur"]["val"]=$usr->aff("fullname","val");
+			$tabValeur[$i]["auteur"]["aff"]=$usr->aff("fullname");
+
+			$tabValeur[$i]["dtecreat"]["val"]=sql2date($fiche->dte_creat,"jour");
+			$tabValeur[$i]["dtecreat"]["aff"]=sql2date($fiche->dte_creat,"jour");
+			$tabValeur[$i]["description"]["val"]=$fiche->val("description");
+			$tabValeur[$i]["description"]["aff"]="<a href='/ressources/signalement?id=".$fiche->id."'>".$fiche->aff("description")."</a>";
+			$tabValeur[$i]["maint"]["val"]=(($fiche->data["uid_planif"]>0) ? "1" : "0");
+			$tabValeur[$i]["maint"]["aff"]=((($fiche->data["uid_planif"]>0) && ($fiche->data["uid_planif"]!=$id)) ? "<a href='".geturl("ressources","detailmaint","id=".$fiche->data["uid_planif"])."' title='Cette fiche est déjà affectée à une autre maintenance'><i class='mdi mdi-file'></i></a>" : " ");	
 	
-				$tabValeur[$i]["dtecreat"]["val"]=sql2date($fiche->dte_creat,"jour");
-				$tabValeur[$i]["dtecreat"]["aff"]=sql2date($fiche->dte_creat,"jour");
-				$tabValeur[$i]["description"]["val"]=$fiche->val("description");
-				$tabValeur[$i]["description"]["aff"]=$fiche->aff("description");
-
-				$tabValeur[$i]["maint"]["val"]=(($fiche->data["uid_planif"]>0) ? "1" : "0");
-				$tabValeur[$i]["maint"]["aff"]=((($fiche->data["uid_planif"]>0) && ($fiche->data["uid_planif"]!=$id)) ? "<a href='".geturl("ressources","detailmaint","id=".$fiche->data["uid_planif"])."' title='Cette fiche est déjà affectée à une autre maintenance'><i class='mdi mdi-file'></i></a>" : " ");
-			  }	
-		  }
-	  }
+		}
+	}
 	else
 	  {
 			$tabValeur[$i]["chk"]["val"]="";

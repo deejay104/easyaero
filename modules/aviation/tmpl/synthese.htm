@@ -31,15 +31,21 @@
 	
 	<INPUT type="hidden" name="nonce" value="{form_nonce}">
 
-
-	<div class="info-potentiel">
-		<div>
-		<span class="potentiel">
-			<i class="mdi mdi-alert-gauge"></i>
-			Dernière mise à jour : {form_usr_maj} {form_dte_maj}
-		</span>
+    <div class="info-cartouche-wrap">
+		<div class="info-cartouche">
+		  <div class="info-cartouche-icon">
+			<i class="mdi mdi-clock-outline"></i>
+		  </div>
+		  <div class="info-cartouche-body">
+			<div>
+			  <span class="label">{lang_lastupdate}</span>
+			</div>
+			<div>
+			  <label title="{info_historique}">{form_usr_maj} {form_dte_maj}</label>
+			</div>
+		  </div>
 		</div>
-	</div>
+	  </div>
 
 <div class="row">
 	<div class="col grid-margin stretch-card">
